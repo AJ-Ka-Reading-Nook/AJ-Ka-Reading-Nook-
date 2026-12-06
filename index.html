@@ -294,7 +294,7 @@ function prepBooks(list) {
 // ====================================================================== who has what (loans)
 // Visitors read loans.json: only due dates and "on hold" flags, no names.
 // Admins read the same thing from the private (encrypted) lending file.
-var LOANS = { loans: {}, holds: {} }, LOANS_LOADED = false;
+var LOANS = { loans: {}, holds: {}, popular: {} }, LOANS_LOADED = false;
 function statusOf(b) { return LOANS.loans[b._id] ? 'out' : (LOANS.holds[b._id] ? 'held' : 'in'); }
 function statusLabel(b) {
   var s = statusOf(b);
@@ -303,11 +303,25 @@ function statusLabel(b) {
   return '✅ Available';
 }
 function isOverdue(due) { return due < today(); }
+// "Most popular": how many times each book was borrowed. Only book ids and counts are public: no names.
+function popularBooks(max) {
+  var ids = Object.keys(LOANS.popular || {}).filter(function (id) { return BY_ID[id] && LOANS.popular[id] > 0; });
+  ids.sort(function (a, b) { return LOANS.popular[b] - LOANS.popular[a] || BY_ID[a]._titleN.localeCompare(BY_ID[b]._titleN); });
+  return ids.slice(0, max || 8).map(function (id) { return BY_ID[id]; });
+}
+function popularHtml() {
+  var top = popularBooks(8);
+  if (!top.length) return '';
+  return '<div class="panel" id="popular"><h2>🔥 Most popular</h2><div class="shelf">' + top.map(function (o) {
+    var n = LOANS.popular[o._id];
+    return '<a href="' + bookLink(o) + '"><div class="book-cover">' + coverHtml(o) + '</div><div class="num">borrowed ' + n + (n === 1 ? ' time' : ' times') + '</div>' + esc(o.title.replace(/\s*\(.*$/, '')) + '</a>';
+  }).join('') + '</div></div>';
+}
 
 async function loadPublicLoans() {
   try {
     var r = await fetch('loans.json?t=' + Date.now(), { cache: 'no-store' });
-    if (r.ok) { var j = await r.json(); LOANS = { loans: j.loans || {}, holds: j.holds || {} }; }
+    if (r.ok) { var j = await r.json(); LOANS = { loans: j.loans || {}, holds: j.holds || {}, popular: j.popular || {} }; }
   } catch (e) { /* no loans.json yet: nothing is on loan */ }
   LOANS_LOADED = true;
 }
@@ -388,18 +402,44 @@ function seriesBooks(skey) {
     return an - bn || a._titleN.localeCompare(b._titleN);
   });
 }
-function similarBooks(b) {          // shares tags with this book; a rare shared tag counts for more
-  var N = BOOKS.length, mine = {};
+var STOP = {};
+'the a an and or of to in on at for with from by is was are were be been it its this that these those he she they his her their them you your i we our as but not no so if then than too very can will just into out up down over under about after before who whom what which when where why how all any each more most other some such only own same also had has have do does did one two said say says book books story stories'.split(' ').forEach(function (w) { STOP[w] = 1; });
+var WORD_COUNT = null;
+function wordsOf(b) {
+  if (b._words) return b._words;
+  var seen = {}, list = [];
+  String((b.summary || '') + ' ' + b.title).toLowerCase().replace(/[^a-z\u00c0-\u024f ]+/g, ' ').split(/\s+/).forEach(function (w) {
+    if (w.length > 3 && !STOP[w] && !seen[w]) { seen[w] = 1; list.push(w); }
+  });
+  return (b._words = list);
+}
+function similarBooks(b) {          // every book gets some: tags, author, reading age, genre, words in the summary, length
+  var N = BOOKS.length, mine = {}, myWords = {};
+  if (!WORD_COUNT) { WORD_COUNT = {}; BOOKS.forEach(function (o) { wordsOf(o).forEach(function (w) { WORD_COUNT[w] = (WORD_COUNT[w] || 0) + 1; }); }); }
   b._tags.forEach(function (t) { mine[t] = 1; });
+  wordsOf(b).forEach(function (w) { myWords[w] = 1; });
   var scored = [];
   BOOKS.forEach(function (o) {
     if (o === b || (b._skey && o._skey === b._skey)) return;
-    var s = 0, shared = 0;
-    o._tags.forEach(function (t) { if (mine[t]) { shared++; s += Math.log(N / TAG_COUNT[t]); } });
-    if (shared >= 2 && s >= 3) scored.push({ o: o, s: s + (o.author === b.author ? 1 : 0) });
+    var s = 0;
+    o._tags.forEach(function (t) { if (mine[t]) s += Math.log(N / TAG_COUNT[t]); });
+    if (o.author && o.author === b.author) s += 2;
+    if (o._age && o._age === b._age) s += 1.5;
+    if (o._genre && o._genre === b._genre) s += 1;
+    var w = 0; wordsOf(o).forEach(function (x) { if (myWords[x] && WORD_COUNT[x] < N / 4) w += Math.log(N / WORD_COUNT[x]); });
+    s += Math.min(w, 6) * 0.5;
+    if (b._pages && o._pages && Math.abs(b._pages - o._pages) <= Math.max(40, b._pages * 0.25)) s += 0.5;
+    if (s > 0) scored.push({ o: o, s: s });
   });
   scored.sort(function (x, y) { return y.s - x.s || x.o._titleN.localeCompare(y.o._titleN); });
-  return scored.slice(0, 12).map(function (x) { return x.o; });
+  var out = scored.slice(0, 12).map(function (x) { return x.o; });
+  if (out.length < 6) {                // nothing in common (a book in another language, say): fill up with the same language, then the newest books
+    var have = {}; out.forEach(function (o) { have[o._id] = 1; });
+    var pool = BOOKS.filter(function (o) { return o !== b && !have[o._id] && !(b._skey && o._skey === b._skey); });
+    pool.sort(function (x, y) { return ((y.language === b.language) - (x.language === b.language)) || String(y.date_added || '').localeCompare(String(x.date_added || '')) || x._titleN.localeCompare(y._titleN); });
+    out = out.concat(pool.slice(0, 6 - out.length));
+  }
+  return out;
 }
 
 // ====================================================================== little screens
@@ -500,6 +540,7 @@ function viewCatalog(app) {
     '<div class="hero"><input id="q" class="bigsearch" type="search" placeholder="🔍 Search title, author, series, tag or ISBN…" autocomplete="off" value="' + esc(S.q) + '"></div>' +
     '<div class="quick"><a href="#/?age=little&age=middle" id="kidsbtn" style="font-weight:600;border-color:var(--teal)">👧👦 Books for kids</a>' +
     '<a href="#/?age=little">🧸 Little readers</a><a href="#/?age=middle">📘 Middle grade</a><a href="#/?age=ya">🧑 Young adult</a><a href="#/new">🆕 New arrivals</a></div>' +
+    popularHtml() +
     '<button id="filter-toggle">⚙️ Filters</button>' +
     '<div class="layout"><aside id="filters"></aside><section><div class="chips" id="chips"></div>' +
     '<div class="resultbar"><span class="count" id="count"></span><span style="flex:1"></span><label class="muted" style="font-size:11px">Sort</label>' +
@@ -547,6 +588,7 @@ function renderCatalogParts(keepFilters) {
   var html = '', slice = c.results.slice(0, S.shown);
   slice.forEach(function (x) { html += cardHtml(x.b); });
   $('#results').innerHTML = html || '<div class="empty-note" style="grid-column:1/-1;background:var(--card)">😕 No books match.</div>';
+  var pop = $('#popular'); if (pop) pop.hidden = !!(S.q || Object.keys(S.f).some(function (k) { return S.f[k] && S.f[k].length; }));   // only on the plain home screen
   var more = $('#showmore');
   more.hidden = c.results.length <= S.shown;
   more.textContent = 'Show more (' + Math.max(0, c.results.length - S.shown) + ' left)';
@@ -621,6 +663,7 @@ function viewBook(app, id) {
     (b.author ? '<div class="byline">by <a href="' + link('author', b.author) + '">' + esc(b.author) + '</a></div>' : '') +
     (b._series ? '<div class="seriesline">📚 <a href="' + link('series', b._series) + '">' + esc(SERIES_LABEL[b._skey] || b._series) + '</a>' + (b._num !== '' ? ', book ' + b._num : '') + '</div>' : '') +
     (LOANS_LOADED ? '<div class="avail ' + st + '">' + statusLabel(b) + '</div>' : '') +
+    (like.length ? '<div style="margin-top:0.5rem"><a class="pill" href="#" onclick="document.getElementById(\'likethis\').scrollIntoView({ behavior: \'smooth\' }); return false;">✨ More like this</a></div>' : '') +
     (stars ? '<div class="stars">' + stars + '</div>' : '') + '</div></div>' +
     (b.summary ? '<p class="summary">' + esc(b.summary) + '</p>' : '') +
     (b.review ? '<h2>Review</h2><p class="summary">' + esc(b.review) + '</p>' : '') +
@@ -629,7 +672,7 @@ function viewBook(app, id) {
     adminActionsHtml(b) + '</div>';
   if (series.length > 1) html += '<div class="panel"><h2>📚 More in ' + esc(SERIES_LABEL[b._skey] || b._series) + '</h2>' + shelfHtml(series, b._id, true) + '</div>';
   if (more.length) html += '<div class="panel"><h2>✍️ More by ' + esc(b.author) + '</h2>' + shelfHtml(more.slice(0, 20), b._id) + '</div>';
-  if (like.length) html += '<div class="panel"><h2>✨ More like this</h2>' + shelfHtml(like, b._id) + '</div>';
+  if (like.length) html += '<div class="panel" id="likethis"><h2>✨ More like this</h2>' + shelfHtml(like, b._id) + '</div>';
   app.innerHTML = html;
   bindAdminActions(b);
 }
@@ -765,12 +808,15 @@ async function changeBooks(change, message) {
 // ---------------------------------------------------------------- lending (private) + loans.json (public)
 function emptyLending() { return { loans: {}, holds: {}, history: [] }; }
 function publicLoans(d) {
-  var pub = { loans: {}, holds: {}, updated: today() };
+  var pub = { loans: {}, holds: {}, popular: {}, updated: today() }, counts = {};
+  Object.keys(d.loans).forEach(function (id) { counts[id] = (counts[id] || 0) + 1; });
+  (d.history || []).forEach(function (h) { counts[h.id] = (counts[h.id] || 0) + 1; });
+  Object.keys(counts).sort().forEach(function (id) { pub.popular[id] = counts[id]; });          // counts only: no names
   Object.keys(d.loans).forEach(function (id) { pub.loans[id] = { due: d.loans[id].due }; });
   Object.keys(d.holds).forEach(function (id) { pub.holds[id] = true; });
   return pub;
 }
-function showLending(d) { LEND = d; LOANS = { loans: publicLoans(d).loans, holds: publicLoans(d).holds }; LOANS_LOADED = true; }
+function showLending(d) { LEND = d; var p = publicLoans(d); LOANS = { loans: p.loans, holds: p.holds, popular: p.popular }; LOANS_LOADED = true; }
 async function loadLending() {
   try {
     var cur = await ghGet('lending.lock.json');
@@ -778,6 +824,18 @@ async function loadLending() {
   } catch (e) {
     if (e.missing) showLending(emptyLending()); else throw e;
   }
+}
+// Keeps the public "Most popular" counts right, including the first time (filled in from the existing history).
+async function syncPopular() {
+  try {
+    await updateFile('loans.json', function (text) {
+      var cur = {}; try { cur = JSON.parse(text || '{}'); } catch (e) {}
+      var want = publicLoans(LEND);
+      if (JSON.stringify(cur.popular || {}) === JSON.stringify(want.popular) && JSON.stringify(cur.loans || {}) === JSON.stringify(want.loans) &&
+          JSON.stringify(cur.holds || {}) === JSON.stringify(want.holds)) return null;
+      return { text: JSON.stringify(want, null, 1) + '\n' };
+    }, 'Update the most popular counts');
+  } catch (e) { /* not important: the next lending action fixes it */ }
 }
 async function changeLending(change, message) {
   var result = null, salt = A.salt;
@@ -818,7 +876,7 @@ async function signIn(lock) {
         var key = await deriveKeyBytes(v.pw, fromB64(lock.salt), lock.iter || PBKDF2_ROUNDS);
         var secret = await decryptJson(key, lock);
         A = { token: secret.token, key: key, salt: lock.salt };
-        await loadLending();
+        await loadLending(); syncPopular();
       } catch (e) { A = null; return e.status || e.missing ? e.message : '❌ Wrong password.'; }
       return '';
     }
@@ -858,7 +916,7 @@ async function setupAdmin() {
   if (!vals) return;
   saveSession(); onAdminChange(); toast('🔓 Admin is ready. Next time just type the password.');
 }
-function signOut() { A = null; LEND = null; clearSession(); LOANS = { loans: {}, holds: {} }; loadPublicLoans().then(function () { onAdminChange(); }); toast('🔒 Signed out'); }
+function signOut() { A = null; LEND = null; clearSession(); LOANS = { loans: {}, holds: {}, popular: {} }; loadPublicLoans().then(function () { onAdminChange(); }); toast('🔒 Signed out'); }
 
 // The scanner lives on the Jetson, so it only answers at home on the Wi-Fi. The address is remembered on this device only.
 async function openScanner(change) {
@@ -1086,7 +1144,7 @@ async function boot() {
   route();
   if (pending) {
     A = pending;
-    try { await loadLending(); } catch (e) { A = null; LEND = null; clearSession(); toast('Signed out: ' + e.message, true); await loadPublicLoans(); }
+    try { await loadLending(); syncPopular(); } catch (e) { A = null; LEND = null; clearSession(); toast('Signed out: ' + e.message, true); await loadPublicLoans(); }
   } else await loadPublicLoans();
   onAdminChange();
 }
