@@ -153,6 +153,26 @@ var OWNER = 'AJ-Ka-Reading-Nook', REPO = 'AJ-Ka-Reading-Nook-', BRANCH = 'main';
 })();
 var LOAN_DAYS = 14;
 
+// ---- Reading age: from the book's tags (and page count for the smallest readers)
+var AGE_LABEL = { little: '🧸 Little readers', middle: '📘 Middle grade', ya: '🧑 Young adult' };
+function ageOf(b) {
+  if (b.age === 'adult') return '';                     // a saved age (set_ages.py or the Edit page) beats the tags
+  if (b.age === 'little' || b.age === 'middle' || b.age === 'ya') return b.age;
+  var tags = (b.tags || []).map(function (t) { return t.toLowerCase(); });
+  function has(re) { return tags.some(function (t) { return re.test(t); }); }
+  if (has(/^not for young kids$/)) return has(/^young adult/) ? 'ya' : '';
+  var picture = has(/^(picture books?|picture books for children|early readers?|board books?)$/);
+  var middle = has(/^(middle grade|children's middle grade action)$/);
+  var ya = has(/^(young adult|young adult fantasy|teen fantasy|ficción juvenil|novela juvenil)$/);
+  var kid = has(/^(children's|children|childrens|kids|kid's|juvenile|juvenile fiction|juvenile nonfiction|juvenile literature|juvenile litearture|child and youth fiction|national geographic kids|kid's book|childrens book|childrens titles|childrens media tie-in books)$/) || tags.some(function (t) { return /^children'?s\b/.test(t); });
+  var pages = b.pages || (String(b.publication || '').match(/(\d{1,5})\s*pages/) || [0, 0])[1] * 1;
+  if (picture || (kid && !middle && !ya && pages > 0 && pages <= 130)) return 'little';
+  if (middle || kid) return 'middle';     // a book with a children's tag AND young adult stays with the younger readers
+  if (ya) return 'ya';
+  return '';
+}
+
+
 var GENRE_PRIORITY = ['fantasy','science fiction','dystopia','dystopian','mystery','thriller',
   'horror','romance','historical fiction','crime','suspense','biography','memoir','autobiography',
   'history','war','humor','graphic novel','graphic novels','comics','comic','poetry','fairy tales',
@@ -241,6 +261,7 @@ function prepBooks(list) {
     b._skey = b._series ? seriesKey(b._series) : '';
     if (b._skey) { var sp = seriesSpell[b._skey] = seriesSpell[b._skey] || {}; sp[b._series] = (sp[b._series] || 0) + 1; }
     b._genre = getFirstTag(b.tags);
+    b._age = ageOf(b);
     b._tags = []; var seen = {};
     (b.tags || []).forEach(function (t) { var k = t.toLowerCase(); if (!seen[k]) { seen[k] = 1; b._tags.push(k); } });
     b._hay = norm([b.title, b.author, b._series, (b.tags || []).join(' '), cleanIsbn(b.isbn)].join(' '));
@@ -322,6 +343,9 @@ var FACETS = [
     vals: function (b) { return [statusOf(b)]; },
     label: function (v) { return { 'in': '✅ Available', out: '📕 On loan', held: '🔖 Reserved' }[v]; },
     order: ['in', 'out', 'held'] },
+  { k: 'age', title: 'Reading age', open: true,
+    vals: function (b) { return b._age ? [b._age] : []; },
+    label: function (v) { return AGE_LABEL[v]; }, order: ['little', 'middle', 'ya'] },
   { k: 'genre', title: 'Genre', open: true,
     vals: function (b) { return b._genre ? [b._genre.toLowerCase()] : []; },
     label: function (v) { return titleCase(GENRE_LABEL[v] || v); } },
@@ -465,7 +489,8 @@ function goBack() { if (cameFromCatalog && history.length > 1) { history.back();
 function viewCatalog(app) {
   app.innerHTML =
     '<div class="hero"><input id="q" class="bigsearch" type="search" placeholder="🔍 Search title, author, series, tag or ISBN…" autocomplete="off" value="' + esc(S.q) + '"></div>' +
-    '<div class="quick"><a href="#/new">🆕 New arrivals</a></div>' +
+    '<div class="quick"><a href="#/?age=little&age=middle" id="kidsbtn" style="font-weight:600;border-color:var(--teal)">👧👦 Books for kids</a>' +
+    '<a href="#/?age=little">🧸 Little readers</a><a href="#/?age=middle">📘 Middle grade</a><a href="#/?age=ya">🧑 Young adult</a><a href="#/new">🆕 New arrivals</a></div>' +
     '<button id="filter-toggle">⚙️ Filters</button>' +
     '<div class="layout"><aside id="filters"></aside><section><div class="chips" id="chips"></div>' +
     '<div class="resultbar"><span class="count" id="count"></span><span style="flex:1"></span><label class="muted" style="font-size:11px">Sort</label>' +
@@ -915,13 +940,16 @@ async function runAction(act, b, btn) {
     if (act === 'edit') {
       var v4 = await askForm('✏️ Edit book', [
         { name: 'title', label: 'Title', value: b.title }, { name: 'author', label: 'Author', value: b.author || '', required: false },
-        { name: 'tags', label: 'Tags (separated by commas)', value: (b.tags || []).join(', '), required: false }], 'Save');
+        { name: 'tags', label: 'Tags (separated by commas)', value: (b.tags || []).join(', '), required: false },
+        { name: 'age', label: 'Reading age: little, middle, ya, adult (empty = automatic)', value: b.age || '', required: false, list: ['little', 'middle', 'ya', 'adult'] }], 'Save', {
+        check: async function (v) { return v.age && ['little', 'middle', 'ya', 'adult'].indexOf(v.age.toLowerCase()) < 0 ? 'Reading age must be little, middle, ya or adult (or empty).' : ''; } });
       if (!v4) return null;
       var tags = v4.tags.split(',').map(function (t) { return t.trim(); }).filter(Boolean);
       var newId = null;
       await changeBooks(function (list) {
         var at = idsFor(list).indexOf(id); if (at < 0) throw new Error('That book has changed on GitHub. Reload the page.');
         list[at].title = v4.title; list[at].author = v4.author; list[at].tags = tags;
+        if (v4.age) list[at].age = v4.age.toLowerCase(); else delete list[at].age;
         newId = idsFor(list)[at];
       }, 'Edit book: ' + v4.title);
       if (newId && newId !== id) {                 // a book without ISBN is found by title + author: keep its loans with it
