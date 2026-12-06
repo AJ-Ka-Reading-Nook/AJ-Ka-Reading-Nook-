@@ -183,6 +183,11 @@ function getCoverUrl(isbn) {
   return 'https://books.google.com/books/content?vid=ISBN' + isbn + '&printsec=frontcover&img=1&zoom=1&source=gbs_api';
 }
 
+// A saved cover (from the Jetson's "Fix old books") wins. Otherwise: Google's cover for the ISBN.
+function coverFor(book) {
+  return book.cover || getCoverUrl(book.isbn);
+}
+
 function tinycatUrl(book) {
   if (book.book_id) return 'https://www.librarycat.org/lib/ArjunShah/item/' + book.book_id;
   return 'https://www.librarycat.org/lib/ArjunShah/search/text/' + encodeURIComponent(book.title);
@@ -224,11 +229,11 @@ function openDetail(book, cardEl) {
 
   var coverEl = document.getElementById('detail-cover');
   coverEl.innerHTML = '';
-  if (book.isbn) {
+  if (book.cover || book.isbn) {
     var img = document.createElement('img');
     img.alt = '';
     img.onerror = function() { coverEl.innerHTML = '<div class="detail-cover-ph">' + esc(book.title) + '</div>'; };
-    img.src = getCoverUrl(book.isbn);
+    img.src = coverFor(book);
     coverEl.appendChild(img);
   } else {
     coverEl.innerHTML = '<div class="detail-cover-ph">' + esc(book.title) + '</div>';
@@ -301,10 +306,10 @@ function renderGrid() {
     var card = document.createElement('div'); card.className='book-card';
 
     var cd = document.createElement('div'); cd.className='book-cover';
-    if (book.isbn) {
+    if (book.cover || book.isbn) {
       var img = document.createElement('img'); img.loading='lazy'; img.alt='';
       img.onerror = function() { cd.innerHTML='<div class="cover-ph">'+esc(book.title)+'</div>'; };
-      img.src = getCoverUrl(book.isbn);
+      img.src = coverFor(book);
       cd.appendChild(img);
     } else { cd.innerHTML='<div class="cover-ph">'+esc(book.title)+'</div>'; }
     card.appendChild(cd);
