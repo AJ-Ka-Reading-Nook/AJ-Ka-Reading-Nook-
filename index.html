@@ -4,6 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AJ Ka Reading Nook</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<meta name="theme-color" content="#00acc1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="AJ Ka Reading Nook">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -852,14 +860,31 @@ async function setupAdmin() {
 }
 function signOut() { A = null; LEND = null; clearSession(); LOANS = { loans: {}, holds: {} }; loadPublicLoans().then(function () { onAdminChange(); }); toast('🔒 Signed out'); }
 
+// The scanner lives on the Jetson, so it only answers at home on the Wi-Fi. The address is remembered on this device only.
+async function openScanner(change) {
+  var addr = ''; try { addr = localStorage.getItem('aj_scanner') || ''; } catch (e) {}
+  if (!addr || change) {
+    var v = await askForm('📷 Scanner address', [{ name: 'addr', label: 'Address of the Jetson scanner', value: addr, placeholder: 'http://192.168.0.122:5001' }], 'Save and open', {
+      intro: 'The scanner runs on your Jetson, so this only works at home on your Wi-Fi, with the Jetson switched on. Type the address you use for scanning. It is saved on this device only.',
+      check: async function (x) { return /^https?:\/\/[^\s/]+/i.test(x.addr) ? '' : 'It should start with http://, for example http://192.168.0.122:5001'; } });
+    if (!v) return;
+    addr = v.addr.replace(/\/+$/, '');
+    try { localStorage.setItem('aj_scanner', addr); } catch (e) {}
+  }
+  window.open(addr, '_blank');                  // a new tab: if the Jetson is off, only that tab shows an error and this page stays
+  toast('📷 Opening the scanner… if nothing loads, the Jetson is off or you are away from home.');
+}
+
 function onAdminChange() {
   $('#admin-btn').textContent = A ? '🔓' : '🔑';
   $('#admin-btn').title = A ? 'Sign out' : 'Admin sign in';
   var bar = $('#adminbar');
   if (A && LEND) {
     var late = Object.keys(LEND.loans).filter(function (id) { return isOverdue(LEND.loans[id].due); }).length;
-    bar.innerHTML = '🔓 Admin <a href="#/borrowers">👥 Borrowers</a><a href="#/overdue">⏰ Overdue' + (late ? '<span class="badge">' + late + '</span>' : '') + '</a><a href="#/reports">📊 Reports</a><button id="so">Sign out</button>';
+    bar.innerHTML = '🔓 Admin <a href="#/borrowers">👥 Borrowers</a><a href="#/overdue">⏰ Overdue' + (late ? '<span class="badge">' + late + '</span>' : '') + '</a><a href="#/reports">📊 Reports</a>' +
+      (document.getElementById('apptabs') ? '' : '<button id="scn">📷 Scanner</button><button id="scnset" title="Change the scanner address">⚙</button>') + '<button id="so">Sign out</button>';
     bar.classList.add('show'); $('#so').onclick = signOut;
+    if ($('#scn')) { $('#scn').onclick = function () { openScanner(false); }; $('#scnset').onclick = function () { openScanner(true); }; }
   } else { bar.classList.remove('show'); bar.innerHTML = ''; }
   route();
 }
