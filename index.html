@@ -63,6 +63,7 @@
   .book-genre { font-size: 10px; color: var(--muted); text-transform: capitalize; width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .st { font-size: 9.5px; font-weight: 600; }
   .st.in { color: var(--ok); } .st.out { color: var(--out); } .st.held { color: var(--held); }
+  .more[hidden] { display: none; }
   .more { display: block; margin: 1rem auto; padding: 8px 22px; border: 1px solid var(--border); border-radius: 99px; background: var(--card); color: var(--text); font-size: 13px; }
 
   .crumb { margin: 0.25rem 0 0.6rem; font-size: 12.5px; }
@@ -540,7 +541,7 @@ function renderCatalogParts(keepFilters) {
   $('#results').innerHTML = html || '<div class="empty-note" style="grid-column:1/-1;background:var(--card)">😕 No books match.</div>';
   var more = $('#showmore');
   more.hidden = c.results.length <= S.shown;
-  more.textContent = 'Show more (' + (c.results.length - S.shown) + ' left)';
+  more.textContent = 'Show more (' + Math.max(0, c.results.length - S.shown) + ' left)';
   var chips = '';
   if (S.q) chips += '<button class="chip" data-q="1">“' + esc(S.q) + '” ✕</button>';
   FACETS.forEach(function (f) { (S.f[f.k] || []).forEach(function (v) { chips += '<button class="chip" data-f="' + f.k + '" data-v="' + esc(v) + '">' + esc(f.label(v)) + ' ✕</button>'; }); });
