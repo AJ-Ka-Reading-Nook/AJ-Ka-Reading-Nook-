@@ -7,126 +7,151 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  :root { --teal: #00acc1; --teal-dark: #00838f; --bg: #f0f0f0; --text: #1a1a1a; --muted: #888; --border: #ddd; --card: #ffffff; --detail-bg: #ffffff; --tag-bg: #e0f7fa; --hover: #e8f9fb; --selected: #e0f7fa; --cover-bg: #d8ccb4; --review-text: #444; }
-  body.dark { --bg: #121417; --text: #e8e8e8; --muted: #999; --border: #2a2e33; --card: #1e2126; --detail-bg: #1e2126; --tag-bg: #1a3a3f; --hover: #262b30; --selected: #1a3a3f; --cover-bg: #3a3530; --review-text: #ccc; }
+  :root { --teal: #00acc1; --teal-dark: #00838f; --bg: #f0f0f0; --text: #1a1a1a; --muted: #777; --border: #ddd; --card: #ffffff; --tag-bg: #e0f7fa; --hover: #e8f9fb; --cover-bg: #d8ccb4; --ok: #2e7d32; --out: #c62828; --held: #ef6c00; }
+  body.dark { --bg: #121417; --text: #e8e8e8; --muted: #9a9a9a; --border: #2a2e33; --card: #1e2126; --tag-bg: #1a3a3f; --hover: #262b30; --cover-bg: #3a3530; --ok: #66bb6a; --out: #ef5350; --held: #ffa726; }
   body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; font-size: 14px; }
-  .topbar { background: var(--teal); display: flex; align-items: center; height: 48px; box-shadow: 0 2px 6px rgba(0,0,0,0.2); }
+  a { color: var(--teal-dark); text-decoration: none; }
+  body.dark a { color: #4dd0e1; }
+  button { font-family: inherit; cursor: pointer; }
+
+  .topbar { background: var(--teal); display: flex; align-items: center; height: 48px; box-shadow: 0 2px 6px rgba(0,0,0,0.2); position: sticky; top: 0; z-index: 20; }
   .topbar-logo { background: var(--teal-dark); width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
   .topbar-logo svg { width: 24px; height: 24px; fill: white; }
-  .topbar-title { font-size: 15px; font-weight: 600; color: white; padding: 0 0.75rem; flex: 1; }
-  .topbar-count { font-size: 11px; color: rgba(255,255,255,0.8); padding: 0 0.75rem; white-space: nowrap; }
-  .sortbar { background: var(--card); border-bottom: 1px solid var(--border); padding: 0.5rem 0.75rem; display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
-  .sortbar label { font-size: 10px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; }
-  .sortbar select { font-family: 'Inter', sans-serif; font-size: 12px; padding: 4px 6px; border: 1px solid var(--border); border-radius: 4px; background: var(--card); color: var(--text); cursor: pointer; outline: none; }
-  .page-info { margin-left: auto; font-size: 11px; color: var(--muted); }
-  .per-page-wrap { display: flex; align-items: center; gap: 0.3rem; font-size: 10px; color: var(--muted); font-weight: 600; text-transform: uppercase; }
-  .filter-banner { display:none; background: var(--teal-dark); color:white; padding: 0.5rem 0.75rem; font-size:12px; align-items:center; gap:0.5rem; }
-  .filter-banner.show { display:flex; }
-  .filter-clear { margin-left:auto; background:rgba(255,255,255,0.2); border:none; color:white; font-size:11px; padding:3px 10px; border-radius:99px; cursor:pointer; font-family:'Inter',sans-serif; }
+  .topbar-title { font-size: 15px; font-weight: 600; color: white !important; padding: 0 0.75rem; flex: 1; }
+  .topbar-count { font-size: 11px; color: rgba(255,255,255,0.85); padding: 0 0.5rem; white-space: nowrap; }
+  .round { background: rgba(255,255,255,0.15); border: none; color: white; width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 0.5rem; font-size: 16px; }
 
-  .detail-panel { display:none; background:var(--detail-bg); border:1px solid var(--border); border-radius:8px; margin:0.75rem 0.75rem 0; overflow:hidden; box-shadow:0 4px 20px rgba(0,0,0,0.1); }
-  .detail-panel.open { display:block; }
-  .detail-header { background:var(--teal); padding:0.85rem 1rem; display:flex; align-items:center; justify-content:space-between; gap:0.75rem; }
-  .detail-header-title { font-size:14px; font-weight:600; color:white; line-height:1.3; flex:1; }
-  .detail-close { background:rgba(255,255,255,0.2); border:none; color:white; width:28px; height:28px; border-radius:50%; font-size:16px; cursor:pointer; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
-  .detail-body { display:flex; gap:1rem; padding:1rem; }
-  .detail-cover { width:90px; min-width:90px; height:130px; border-radius:3px 6px 6px 3px; overflow:hidden; box-shadow:-3px 0 0 rgba(0,0,0,0.15),4px 4px 10px rgba(0,0,0,0.18); background:var(--cover-bg); flex-shrink:0; }
-  .detail-cover img { width:100%; height:100%; object-fit:cover; display:block; }
-  .detail-cover-ph { width:100%; height:100%; display:flex; align-items:center; justify-content:center; background:linear-gradient(145deg,#d8ccb4,#c4b898); font-size:9px; color:#7a6a50; text-align:center; padding:6px; font-style:italic; line-height:1.3; }
-  .detail-meta { flex:1; min-width:0; display:flex; flex-direction:column; gap:0.4rem; }
-  .detail-author { font-size:13px; color:var(--teal-dark); font-weight:600; cursor:pointer; display:inline-block; border-bottom:1px dashed var(--teal-dark); width:fit-content; }
-  .detail-info { font-size:11.5px; color:var(--muted); line-height:1.5; }
-  .detail-info strong { color:var(--text); font-weight:500; }
-  .detail-genre-link { display:inline; font-size:11.5px; color:var(--teal-dark); font-weight:500; cursor:pointer; border-bottom:1px dashed var(--teal-dark); text-transform:capitalize; }
-  .detail-tags { padding:0 1rem 0.75rem; display:flex; flex-wrap:wrap; gap:4px; }
-  .detail-tag { font-size:10px; padding:2px 8px; border-radius:99px; background:var(--tag-bg); color:var(--teal-dark); font-weight:500; }
-  .detail-btn { display:block; margin:0 1rem 1rem; text-align:center; background:var(--teal); color:white; padding:0.55rem 1rem; border-radius:6px; font-size:13px; font-weight:600; text-decoration:none; }
-  .detail-review { padding:0.75rem 1rem 1rem; font-size:12px; color:var(--review-text); line-height:1.6; border-top:1px solid var(--border); }
-  .detail-review-label { font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:0.1em; color:var(--muted); margin-bottom:0.3rem; }
-  .star { color:#f5c518; font-size:13px; } .star.empty { color:#ddd; }
+  .adminbar { background: var(--teal-dark); color: white; padding: 0.4rem 0.75rem; display: none; gap: 0.4rem; flex-wrap: wrap; align-items: center; font-size: 12px; }
+  .adminbar.show { display: flex; }
+  .adminbar a, .adminbar button { color: white !important; background: rgba(255,255,255,0.18); border: 0; border-radius: 99px; padding: 4px 12px; font-size: 12px; }
+  .adminbar .badge { background: #c62828; border-radius: 99px; padding: 0 6px; margin-left: 4px; }
 
-  .main { padding:0.75rem; }
-  .books-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(110px,1fr)); gap:1px; background:var(--border); border:1px solid var(--border); border-radius:6px; overflow:hidden; width:100%; }
-  .book-card { background:var(--card); display:flex; flex-direction:column; align-items:center; text-align:center; padding:0.7rem 0.4rem 0.65rem; gap:0.4rem; transition:background 0.1s; min-width:0; overflow:hidden; cursor:pointer; }
-  .book-card:hover { background:var(--hover); }
-  .book-card.selected { background:var(--tag-bg); outline:2px solid var(--teal); }
-  .book-cover { width:64px; height:92px; border-radius:2px 5px 5px 2px; overflow:hidden; box-shadow:-2px 0 0 rgba(0,0,0,0.12),2px 2px 6px rgba(0,0,0,0.18); background:var(--cover-bg); flex-shrink:0; }
-  .book-cover img { width:100%; height:100%; object-fit:cover; display:block; }
-  .cover-ph { width:100%; height:100%; display:flex; align-items:center; justify-content:center; background:linear-gradient(145deg,#d8ccb4,#c4b898); font-size:7.5px; color:#7a6a50; text-align:center; padding:4px; font-style:italic; line-height:1.3; }
-  .book-title { font-size:11px; font-weight:600; line-height:1.3; color:var(--text); display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; width:100%; }
-  .book-author { font-size:10px; color:var(--teal-dark); font-weight:500; width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-  .book-genre { font-size:10px; color:var(--muted); text-transform:capitalize; width:100%; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  #app { padding: 0.75rem; max-width: 1200px; margin: 0 auto; }
+  .hero { margin: 0.5rem 0 0.25rem; }
+  .bigsearch { width: 100%; font-family: inherit; font-size: 18px; padding: 14px 16px; border: 2px solid var(--border); border-radius: 12px; background: var(--card); color: var(--text); outline: none; }
+  .bigsearch:focus { border-color: var(--teal); }
+  .quick { display: flex; gap: 0.5rem; flex-wrap: wrap; margin: 0.6rem 0; font-size: 12.5px; }
+  .quick a, .pill { background: var(--card); border: 1px solid var(--border); padding: 5px 12px; border-radius: 99px; color: var(--text); }
+  body.dark .quick a { color: var(--text); }
 
-  .pagination { display:flex; align-items:center; justify-content:center; gap:3px; padding:1rem 0 0.5rem; flex-wrap:wrap; }
-  .pg-btn { font-family:'Inter',sans-serif; font-size:12px; min-width:30px; height:30px; padding:0 6px; border:1px solid var(--border); border-radius:4px; background:var(--card); color:var(--text); cursor:pointer; display:flex; align-items:center; justify-content:center; }
-  .pg-btn:hover:not(:disabled) { background:var(--teal); color:white; border-color:var(--teal); }
-  .pg-btn.active { background:var(--teal); color:white; border-color:var(--teal); font-weight:600; }
-  .pg-btn:disabled { opacity:0.3; cursor:default; }
-  .pg-dots { font-size:12px; color:var(--muted); padding:0 2px; line-height:30px; }
-  .pg-label { font-size:11px; color:var(--muted); margin-left:0.4rem; }
+  .layout { display: grid; grid-template-columns: 250px 1fr; gap: 1rem; align-items: start; }
+  #filters { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 0.4rem 0.75rem 0.75rem; }
+  #filters details { border-bottom: 1px solid var(--border); padding: 0.5rem 0; }
+  #filters details:last-child { border-bottom: 0; }
+  #filters summary { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--muted); cursor: pointer; }
+  #filters label { display: flex; align-items: center; gap: 6px; padding: 3px 0; font-size: 12.5px; cursor: pointer; }
+  #filters label span.n { margin-left: auto; color: var(--muted); font-size: 11px; }
+  #filters label.zero { opacity: 0.45; }
+  #filters .showall { background: none; border: 0; color: var(--teal-dark); font-size: 11.5px; padding: 3px 0; }
+  #filter-toggle { display: none; width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--card); color: var(--text); font-size: 14px; margin-bottom: 0.5rem; }
+  .resultbar { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 0.5rem; }
+  .resultbar select { font-family: inherit; font-size: 12px; padding: 4px 6px; border: 1px solid var(--border); border-radius: 4px; background: var(--card); color: var(--text); }
+  .resultbar .count { font-weight: 600; }
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 0.5rem; }
+  .chip { background: var(--teal); color: white; border: 0; border-radius: 99px; padding: 3px 10px; font-size: 12px; }
+  .chip.clear { background: transparent; color: var(--teal-dark); text-decoration: underline; }
+
+  .books-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(112px,1fr)); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
+  .book-card { background: var(--card); display: flex; flex-direction: column; align-items: center; text-align: center; padding: 0.7rem 0.4rem 0.65rem; gap: 0.35rem; min-width: 0; overflow: hidden; color: var(--text) !important; }
+  .book-card:hover { background: var(--hover); }
+  .book-cover { width: 64px; height: 92px; border-radius: 2px 5px 5px 2px; overflow: hidden; box-shadow: -2px 0 0 rgba(0,0,0,0.12),2px 2px 6px rgba(0,0,0,0.18); background: var(--cover-bg); flex-shrink: 0; }
+  .book-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .cover-ph { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; background: linear-gradient(145deg,#d8ccb4,#c4b898); font-size: 7.5px; color: #7a6a50; text-align: center; padding: 4px; font-style: italic; line-height: 1.3; }
+  .book-title { font-size: 11px; font-weight: 600; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; width: 100%; }
+  .book-author { font-size: 10px; color: var(--teal-dark); font-weight: 500; width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  body.dark .book-author { color: #4dd0e1; }
+  .book-genre { font-size: 10px; color: var(--muted); text-transform: capitalize; width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .st { font-size: 9.5px; font-weight: 600; }
+  .st.in { color: var(--ok); } .st.out { color: var(--out); } .st.held { color: var(--held); }
+  .more { display: block; margin: 1rem auto; padding: 8px 22px; border: 1px solid var(--border); border-radius: 99px; background: var(--card); color: var(--text); font-size: 13px; }
+
+  .crumb { margin: 0.25rem 0 0.6rem; font-size: 12.5px; }
+  .panel { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 1rem; margin-bottom: 0.9rem; }
+  .bookpage { display: grid; grid-template-columns: 160px 1fr; gap: 1.2rem; }
+  .bigcover { width: 160px; height: 230px; border-radius: 3px 8px 8px 3px; overflow: hidden; box-shadow: -3px 0 0 rgba(0,0,0,0.15),5px 5px 14px rgba(0,0,0,0.22); background: var(--cover-bg); }
+  .bigcover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .bigcover .cover-ph { font-size: 12px; }
+  h1 { font-size: 22px; line-height: 1.25; margin-bottom: 0.25rem; }
+  h2 { font-size: 15px; margin: 0 0 0.6rem; }
+  .byline { font-size: 14px; margin-bottom: 0.4rem; }
+  .seriesline { font-size: 13px; margin-bottom: 0.5rem; }
+  .avail { display: inline-block; padding: 4px 12px; border-radius: 99px; font-size: 13px; font-weight: 600; margin: 0.3rem 0 0.6rem; background: var(--tag-bg); }
+  .avail.in { color: var(--ok); } .avail.out { color: var(--out); } .avail.held { color: var(--held); }
+  .summary { line-height: 1.65; font-size: 13.5px; margin: 0.6rem 0; white-space: pre-line; }
+  dl.facts { display: grid; grid-template-columns: max-content 1fr; gap: 3px 14px; font-size: 12.5px; margin: 0.6rem 0; }
+  dl.facts dt { color: var(--muted); }
+  .tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 0.5rem; }
+  .tag { font-size: 11px; padding: 3px 10px; border-radius: 99px; background: var(--tag-bg); color: var(--teal-dark) !important; font-weight: 500; }
+  body.dark .tag { color: #4dd0e1 !important; }
+  .stars .star { color: #f5c518; } .stars .empty { color: #ddd; }
+  .shelf { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 6px; }
+  .shelf a { flex: 0 0 92px; text-align: center; color: var(--text) !important; font-size: 10.5px; line-height: 1.3; }
+  .shelf .book-cover { width: 72px; height: 104px; margin: 0 auto 4px; }
+  .shelf a.here { outline: 2px solid var(--teal); border-radius: 6px; padding: 2px; }
+  .shelf .num { color: var(--muted); font-size: 10px; }
+  .admin-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 0.7rem; padding-top: 0.7rem; border-top: 1px dashed var(--border); }
+  .btn { border: 0; border-radius: 6px; background: var(--teal); color: white; padding: 7px 14px; font-size: 13px; font-weight: 500; }
+  .btn.grey { background: #888; } .btn.red { background: var(--out); } .btn.orange { background: var(--held); }
+  .btn.small { padding: 4px 10px; font-size: 12px; }
+  table.list { width: 100%; border-collapse: collapse; font-size: 13px; }
+  table.list th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); padding: 6px 8px; border-bottom: 1px solid var(--border); }
+  table.list td { padding: 8px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+  .late { color: var(--out); font-weight: 600; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit,minmax(130px,1fr)); gap: 0.6rem; margin-bottom: 0.9rem; }
+  .tile { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 0.8rem; }
+  .tile b { display: block; font-size: 24px; color: var(--teal-dark); }
+  body.dark .tile b { color: #4dd0e1; }
+  .empty-note { padding: 2rem 1rem; text-align: center; color: var(--muted); }
+
+  #modal { position: fixed; inset: 0; background: rgba(0,0,0,0.5); display: none; align-items: center; justify-content: center; z-index: 50; padding: 1rem; }
+  #modal.show { display: flex; }
+  #modal .box { background: var(--card); border-radius: 12px; padding: 1.2rem; width: 100%; max-width: 420px; max-height: 90vh; overflow: auto; }
+  #modal h2 { font-size: 17px; margin-bottom: 0.7rem; }
+  #modal label { display: block; font-size: 12px; font-weight: 600; margin: 0.6rem 0 0.2rem; }
+  #modal input { width: 100%; font-family: inherit; font-size: 14px; padding: 9px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); color: var(--text); }
+  #modal .hint { font-size: 12px; color: var(--muted); margin-top: 0.4rem; line-height: 1.5; }
+  #modal .err { color: var(--out); font-size: 13px; margin-top: 0.5rem; }
+  #modal .row { display: flex; gap: 8px; margin-top: 1rem; justify-content: flex-end; }
+  #toast { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); background: #263238; color: white; padding: 10px 18px; border-radius: 99px; font-size: 13px; display: none; z-index: 60; max-width: 90vw; }
+  #toast.show { display: block; } #toast.bad { background: var(--out); }
+  .footer { text-align: center; color: var(--muted); font-size: 11.5px; padding: 1.5rem 0 2rem; }
+
+  @media (max-width: 800px) {
+    .layout { grid-template-columns: 1fr; }
+    #filters { display: none; }
+    #filters.open { display: block; }
+    #filter-toggle { display: block; }
+    .bookpage { grid-template-columns: 110px 1fr; gap: 0.8rem; }
+    .bigcover { width: 110px; height: 158px; }
+    h1 { font-size: 18px; }
+  }
 </style>
 </head>
 <body>
 
 <div class="topbar">
-  <div class="topbar-logo"><svg viewBox="0 0 24 24"><path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-1 14H7v-2h10v2zm0-4H7v-2h10v2zm0-4H7V6h10v2z"/></svg></div>
-  <span class="topbar-title">AJ Ka Reading Nook</span>
-  <button id="dark-toggle" style="background:rgba(255,255,255,0.15); border:none; color:white; width:34px; height:34px; border-radius:50%; cursor:pointer; display:flex; align-items:center; justify-content:center; margin-right:0.5rem; font-size:16px;" title="Toggle dark mode">🌙</button>
-  <span class="topbar-count">412 books</span>
+  <a class="topbar-logo" href="#/" title="Home"><svg viewBox="0 0 24 24"><path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-1 14H7v-2h10v2zm0-4H7v-2h10v2zm0-4H7V6h10v2z"/></svg></a>
+  <a class="topbar-title" href="#/">AJ Ka Reading Nook</a>
+  <button class="round" id="admin-btn" title="Admin sign in">🔑</button>
+  <button class="round" id="dark-toggle" title="Toggle dark mode">🌙</button>
+  <span class="topbar-count" id="topbar-count"></span>
 </div>
+<div class="adminbar" id="adminbar"></div>
 
-<div class="sortbar">
-  <label>Sort by</label>
-  <select id="sort-select">
-    <option value="title">Title A–Z</option>
-    <option value="title_desc">Title Z–A</option>
-    <option value="author">Author A–Z</option>
-  </select>
-  <label>Genre</label>
-  <select id="genre-select">
-    <option value="">All Genres</option>
-  </select>
-  <div class="per-page-wrap">
-    <label>Per page</label>
-    <select id="per-page-select">
-      <option value="30">30</option>
-      <option value="60" selected>60</option>
-      <option value="90">90</option>
-    </select>
-  </div>
-  <span class="page-info" id="page-info"></span>
-</div>
-
-<div class="filter-banner" id="filter-banner">
-  <span id="filter-label"></span>
-  <button class="filter-clear" id="filter-clear-btn">✕ Show all</button>
-</div>
-
-<div class="detail-panel" id="detail-panel">
-  <div class="detail-header">
-    <span class="detail-header-title" id="detail-title"></span>
-    <button class="detail-close" id="detail-close">✕</button>
-  </div>
-  <div class="detail-body">
-    <div class="detail-cover" id="detail-cover"></div>
-    <div class="detail-meta" id="detail-meta"></div>
-  </div>
-  <div class="detail-tags" id="detail-tags"></div>
-  <a class="detail-btn" id="detail-btn" href="#" target="_blank">More Details ↗</a>
-  <div class="detail-review" id="detail-review"></div>
-</div>
-
-<div class="main">
-  <div class="books-grid" id="books-grid"></div>
-  <div class="pagination" id="pagination"></div>
-</div>
+<div id="app"></div>
+<div id="modal"><div class="box" id="modal-box"></div></div>
+<div id="toast"></div>
 
 <script src="books.js"></script>
 <script>
-var books = ALL_BOOKS.slice();
-var filteredBooks = null;
-var page = 1, perPage = 60, sortMode = 'title';
-var selectedCard = null;
+'use strict';
+// ====================================================================== settings
+var OWNER = 'AJ-Ka-Reading-Nook', REPO = 'AJ-Ka-Reading-Nook-', BRANCH = 'main';
+(function () {                       // on github.io the owner and repo come from the address
+  var m = location.hostname.match(/^(.+)\.github\.io$/), seg = location.pathname.split('/')[1];
+  if (m && seg) { OWNER = m[1]; REPO = seg; }
+})();
+var LOAN_DAYS = 14;
 
 var GENRE_PRIORITY = ['fantasy','science fiction','dystopia','dystopian','mystery','thriller',
   'horror','romance','historical fiction','crime','suspense','biography','memoir','autobiography',
@@ -136,249 +161,883 @@ var GENRE_PRIORITY = ['fantasy','science fiction','dystopia','dystopian','myster
   "children's literature","children's fiction","children's books","children's",'children','juvenile',
   'kids','classics','classic'];
 
+// ====================================================================== small helpers
+function $(sel, root) { return (root || document).querySelector(sel); }
+function esc(s) { return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function norm(s) { return String(s || '').normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase(); }
+function slug(s) { return norm(s).replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 80); }
+function cleanIsbn(s) { return String(s || '').toUpperCase().replace(/[^0-9X]/g, ''); }
+function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+function pad(n) { return (n < 10 ? '0' : '') + n; }
+function dstr(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+function today() { return dstr(new Date()); }
+function parseDay(s) { var p = String(s).split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
+function addDays(s, n) { var d = parseDay(s); d.setDate(d.getDate() + n); return dstr(d); }
+function daysBetween(a, b) { return Math.round((parseDay(b) - parseDay(a)) / 86400000); }
+var MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function fmtDate(s) { if (!s) return ''; var d = parseDay(s); return d.getDate() + ' ' + MONTHS[d.getMonth()] + ' ' + d.getFullYear(); }
+function titleCase(s) { return String(s).replace(/(^|[\s(\/-])([a-z])/g, function (m, a, c) { return a + c.toUpperCase(); }); }
+function sortNum(a, b) { return a - b; }
+
 function getFirstTag(tags) {
   if (!tags || !tags.length) return '';
-  for (var i=0;i<GENRE_PRIORITY.length;i++) {
-    for (var j=0;j<tags.length;j++) {
+  for (var i = 0; i < GENRE_PRIORITY.length; i++)
+    for (var j = 0; j < tags.length; j++)
       if (tags[j].toLowerCase() === GENRE_PRIORITY[i]) return tags[j];
-    }
+  for (var j2 = 0; j2 < tags.length; j2++) {
+    var lower = tags[j2].toLowerCase();
+    if ((lower.endsWith(' fiction') || lower.endsWith(' stories')) && lower !== 'fiction' && lower !== 'non-fiction') return tags[j2];
   }
-  for (var j=0;j<tags.length;j++) {
-    var lower = tags[j].toLowerCase();
-    if ((lower.endsWith(' fiction') || lower.endsWith(' stories')) && lower !== 'fiction' && lower !== 'non-fiction') return tags[j];
-  }
-  for (var j=0;j<tags.length;j++) {
-    if (tags[j].toLowerCase() === 'fiction' || tags[j].toLowerCase() === 'non-fiction') return tags[j];
-  }
+  for (var j3 = 0; j3 < tags.length; j3++)
+    if (tags[j3].toLowerCase() === 'fiction' || tags[j3].toLowerCase() === 'non-fiction') return tags[j3];
   return tags[0];
-}
-
-var GENRE_COUNTS = {};
-ALL_BOOKS.forEach(function(b){
-  var g = getFirstTag(b.tags);
-  if (!g) return;
-  var key = g.toLowerCase();
-  if (!GENRE_COUNTS[key]) GENRE_COUNTS[key] = {label: g, count: 0};
-  GENRE_COUNTS[key].count++;
-});
-
-function populateGenreSelect() {
-  var sel = document.getElementById('genre-select');
-  var keys = Object.keys(GENRE_COUNTS).sort(function(a,b){
-    return GENRE_COUNTS[a].label.localeCompare(GENRE_COUNTS[b].label);
-  });
-  keys.forEach(function(key){
-    var opt = document.createElement('option');
-    opt.value = key;
-    opt.textContent = GENRE_COUNTS[key].label + ' (' + GENRE_COUNTS[key].count + ')';
-    sel.appendChild(opt);
-  });
-}
-
-function esc(s) {
-  return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 }
 
 function getCoverUrl(isbn) {
   return 'https://books.google.com/books/content?vid=ISBN' + isbn + '&printsec=frontcover&img=1&zoom=1&source=gbs_api';
 }
-
 // A saved cover (from the Jetson's "Fix old books") wins. Otherwise: Google's cover for the ISBN.
-function coverFor(book) {
-  return book.cover || getCoverUrl(book.isbn);
+function coverFor(book) { return book.cover || getCoverUrl(book.isbn); }
+function coverHtml(b) {
+  var ph = '<div class="cover-ph">' + esc(b.title) + '</div>';
+  if (!(b.cover || b.isbn)) return ph;
+  return '<img loading="lazy" alt="" src="' + esc(coverFor(b)) + '" data-title="' + esc(b.title) + '" onerror="coverFail(this)">';
+}
+function coverFail(img) {
+  var d = document.createElement('div'); d.className = 'cover-ph'; d.textContent = img.getAttribute('data-title');
+  img.replaceWith(d);
 }
 
-function tinycatUrl(book) {
-  if (book.book_id) return 'https://www.librarycat.org/lib/ArjunShah/item/' + book.book_id;
-  return 'https://www.librarycat.org/lib/ArjunShah/search/text/' + encodeURIComponent(book.title);
-}
+// ====================================================================== the books
+var BOOKS = [], BY_ID = {}, SERIES_LABEL = {}, TAG_LABEL = {}, TAG_COUNT = {}, GENRE_LABEL = {};
 
-function filterByAuthor(author) {
-  closeDetail();
-  filteredBooks = ALL_BOOKS.filter(function(b){ return b.author === author; });
-  books = filteredBooks.slice(); page = 1;
-  document.getElementById('filter-label').innerHTML = 'Books by <strong>' + esc(author) + '</strong> (' + filteredBooks.length + ')';
-  document.getElementById('filter-banner').classList.add('show');
-  document.getElementById('genre-select').value = '';
-  render();
-}
-
-function filterByGenre(genre) {
-  closeDetail();
-  filteredBooks = ALL_BOOKS.filter(function(b){ return getFirstTag(b.tags).toLowerCase() === genre.toLowerCase(); });
-  books = filteredBooks.slice(); page = 1;
-  document.getElementById('filter-label').innerHTML = 'Genre: <strong>' + esc(genre) + '</strong> (' + filteredBooks.length + ' books)';
-  document.getElementById('filter-banner').classList.add('show');
-  document.getElementById('genre-select').value = genre.toLowerCase();
-  render();
-}
-
-function clearFilter() {
-  filteredBooks = null; books = ALL_BOOKS.slice(); page = 1;
-  document.getElementById('filter-banner').classList.remove('show');
-  document.getElementById('genre-select').value = '';
-  closeDetail(); render();
-}
-
-function openDetail(book, cardEl) {
-  if (selectedCard) selectedCard.classList.remove('selected');
-  selectedCard = cardEl;
-  cardEl.classList.add('selected');
-
-  document.getElementById('detail-title').textContent = book.title;
-
-  var coverEl = document.getElementById('detail-cover');
-  coverEl.innerHTML = '';
-  if (book.cover || book.isbn) {
-    var img = document.createElement('img');
-    img.alt = '';
-    img.onerror = function() { coverEl.innerHTML = '<div class="detail-cover-ph">' + esc(book.title) + '</div>'; };
-    img.src = coverFor(book);
-    coverEl.appendChild(img);
-  } else {
-    coverEl.innerHTML = '<div class="detail-cover-ph">' + esc(book.title) + '</div>';
-  }
-
-  var genre = getFirstTag(book.tags);
-  var meta = document.getElementById('detail-meta');
-  meta.innerHTML = '';
-
-  var authorEl = document.createElement('div');
-  authorEl.className = 'detail-author';
-  authorEl.innerHTML = esc(book.author) + ' <span style="font-size:10px;opacity:0.6">↗</span>';
-  authorEl.addEventListener('click', (function(a){ return function(){ filterByAuthor(a); }; })(book.author));
-  meta.appendChild(authorEl);
-
-  if (genre) {
-    var gd = document.createElement('div'); gd.className='detail-info';
-    gd.innerHTML = '<strong>Genre:</strong> ';
-    var gl = document.createElement('span'); gl.className='detail-genre-link';
-    gl.innerHTML = esc(genre) + ' <span style="font-size:10px;opacity:0.6">↗</span>';
-    gl.addEventListener('click', (function(g){ return function(){ filterByGenre(g); }; })(genre));
-    gd.appendChild(gl); meta.appendChild(gd);
-  }
-
-  if (book.publication) { var d=document.createElement('div'); d.className='detail-info'; d.innerHTML='<strong>Published:</strong> '+esc(book.publication); meta.appendChild(d); }
-  if (book.language) { var d=document.createElement('div'); d.className='detail-info'; d.innerHTML='<strong>Language:</strong> '+esc(book.language); meta.appendChild(d); }
-  if (book.isbn) { var d=document.createElement('div'); d.className='detail-info'; d.innerHTML='<strong>ISBN:</strong> '+esc(book.isbn); meta.appendChild(d); }
-  if (book.rating) {
-    var n = parseInt(book.rating)||0;
-    if (n) {
-      var rd=document.createElement('div'); rd.style.display='flex'; rd.style.gap='2px'; rd.style.marginTop='2px';
-      for (var i=1;i<=5;i++) { var s=document.createElement('span'); s.className='star'+(i>n?' empty':''); s.textContent='★'; rd.appendChild(s); }
-      meta.appendChild(rd);
+function idsFor(list) {                // the same book always gets the same link: ISBN, else title + author
+  var used = {};
+  return list.map(function (b) {
+    var base = cleanIsbn(b.isbn) || slug((b.title || '') + ' ' + (b.author || '')) || 'book', id = base;
+    if (used[id]) {
+      base = slug((b.title || '') + ' ' + (b.author || '')) || base; id = base;
+      for (var n = 2; used[id]; n++) id = base + '-' + n;
     }
-  }
-
-  var tagsEl = document.getElementById('detail-tags');
-  tagsEl.innerHTML = '';
-  (book.tags||[]).forEach(function(t){ var sp=document.createElement('span'); sp.className='detail-tag'; sp.textContent=t; tagsEl.appendChild(sp); });
-
-  document.getElementById('detail-btn').href = tinycatUrl(book);
-
-  var rEl = document.getElementById('detail-review');
-  if (book.review) { rEl.innerHTML='<div class="detail-review-label">Review</div>'+esc(book.review); rEl.style.display=''; }
-  else rEl.style.display='none';
-
-  document.getElementById('detail-panel').classList.add('open');
-  document.getElementById('detail-panel').scrollIntoView({behavior:'smooth',block:'start'});
-}
-
-function closeDetail() {
-  document.getElementById('detail-panel').classList.remove('open');
-  if (selectedCard) { selectedCard.classList.remove('selected'); selectedCard = null; }
-}
-
-function sortBooks() {
-  if (sortMode==='title') books.sort(function(a,b){return a.title.localeCompare(b.title);});
-  else if (sortMode==='title_desc') books.sort(function(a,b){return b.title.localeCompare(a.title);});
-  else books.sort(function(a,b){return (a.author||'').localeCompare(b.author||'');});
-}
-
-function renderGrid() {
-  var grid = document.getElementById('books-grid');
-  var start = (page-1)*perPage;
-  var slice = books.slice(start, start+perPage);
-  grid.innerHTML = ''; selectedCard = null;
-
-  slice.forEach(function(book) {
-    var genre = getFirstTag(book.tags);
-    var card = document.createElement('div'); card.className='book-card';
-
-    var cd = document.createElement('div'); cd.className='book-cover';
-    if (book.cover || book.isbn) {
-      var img = document.createElement('img'); img.loading='lazy'; img.alt='';
-      img.onerror = function() { cd.innerHTML='<div class="cover-ph">'+esc(book.title)+'</div>'; };
-      img.src = coverFor(book);
-      cd.appendChild(img);
-    } else { cd.innerHTML='<div class="cover-ph">'+esc(book.title)+'</div>'; }
-    card.appendChild(cd);
-
-    var td=document.createElement('div'); td.className='book-title'; td.textContent=book.title; card.appendChild(td);
-    var ad=document.createElement('div'); ad.className='book-author'; ad.textContent=book.author; card.appendChild(ad);
-    if (genre) { var gd=document.createElement('div'); gd.className='book-genre'; gd.textContent=genre; card.appendChild(gd); }
-
-    card.addEventListener('click', (function(b,c){ return function(){ openDetail(b,c); }; })(book,card));
-    grid.appendChild(card);
+    used[id] = 1;
+    return id;
   });
-
-  document.getElementById('page-info').textContent = (start+1)+'–'+Math.min(start+perPage,books.length)+' of '+books.length;
-  window.scrollTo(0,0);
 }
+function seriesKey(name) { return norm(name).replace(/^the\s+/, '').replace(/[^a-z0-9]+/g, ' ').trim(); }
 
-function renderPagination() {
-  var total = Math.ceil(books.length/perPage);
-  var pag = document.getElementById('pagination');
-  pag.innerHTML = '';
-  function mkBtn(label, cb, disabled, active) {
-    var b = document.createElement('button');
-    b.className = 'pg-btn'+(active?' active':'');
-    b.textContent = label; b.disabled = !!disabled;
-    if (cb) b.addEventListener('click', cb);
-    pag.appendChild(b);
-  }
-  mkBtn('‹', function(){page--;render();}, page===1, false);
-  var pages=[];
-  if(total<=7) { for(var i=1;i<=total;i++) pages.push(i); }
-  else { pages=[1]; if(page>3) pages.push('…'); for(var i=Math.max(2,page-1);i<=Math.min(total-1,page+1);i++) pages.push(i); if(page<total-2) pages.push('…'); pages.push(total); }
-  pages.forEach(function(p) {
-    if(p==='…') { var s=document.createElement('span'); s.className='pg-dots'; s.textContent='…'; pag.appendChild(s); }
-    else mkBtn(p, (function(pp){ return function(){ page=pp; render(); }; })(p), false, p===page);
+function prepBooks(list) {
+  var ids = idsFor(list), seriesSpell = {};
+  BOOKS = list.map(function (b, i) {
+    b._i = i; b._id = ids[i];
+    var y = parseInt(b.date, 10);
+    if (!(y > 0)) { var m = String(b.publication || '').match(/\((\d{4})\)/); y = m ? +m[1] : 0; }
+    b._year = y || 0;
+    var pub = String(b.publication || '').replace(/\s*\(.*$/, '').replace(/,?\s*\d+\s*pages.*$/, '').trim();
+    b._publisher = /^unknown publisher$/i.test(pub) ? '' : pub;
+    var pm = String(b.publication || '').match(/(\d{1,5})\s*pages/);
+    b._pages = b.pages || (pm ? +pm[1] : 0);
+    b._series = b.series || '';
+    b._num = (b.series_number === '' || b.series_number == null) ? '' : Number(b.series_number);
+    b._skey = b._series ? seriesKey(b._series) : '';
+    if (b._skey) { var sp = seriesSpell[b._skey] = seriesSpell[b._skey] || {}; sp[b._series] = (sp[b._series] || 0) + 1; }
+    b._genre = getFirstTag(b.tags);
+    b._tags = []; var seen = {};
+    (b.tags || []).forEach(function (t) { var k = t.toLowerCase(); if (!seen[k]) { seen[k] = 1; b._tags.push(k); } });
+    b._hay = norm([b.title, b.author, b._series, (b.tags || []).join(' '), cleanIsbn(b.isbn)].join(' '));
+    b._titleN = norm(b.title); b._authorN = norm(b.author);
+    return b;
   });
-  mkBtn('›', function(){page++;render();}, page===total, false);
-  var lbl=document.createElement('span'); lbl.className='pg-label'; lbl.textContent='Page '+page+' of '+total; pag.appendChild(lbl);
+  BY_ID = {}; TAG_LABEL = {}; TAG_COUNT = {}; GENRE_LABEL = {}; SERIES_LABEL = {};
+  BOOKS.forEach(function (b) {
+    BY_ID[b._id] = b;
+    (b.tags || []).forEach(function (t) { var k = t.toLowerCase(); TAG_LABEL[k] = TAG_LABEL[k] || t; });
+    b._tags.forEach(function (k) { TAG_COUNT[k] = (TAG_COUNT[k] || 0) + 1; });
+    if (b._genre) GENRE_LABEL[b._genre.toLowerCase()] = b._genre;
+  });
+  Object.keys(seriesSpell).forEach(function (k) {
+    var sp = seriesSpell[k]; SERIES_LABEL[k] = Object.keys(sp).sort(function (a, c) { return sp[c] - sp[a]; })[0];
+  });
+  var count = BOOKS.length + ' book' + (BOOKS.length === 1 ? '' : 's');
+  $('#topbar-count').textContent = count;
 }
 
-function render() { sortBooks(); renderGrid(); renderPagination(); }
-
-document.getElementById('sort-select').addEventListener('change', function(e){ sortMode=e.target.value; page=1; render(); });
-document.getElementById('per-page-select').addEventListener('change', function(e){ perPage=parseInt(e.target.value); page=1; render(); });
-document.getElementById('genre-select').addEventListener('change', function(e){
-  var key = e.target.value;
-  if (key) filterByGenre(GENRE_COUNTS[key].label);
-  else clearFilter();
-});
-document.getElementById('detail-close').addEventListener('click', closeDetail);
-document.getElementById('filter-clear-btn').addEventListener('click', clearFilter);
-
-// Dark mode toggle
-var darkBtn = document.getElementById('dark-toggle');
-function applyDarkMode(dark) {
-  if (dark) { document.body.classList.add('dark'); darkBtn.textContent = '☀️'; }
-  else { document.body.classList.remove('dark'); darkBtn.textContent = '🌙'; }
+// ====================================================================== who has what (loans)
+// Visitors read loans.json: only due dates and "on hold" flags, no names.
+// Admins read the same thing from the private (encrypted) lending file.
+var LOANS = { loans: {}, holds: {} }, LOANS_LOADED = false;
+function statusOf(b) { return LOANS.loans[b._id] ? 'out' : (LOANS.holds[b._id] ? 'held' : 'in'); }
+function statusLabel(b) {
+  var s = statusOf(b);
+  if (s === 'out') return '📕 On loan, due ' + fmtDate(LOANS.loans[b._id].due) + (LOANS.holds[b._id] ? ' · 🔖 reserved' : '');
+  if (s === 'held') return '🔖 Reserved';
+  return '✅ Available';
 }
-try {
-  var saved = localStorage.getItem('aj-dark-mode');
-  applyDarkMode(saved === '1');
-} catch(e) {}
-darkBtn.addEventListener('click', function() {
-  var isDark = !document.body.classList.contains('dark');
-  applyDarkMode(isDark);
-  try { localStorage.setItem('aj-dark-mode', isDark ? '1' : '0'); } catch(e) {}
-});
+function isOverdue(due) { return due < today(); }
 
-populateGenreSelect();
-render();
+async function loadPublicLoans() {
+  try {
+    var r = await fetch('loans.json?t=' + Date.now(), { cache: 'no-store' });
+    if (r.ok) { var j = await r.json(); LOANS = { loans: j.loans || {}, holds: j.holds || {} }; }
+  } catch (e) { /* no loans.json yet: nothing is on loan */ }
+  LOANS_LOADED = true;
+}
+
+// ====================================================================== looking for books
+function searchBooks(q) {
+  var tokens = norm(q).replace(/[^a-z0-9\s'-]/g, ' ').split(/\s+/).filter(Boolean).map(function (t) {
+    return /^[0-9x-]{10,17}$/.test(t) ? t.replace(/-/g, '') : t;
+  });
+  if (!tokens.length) return BOOKS.map(function (b) { return { b: b, s: 0 }; });
+  var out = [];
+  BOOKS.forEach(function (b) {
+    var score = 0;
+    for (var i = 0; i < tokens.length; i++) {
+      var t = tokens[i];
+      if (b._hay.indexOf(t) < 0) return;
+      if (b._titleN.indexOf(t) === 0) score += 3;
+      else if (b._titleN.indexOf(' ' + t) >= 0) score += 2;
+      else if (b._titleN.indexOf(t) >= 0) score += 1.2;
+      if (b._authorN.indexOf(t) >= 0) score += 1.5;
+      if (b._skey && b._skey.indexOf(t) >= 0) score += 1;
+    }
+    if (b._titleN.indexOf(norm(q).trim()) === 0) score += 2;
+    out.push({ b: b, s: score });
+  });
+  return out;
+}
+
+var SORTS = {
+  relevance: function (a, b) { return b.s - a.s || a.b._titleN.localeCompare(b.b._titleN); },
+  title: function (a, b) { return a.b.title.localeCompare(b.b.title); },
+  title_desc: function (a, b) { return b.b.title.localeCompare(a.b.title); },
+  author: function (a, b) { return (a.b.author || '').localeCompare(b.b.author || '') || a.b.title.localeCompare(b.b.title); },
+  newest: function (a, b) { return (b.b.date_added || '').localeCompare(a.b.date_added || '') || b.b._i - a.b._i; },
+  year: function (a, b) { return b.b._year - a.b._year || a.b.title.localeCompare(b.b.title); }
+};
+function decadeOf(y) { return !y ? 'Unknown' : (y < 1950 ? 'Before 1950' : (Math.floor(y / 10) * 10) + 's'); }
+function languagesOf(b) { return b.language ? b.language.split(/\s*,\s*/).filter(Boolean) : ['Unknown']; }
+
+var FACETS = [
+  { k: 'status', title: 'Availability', open: true,
+    vals: function (b) { return [statusOf(b)]; },
+    label: function (v) { return { 'in': '✅ Available', out: '📕 On loan', held: '🔖 Reserved' }[v]; },
+    order: ['in', 'out', 'held'] },
+  { k: 'genre', title: 'Genre', open: true,
+    vals: function (b) { return b._genre ? [b._genre.toLowerCase()] : []; },
+    label: function (v) { return titleCase(GENRE_LABEL[v] || v); } },
+  { k: 'tag', title: 'Tags',
+    vals: function (b) { return b._tags; },
+    label: function (v) { return titleCase(TAG_LABEL[v] || v); } },
+  { k: 'author', title: 'Author',
+    vals: function (b) { return b.author ? [b.author] : []; }, label: function (v) { return v; } },
+  { k: 'language', title: 'Language', vals: languagesOf, label: function (v) { return v; } },
+  { k: 'decade', title: 'Year',
+    vals: function (b) { return [decadeOf(b._year)]; }, label: function (v) { return v; }, sortDecade: true },
+  { k: 'series', title: 'Series',
+    vals: function (b) { return b._skey ? [b._skey] : []; }, label: function (v) { return SERIES_LABEL[v] || v; } }
+];
+function facetDef(k) { return FACETS.filter(function (f) { return f.k === k; })[0]; }
+function matchesFacets(b, sel, skip) {
+  for (var i = 0; i < FACETS.length; i++) {
+    var f = FACETS[i], chosen = sel[f.k];
+    if (f.k === skip || !chosen || !chosen.length) continue;
+    var vals = f.vals(b);
+    if (!vals.some(function (v) { return chosen.indexOf(v) >= 0; })) return false;
+  }
+  return true;
+}
+
+// ====================================================================== link between books
+function sameAuthor(b) { return b.author ? BOOKS.filter(function (o) { return o !== b && o.author === b.author; }) : []; }
+function seriesBooks(skey) {
+  return BOOKS.filter(function (o) { return o._skey === skey; }).sort(function (a, b) {
+    var an = a._num === '' ? 1e9 : a._num, bn = b._num === '' ? 1e9 : b._num;
+    return an - bn || a._titleN.localeCompare(b._titleN);
+  });
+}
+function similarBooks(b) {          // shares tags with this book; a rare shared tag counts for more
+  var N = BOOKS.length, mine = {};
+  b._tags.forEach(function (t) { mine[t] = 1; });
+  var scored = [];
+  BOOKS.forEach(function (o) {
+    if (o === b || (b._skey && o._skey === b._skey)) return;
+    var s = 0, shared = 0;
+    o._tags.forEach(function (t) { if (mine[t]) { shared++; s += Math.log(N / TAG_COUNT[t]); } });
+    if (shared >= 2 && s >= 3) scored.push({ o: o, s: s + (o.author === b.author ? 1 : 0) });
+  });
+  scored.sort(function (x, y) { return y.s - x.s || x.o._titleN.localeCompare(y.o._titleN); });
+  return scored.slice(0, 12).map(function (x) { return x.o; });
+}
+
+// ====================================================================== little screens
+var toastTimer;
+function toast(msg, bad) {
+  var t = $('#toast'); t.textContent = msg; t.className = 'show' + (bad ? ' bad' : '');
+  clearTimeout(toastTimer); toastTimer = setTimeout(function () { t.className = ''; }, bad ? 7000 : 3000);
+}
+function closeModal() { $('#modal').classList.remove('show'); $('#modal-box').innerHTML = ''; }
+// A form in a pop-up. fields: [{name,label,type,value,list,placeholder,required}]. Resolves with the values, or null.
+function askForm(title, fields, ok, opts) {
+  opts = opts || {};
+  return new Promise(function (resolve) {
+    var html = '<h2>' + esc(title) + '</h2>' + (opts.intro ? '<div class="hint">' + opts.intro + '</div>' : '') + '<form id="mform" autocomplete="off">';
+    fields.forEach(function (f) {
+      html += '<label for="m-' + f.name + '">' + esc(f.label) + '</label><input id="m-' + f.name + '" name="' + f.name + '" type="' + (f.type || 'text') + '" value="' + esc(f.value || '') + '"' +
+        (f.list ? ' list="dl-' + f.name + '"' : '') + (f.placeholder ? ' placeholder="' + esc(f.placeholder) + '"' : '') + (f.required === false ? '' : ' required') +
+        (f.type === 'password' ? ' autocomplete="' + (f.autocomplete || 'current-password') + '"' : '') + '>';
+      if (f.list) html += '<datalist id="dl-' + f.name + '">' + f.list.map(function (x) { return '<option value="' + esc(x) + '">'; }).join('') + '</datalist>';
+    });
+    html += '<div class="err" id="m-err"></div><div class="row"><button type="button" class="btn grey" id="m-cancel">Cancel</button><button class="btn" id="m-ok">' + esc(ok || 'OK') + '</button></div></form>';
+    $('#modal-box').innerHTML = html; $('#modal').classList.add('show');
+    var first = $('#mform input'); if (first) first.focus();
+    function done(v) { closeModal(); resolve(v); }
+    $('#m-cancel').onclick = function () { done(null); };
+    $('#mform').onsubmit = async function (e) {
+      e.preventDefault();
+      var v = {}; fields.forEach(function (f) { v[f.name] = $('#m-' + f.name).value.trim(); });
+      if (opts.check) {                          // may say "not good": the pop-up stays open
+        var btn = $('#m-ok'); btn.disabled = true; btn.textContent = '⏳ …';
+        var bad = await opts.check(v);
+        btn.disabled = false; btn.textContent = ok || 'OK';
+        if (bad) { $('#m-err').textContent = bad; return; }
+      }
+      done(v);
+    };
+  });
+}
+function confirmBox(title, text, ok, danger) {
+  return new Promise(function (resolve) {
+    $('#modal-box').innerHTML = '<h2>' + esc(title) + '</h2><div class="hint">' + text + '</div><div class="row"><button class="btn grey" id="c-no">Cancel</button><button class="btn ' + (danger ? 'red' : '') + '" id="c-yes">' + esc(ok) + '</button></div>';
+    $('#modal').classList.add('show');
+    $('#c-no').onclick = function () { closeModal(); resolve(false); };
+    $('#c-yes').onclick = function () { closeModal(); resolve(true); };
+  });
+}
+
+// ====================================================================== pages (the address after the # decides)
+var S = { q: '', f: {}, sort: 'relevance', shown: 60, open: {}, more: {} };
+var cameFromCatalog = false, currentView = '';
+var PAGE = 60;
+
+function parseHash() {
+  var h = location.hash.replace(/^#/, '') || '/';
+  var qi = h.indexOf('?'), path = qi < 0 ? h : h.slice(0, qi), query = qi < 0 ? '' : h.slice(qi + 1);
+  var params = {};
+  query.split('&').forEach(function (kv) {
+    if (!kv) return;
+    var p = kv.split('='), k = decodeURIComponent(p[0]), v = decodeURIComponent((p[1] || '').replace(/\+/g, ' '));
+    (params[k] = params[k] || []).push(v);
+  });
+  return { path: path, parts: path.split('/').filter(Boolean).map(decodeURIComponent), params: params };
+}
+function catalogHash() {
+  var parts = [];
+  if (S.q) parts.push('q=' + encodeURIComponent(S.q));
+  FACETS.forEach(function (f) { (S.f[f.k] || []).forEach(function (v) { parts.push(f.k + '=' + encodeURIComponent(v)); }); });
+  if (S.sort !== 'relevance' && S.sort !== (S.q ? 'relevance' : 'title')) parts.push('sort=' + S.sort);
+  return '#/' + (parts.length ? '?' + parts.join('&') : '');
+}
+function link(kind, name) { return '#/' + kind + '/' + encodeURIComponent(name); }
+function bookLink(b) { return '#/book/' + encodeURIComponent(b._id); }
+
+function route() {
+  var r = parseHash(), p = r.parts, view = p[0] || 'catalog';
+  closeModal();
+  var app = $('#app');
+  var fromCatalog = currentView === 'catalog';
+  currentView = view;
+  if (view === 'catalog') {
+    S.q = (r.params.q || [''])[0]; S.f = {};
+    FACETS.forEach(function (f) { if (r.params[f.k]) S.f[f.k] = r.params[f.k]; });
+    S.sort = (r.params.sort || [S.q ? 'relevance' : 'title'])[0]; if (!SORTS[S.sort]) S.sort = 'title';
+    S.shown = PAGE; viewCatalog(app); document.title = 'AJ Ka Reading Nook';
+  } else if (view === 'book') { cameFromCatalog = fromCatalog; viewBook(app, p[1]); }
+  else if (view === 'author') viewList(app, '✍️ ' + p[1], BOOKS.filter(function (b) { return b.author === p[1]; }), 'author');
+  else if (view === 'series') viewSeries(app, p[1]);
+  else if (view === 'new') viewNew(app);
+  else if (view === 'borrowers' || view === 'overdue' || view === 'reports') adminView(app, view, p[1]);
+  else { app.innerHTML = '<div class="empty-note">Page not found. <a href="#/">Back to the catalog</a></div>'; }
+  window.scrollTo(0, 0);
+}
+function goBack() { if (cameFromCatalog && history.length > 1) { history.back(); return false; } return true; }
+
+// ---------------------------------------------------------------- the catalog
+function viewCatalog(app) {
+  app.innerHTML =
+    '<div class="hero"><input id="q" class="bigsearch" type="search" placeholder="🔍 Search title, author, series, tag or ISBN…" autocomplete="off" value="' + esc(S.q) + '"></div>' +
+    '<div class="quick"><a href="#/new">🆕 New arrivals</a></div>' +
+    '<button id="filter-toggle">⚙️ Filters</button>' +
+    '<div class="layout"><aside id="filters"></aside><section><div class="chips" id="chips"></div>' +
+    '<div class="resultbar"><span class="count" id="count"></span><span style="flex:1"></span><label class="muted" style="font-size:11px">Sort</label>' +
+    '<select id="sort"><option value="relevance">Best match</option><option value="title">Title A–Z</option><option value="title_desc">Title Z–A</option><option value="author">Author A–Z</option><option value="newest">Newest added</option><option value="year">Year (newest)</option></select></div>' +
+    '<div class="books-grid" id="results"></div><button class="more" id="showmore" hidden></button></section></div>' +
+    '<div class="footer">📚 AJ Ka Reading Nook</div>';
+  var q = $('#q');
+  q.addEventListener('input', function () { S.q = q.value; S.shown = PAGE; if (S.q && S.sort === 'title') S.sort = 'relevance'; if (!S.q && S.sort === 'relevance') S.sort = 'title'; syncHash(); renderCatalogParts(); });
+  $('#sort').value = S.sort;
+  $('#sort').addEventListener('change', function (e) { S.sort = e.target.value; S.shown = PAGE; syncHash(); renderCatalogParts(); });
+  $('#filter-toggle').addEventListener('click', function () { $('#filters').classList.toggle('open'); });
+  $('#filters').addEventListener('change', function (e) {
+    var cb = e.target; if (!cb.dataset.f) return;
+    var list = S.f[cb.dataset.f] = S.f[cb.dataset.f] || [], at = list.indexOf(cb.dataset.v);
+    if (cb.checked && at < 0) list.push(cb.dataset.v); else if (!cb.checked && at >= 0) list.splice(at, 1);
+    S.shown = PAGE; syncHash(); renderCatalogParts();
+  });
+  $('#filters').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-more]'); if (!b) return;
+    S.more[b.dataset.more] = !S.more[b.dataset.more]; renderFilters(computeCatalog());
+  });
+  $('#filters').addEventListener('toggle', function (e) { if (e.target.dataset && e.target.dataset.k) S.open[e.target.dataset.k] = e.target.open; }, true);
+  $('#chips').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.clear) { S.f = {}; S.q = ''; q.value = ''; }
+    else if (b.dataset.q) { S.q = ''; q.value = ''; }
+    else { var l = S.f[b.dataset.f]; l.splice(l.indexOf(b.dataset.v), 1); }
+    S.shown = PAGE; syncHash(); renderCatalogParts();
+  });
+  $('#showmore').addEventListener('click', function () { S.shown += PAGE; renderCatalogParts(true); });
+  renderCatalogParts();
+}
+function syncHash() { history.replaceState(null, '', catalogHash()); }
+
+function computeCatalog() {
+  var base = searchBooks(S.q);
+  var results = base.filter(function (x) { return matchesFacets(x.b, S.f); });
+  return { base: base, results: results };
+}
+function renderCatalogParts(keepFilters) {
+  if (currentView !== 'catalog' || !$('#results')) return;
+  var c = computeCatalog();
+  c.results.sort(SORTS[S.sort] || SORTS.title);
+  $('#count').textContent = c.results.length + (c.results.length === BOOKS.length ? ' books' : ' of ' + BOOKS.length + ' books');
+  var html = '', slice = c.results.slice(0, S.shown);
+  slice.forEach(function (x) { html += cardHtml(x.b); });
+  $('#results').innerHTML = html || '<div class="empty-note" style="grid-column:1/-1;background:var(--card)">😕 No books match.</div>';
+  var more = $('#showmore');
+  more.hidden = c.results.length <= S.shown;
+  more.textContent = 'Show more (' + (c.results.length - S.shown) + ' left)';
+  var chips = '';
+  if (S.q) chips += '<button class="chip" data-q="1">“' + esc(S.q) + '” ✕</button>';
+  FACETS.forEach(function (f) { (S.f[f.k] || []).forEach(function (v) { chips += '<button class="chip" data-f="' + f.k + '" data-v="' + esc(v) + '">' + esc(f.label(v)) + ' ✕</button>'; }); });
+  if (chips) chips += '<button class="chip clear" data-clear="1">Clear all</button>';
+  $('#chips').innerHTML = chips;
+  if (!keepFilters) renderFilters(c);
+}
+function cardHtml(b) {
+  var st = statusOf(b), stHtml = '';
+  if (LOANS_LOADED && st !== 'in') stHtml = '<div class="st ' + st + '">' + (st === 'out' ? '📕 On loan' : '🔖 Reserved') + '</div>';
+  return '<a class="book-card" href="' + bookLink(b) + '"><div class="book-cover">' + coverHtml(b) + '</div>' +
+    '<div class="book-title">' + esc(b.title) + '</div><div class="book-author">' + esc(b.author) + '</div>' +
+    (b._genre ? '<div class="book-genre">' + esc(b._genre) + '</div>' : '') + stHtml + '</a>';
+}
+function renderFilters(c) {
+  var html = '';
+  FACETS.forEach(function (f) {
+    if (f.k === 'status' && !LOANS_LOADED) return;
+    var counts = {};
+    c.base.forEach(function (x) {
+      if (!matchesFacets(x.b, S.f, f.k)) return;
+      f.vals(x.b).forEach(function (v) { counts[v] = (counts[v] || 0) + 1; });
+    });
+    var chosen = S.f[f.k] || [];
+    chosen.forEach(function (v) { if (!(v in counts)) counts[v] = 0; });
+    var keys = Object.keys(counts);
+    if (f.k === 'status' && keys.length <= 1 && !chosen.length) return;          // nothing to choose between
+    if (f.order) keys.sort(function (a, b) { return f.order.indexOf(a) - f.order.indexOf(b); });
+    else if (f.sortDecade) keys.sort(function (a, b) { var rank = function (v) { return v === 'Unknown' ? -1 : (v === 'Before 1950' ? 0 : parseInt(v, 10)); }; return rank(b) - rank(a); });
+    else keys.sort(function (a, b) { return counts[b] - counts[a] || f.label(a).localeCompare(f.label(b)); });
+    if (!keys.length) return;
+    var limit = S.more[f.k] ? 1e9 : 8, shownKeys = keys.filter(function (k, i) { return i < limit || chosen.indexOf(k) >= 0; });
+    var open = f.k in S.open ? S.open[f.k] : (f.open || chosen.length > 0);
+    html += '<details data-k="' + f.k + '"' + (open ? ' open' : '') + '><summary>' + f.title + '</summary>';
+    shownKeys.forEach(function (k) {
+      html += '<label class="' + (counts[k] ? '' : 'zero') + '"><input type="checkbox" data-f="' + f.k + '" data-v="' + esc(k) + '"' + (chosen.indexOf(k) >= 0 ? ' checked' : '') + '> ' +
+        esc(f.label(k)) + '<span class="n">' + counts[k] + '</span></label>';
+    });
+    if (keys.length > shownKeys.length || S.more[f.k] && keys.length > 8)
+      html += '<button class="showall" data-more="' + f.k + '">' + (S.more[f.k] ? 'Show fewer' : 'Show all ' + keys.length) + '</button>';
+    html += '</details>';
+  });
+  $('#filters').innerHTML = html;
+}
+
+// ---------------------------------------------------------------- a page for every book
+function shelfHtml(items, hereId, showNum) {
+  return '<div class="shelf">' + items.map(function (o) {
+    return '<a href="' + bookLink(o) + '" class="' + (o._id === hereId ? 'here' : '') + '"><div class="book-cover">' + coverHtml(o) + '</div>' +
+      (showNum && o._num !== '' ? '<div class="num">#' + o._num + '</div>' : '') + esc(o.title.replace(/\s*\(.*$/, '')) + '</a>';
+  }).join('') + '</div>';
+}
+function viewBook(app, id) {
+  var b = BY_ID[id];
+  if (!b) { app.innerHTML = '<div class="empty-note">😕 That book isn’t in the library. <a href="#/">Back to the catalog</a></div>'; return; }
+  document.title = b.title + ' · AJ Ka Reading Nook';
+  var st = statusOf(b), stars = '', n = parseInt(b.rating, 10) || 0;
+  if (n) for (var i = 1; i <= 5; i++) stars += '<span class="star' + (i > n ? ' empty' : '') + '">★</span>';
+  var facts = '';
+  function fact(k, v) { if (v) facts += '<dt>' + k + '</dt><dd>' + v + '</dd>'; }
+  fact('Publisher', esc(b._publisher)); fact('Year', b._year || ''); fact('Pages', b._pages || '');
+  fact('ISBN', esc(b.isbn)); fact('Language', esc(b.language));
+  if (b._genre) fact('Genre', '<a href="#/?genre=' + encodeURIComponent(b._genre.toLowerCase()) + '">' + esc(titleCase(b._genre)) + '</a>');
+  fact('Added', b.date_added ? fmtDate(b.date_added) : '');
+  var series = b._skey ? seriesBooks(b._skey) : [], more = sameAuthor(b).filter(function (o) { return !b._skey || o._skey !== b._skey; }), like = similarBooks(b);
+  var html = '<p class="crumb"><a href="#/" onclick="return goBack()">← Back to the catalog</a></p><div class="panel"><div class="bookpage">' +
+    '<div class="bigcover">' + coverHtml(b) + '</div><div>' +
+    '<h1>' + esc(b.title) + '</h1>' +
+    (b.author ? '<div class="byline">by <a href="' + link('author', b.author) + '">' + esc(b.author) + '</a></div>' : '') +
+    (b._series ? '<div class="seriesline">📚 <a href="' + link('series', b._series) + '">' + esc(SERIES_LABEL[b._skey] || b._series) + '</a>' + (b._num !== '' ? ', book ' + b._num : '') + '</div>' : '') +
+    (LOANS_LOADED ? '<div class="avail ' + st + '">' + statusLabel(b) + '</div>' : '') +
+    (stars ? '<div class="stars">' + stars + '</div>' : '') + '</div></div>' +
+    (b.summary ? '<p class="summary">' + esc(b.summary) + '</p>' : '') +
+    (b.review ? '<h2>Review</h2><p class="summary">' + esc(b.review) + '</p>' : '') +
+    '<dl class="facts">' + facts + '</dl>' +
+    '<div class="tags">' + (b.tags || []).map(function (t) { return '<a class="tag" href="#/?tag=' + encodeURIComponent(t.toLowerCase()) + '">' + esc(t) + '</a>'; }).join('') + '</div>' +
+    adminActionsHtml(b) + '</div>';
+  if (series.length > 1) html += '<div class="panel"><h2>📚 More in ' + esc(SERIES_LABEL[b._skey] || b._series) + '</h2>' + shelfHtml(series, b._id, true) + '</div>';
+  if (more.length) html += '<div class="panel"><h2>✍️ More by ' + esc(b.author) + '</h2>' + shelfHtml(more.slice(0, 20), b._id) + '</div>';
+  if (like.length) html += '<div class="panel"><h2>✨ More like this</h2>' + shelfHtml(like, b._id) + '</div>';
+  app.innerHTML = html;
+  bindAdminActions(b);
+}
+
+// ---------------------------------------------------------------- author, series, new arrivals
+function gridPage(title, intro, books) {
+  return '<p class="crumb"><a href="#/">← Back to the catalog</a></p><h1 style="margin-bottom:0.3rem">' + title + '</h1>' +
+    '<p class="muted" style="margin-bottom:0.7rem">' + intro + '</p><div class="books-grid">' + books.map(cardHtml).join('') + '</div>';
+}
+function viewList(app, title, books, kind) {
+  document.title = title.replace(/^\S+\s/, '') + ' · AJ Ka Reading Nook';
+  if (!books.length) { app.innerHTML = '<div class="empty-note">😕 Nobody by that name. <a href="#/">Back</a></div>'; return; }
+  var sorted = books.slice().sort(function (a, b) { return a._titleN.localeCompare(b._titleN); });
+  var seriesNames = {}; sorted.forEach(function (b) { if (b._skey) seriesNames[b._skey] = 1; });
+  var extra = Object.keys(seriesNames).map(function (k) { return '<a class="pill" href="' + link('series', SERIES_LABEL[k]) + '">📚 ' + esc(SERIES_LABEL[k]) + '</a>'; }).join(' ');
+  app.innerHTML = gridPage(esc(title), books.length + ' book' + (books.length === 1 ? '' : 's') + ' in the library', sorted) + (extra ? '<div class="quick" style="margin-top:0.8rem">' + extra + '</div>' : '');
+}
+function viewSeries(app, name) {
+  var key = seriesKey(name), books = seriesBooks(key);
+  if (!books.length) { app.innerHTML = '<div class="empty-note">😕 No such series. <a href="#/">Back</a></div>'; return; }
+  var label = SERIES_LABEL[key] || name; document.title = label + ' · AJ Ka Reading Nook';
+  var authors = {}; books.forEach(function (b) { if (b.author) authors[b.author] = 1; });
+  var by = Object.keys(authors).map(function (a) { return '<a href="' + link('author', a) + '">' + esc(a) + '</a>'; }).join(', ');
+  var cards = books.map(function (b) { return cardHtml(b).replace('<div class="book-title">', '<div class="book-genre">' + (b._num !== '' ? 'Book ' + b._num : 'Book ?') + '</div><div class="book-title">'); }).join('');
+  app.innerHTML = '<p class="crumb"><a href="#/">← Back to the catalog</a></p><h1 style="margin-bottom:0.3rem">📚 ' + esc(label) + '</h1>' +
+    '<p class="muted" style="margin-bottom:0.7rem">' + books.length + ' book' + (books.length === 1 ? '' : 's') + ' in order' + (by ? ' · by ' + by : '') + '</p><div class="books-grid">' + cards + '</div>';
+}
+function viewNew(app) {
+  document.title = 'New arrivals · AJ Ka Reading Nook';
+  var withDate = BOOKS.filter(function (b) { return b.date_added; }).sort(function (a, b) { return b.date_added.localeCompare(a.date_added) || b._i - a._i; });
+  var cut = addDays(today(), -60), fresh = withDate.filter(function (b) { return b.date_added >= cut; });
+  var list = fresh.length >= 6 ? fresh : withDate.slice(0, 24);
+  app.innerHTML = withDate.length
+    ? gridPage('🆕 New arrivals', fresh.length >= 6 ? 'Added in the last 60 days' : 'The latest books added', list)
+    : '<p class="crumb"><a href="#/">← Back</a></p><div class="empty-note">Nothing new yet.</div>';
+}
+
+// ====================================================================== 🔐 admin: locked token, saved straight to GitHub
+// The GitHub token never sits in the repo in plain text. admin.lock.json holds it locked with your
+// password (PBKDF2, 600,000 rounds, then AES-GCM). lending.lock.json (who borrowed what) is locked
+// with the same password. loans.json is public but only has due dates and "reserved" flags: no names.
+var PBKDF2_ROUNDS = 600000;
+var A = null;                              // { token, key } while signed in
+var LEND = null;                           // the private lending data while signed in
+var enc = new TextEncoder(), dec = new TextDecoder();
+
+function toB64(bytes) { var s = ''; for (var i = 0; i < bytes.length; i += 8192) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 8192)); return btoa(s); }
+function fromB64(b64) { var s = atob(String(b64).replace(/\s/g, '')), out = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) out[i] = s.charCodeAt(i); return out; }
+function textToB64(text) { return toB64(enc.encode(text)); }
+function b64ToText(b64) { return dec.decode(fromB64(b64)); }
+
+async function deriveKeyBytes(password, salt, rounds) {
+  var base = await crypto.subtle.importKey('raw', enc.encode(password), 'PBKDF2', false, ['deriveBits']);
+  return new Uint8Array(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: salt, iterations: rounds }, base, 256));
+}
+function aesKey(raw) { return crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['encrypt', 'decrypt']); }
+async function encryptJson(raw, obj) {
+  var iv = crypto.getRandomValues(new Uint8Array(12));
+  var ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv }, await aesKey(raw), enc.encode(JSON.stringify(obj)));
+  return { iv: toB64(iv), ct: toB64(new Uint8Array(ct)) };
+}
+async function decryptJson(raw, lock) {
+  var plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: fromB64(lock.iv) }, await aesKey(raw), fromB64(lock.ct));
+  return JSON.parse(dec.decode(plain));
+}
+
+// ---------------------------------------------------------------- talking to GitHub
+function ghUrl(path) { return 'https://api.github.com/repos/' + OWNER + '/' + REPO + '/contents/' + path; }
+function ghHeaders(json) {
+  var h = { Authorization: 'Bearer ' + A.token, Accept: 'application/vnd.github+json' };
+  if (json) h['Content-Type'] = 'application/json';
+  return h;
+}
+function ghFail(r, what) {
+  var e = new Error(r.status === 401 ? 'GitHub says the token is not valid any more (expired or removed). Make a new token and set up again.'
+    : r.status === 403 || r.status === 404 ? 'GitHub refused: the token needs “Contents: Read and write” for this repository only. (' + what + ')'
+    : 'GitHub said ' + r.status + ' (' + what + ')');
+  e.status = r.status; return e;
+}
+async function ghGet(path) {
+  var r = await fetch(ghUrl(path) + '?ref=' + BRANCH + '&t=' + Date.now(), { headers: ghHeaders() });
+  if (r.status === 404) { var e = new Error('missing'); e.missing = true; throw e; }
+  if (!r.ok) throw ghFail(r, 'reading ' + path);
+  var j = await r.json();
+  if (!j.content && j.size) throw new Error(path + ' is too big for the GitHub API (over 1 MB).');
+  return { sha: j.sha, text: b64ToText(j.content || '') };
+}
+async function ghPut(path, text, sha, message) {
+  var body = { message: message, content: textToB64(text), branch: BRANCH };
+  if (sha) body.sha = sha;
+  var r = await fetch(ghUrl(path), { method: 'PUT', headers: ghHeaders(true), body: JSON.stringify(body) });
+  if (r.status === 409 || r.status === 422) { var e = new Error('conflict'); e.conflict = true; throw e; }
+  if (!r.ok) throw ghFail(r, 'saving ' + path);
+}
+// Read a file, let `change` edit it, save it. Somebody saved in between (409)? Read it again and redo the change.
+async function updateFile(path, change, message) {
+  for (var tries = 0; tries < 5; tries++) {
+    var cur = null;
+    try { cur = await ghGet(path); } catch (e) { if (!e.missing) throw e; }
+    var out = await change(cur ? cur.text : null);
+    if (out === null || out === undefined) return null;
+    try { await ghPut(path, out.text, cur ? cur.sha : null, message); return out; }
+    catch (e) { if (!e.conflict) throw e; await sleep(400 * (tries + 1)); }
+  }
+  throw new Error('Could not save ' + path + ': it kept changing. Try again in a minute.');
+}
+
+// ---------------------------------------------------------------- books.js (same layout as the Jetson writes)
+var BOOKS_HEADER = '// The book list for AJ Ka Reading Nook.\n// One book per line. The Jetson book logger adds new books at the end.\nvar ALL_BOOKS = [\n';
+function parseBooksJs(text) { return JSON.parse(text.slice(text.indexOf('['), text.lastIndexOf(']') + 1)); }
+// Same spacing as Python's json.dumps, so a save from the website and a save from the Jetson look alike in git.
+function pyJson(v) {
+  if (Array.isArray(v)) return '[' + v.map(pyJson).join(', ') + ']';
+  if (v && typeof v === 'object') return '{' + Object.keys(v).map(function (k) { return JSON.stringify(k) + ': ' + pyJson(v[k]); }).join(', ') + '}';
+  return JSON.stringify(v);
+}
+function writeBooksJs(list) { return BOOKS_HEADER + list.map(function (b) { return pyJson(cleanBook(b)); }).join(',\n') + '\n];\n'; }
+function cleanBook(b) { var o = {}; Object.keys(b).forEach(function (k) { if (k.charAt(0) !== '_') o[k] = b[k]; }); return o; }
+// change(list) edits the fresh list from GitHub; the site then shows exactly what was saved.
+async function changeBooks(change, message) {
+  var saved = null;
+  await updateFile('books.js', function (text) {
+    var list = parseBooksJs(text);
+    var res = change(list);
+    if (res === null) return null;
+    saved = list;
+    return { text: writeBooksJs(list) };
+  }, message);
+  if (saved) { prepBooks(saved); }
+  return saved;
+}
+
+// ---------------------------------------------------------------- lending (private) + loans.json (public)
+function emptyLending() { return { loans: {}, holds: {}, history: [] }; }
+function publicLoans(d) {
+  var pub = { loans: {}, holds: {}, updated: today() };
+  Object.keys(d.loans).forEach(function (id) { pub.loans[id] = { due: d.loans[id].due }; });
+  Object.keys(d.holds).forEach(function (id) { pub.holds[id] = true; });
+  return pub;
+}
+function showLending(d) { LEND = d; LOANS = { loans: publicLoans(d).loans, holds: publicLoans(d).holds }; LOANS_LOADED = true; }
+async function loadLending() {
+  try {
+    var cur = await ghGet('lending.lock.json');
+    showLending(Object.assign(emptyLending(), await decryptJson(A.key, JSON.parse(cur.text))));
+  } catch (e) {
+    if (e.missing) showLending(emptyLending()); else throw e;
+  }
+}
+async function changeLending(change, message) {
+  var result = null, salt = A.salt;
+  await updateFile('lending.lock.json', async function (text) {
+    var d = text ? Object.assign(emptyLending(), await decryptJson(A.key, JSON.parse(text))) : emptyLending();
+    if (change(d) === false) return null;
+    result = d;
+    var lock = await encryptJson(A.key, d);
+    return { text: JSON.stringify({ v: 1, salt: salt, iter: PBKDF2_ROUNDS, iv: lock.iv, ct: lock.ct }, null, 1) + '\n' };
+  }, message);
+  if (!result) return null;
+  showLending(result);
+  try {
+    await updateFile('loans.json', function () { return { text: JSON.stringify(publicLoans(result), null, 1) + '\n' }; }, message);
+  } catch (e) { toast('Saved, but the public page did not update yet (' + e.message + '). Any next action fixes it.', true); }
+  return result;
+}
+
+// ---------------------------------------------------------------- setting up and signing in
+function saveSession() { try { sessionStorage.setItem('aj_admin', JSON.stringify({ t: A.token, k: toB64(A.key), s: A.salt })); } catch (e) {} }
+function clearSession() { try { sessionStorage.removeItem('aj_admin'); } catch (e) {} }
+async function fetchLock(name) {
+  var r = await fetch(name + '?t=' + Date.now(), { cache: 'no-store' });
+  if (!r.ok) return null;
+  try { return await r.json(); } catch (e) { return null; }
+}
+
+async function adminButton() {
+  if (A) { signOut(); return; }
+  var lock = await fetchLock('admin.lock.json');
+  if (!lock || !lock.ct) return setupAdmin();
+  return signIn(lock);
+}
+async function signIn(lock) {
+  var vals = await askForm('🔑 Admin sign in', [{ name: 'pw', label: 'Admin password', type: 'password' }], 'Sign in', {
+    check: async function (v) {
+      try {
+        var key = await deriveKeyBytes(v.pw, fromB64(lock.salt), lock.iter || PBKDF2_ROUNDS);
+        var secret = await decryptJson(key, lock);
+        A = { token: secret.token, key: key, salt: lock.salt };
+        await loadLending();
+      } catch (e) { A = null; return e.status || e.missing ? e.message : '❌ Wrong password.'; }
+      return '';
+    }
+  });
+  if (!vals) return;
+  saveSession(); onAdminChange(); toast('🔓 Signed in');
+}
+async function setupAdmin() {
+  var vals = await askForm('🔑 First-time admin setup', [
+    { name: 'token', label: 'GitHub token (fine-grained, only this repo, Contents: read & write)', type: 'password', autocomplete: 'off' },
+    { name: 'pw', label: 'Choose an admin password (12+ characters)', type: 'password', autocomplete: 'new-password' },
+    { name: 'pw2', label: 'The same password again', type: 'password', autocomplete: 'new-password' }
+  ], 'Lock it and save', {
+    intro: 'The token is locked with your password and saved in the repo as <b>admin.lock.json</b>. After this, signing in on any device only needs the password. Use a long password (a few words): anyone can download the locked file and try guesses.',
+    check: async function (v) {
+      if (v.pw.length < 12) return 'The password needs at least 12 characters.';
+      if (v.pw !== v.pw2) return 'The two passwords don’t match.';
+      try {
+        A = { token: v.token, key: null, salt: '' };
+        var probe = await fetch(ghUrl('books.js') + '?ref=' + BRANCH, { headers: ghHeaders() });
+        if (!probe.ok) throw ghFail(probe, 'checking the token');
+        var salt = crypto.getRandomValues(new Uint8Array(16));
+        A.salt = toB64(salt); A.key = await deriveKeyBytes(v.pw, salt, PBKDF2_ROUNDS);
+        var lock = await encryptJson(A.key, { token: v.token });
+        var exists = true;
+        try { await ghGet('admin.lock.json'); } catch (e) { if (e.missing) exists = false; else throw e; }
+        if (exists) throw new Error('Already set up. To start over, delete admin.lock.json and lending.lock.json in the GitHub repo first.');
+        await ghPut('admin.lock.json', JSON.stringify({ v: 1, salt: A.salt, iter: PBKDF2_ROUNDS, iv: lock.iv, ct: lock.ct }, null, 1) + '\n', null, 'Admin setup: locked token');
+        var first = emptyLending(), l2 = await encryptJson(A.key, first);
+        try { await ghPut('lending.lock.json', JSON.stringify({ v: 1, salt: A.salt, iter: PBKDF2_ROUNDS, iv: l2.iv, ct: l2.ct }, null, 1) + '\n', null, 'Admin setup: empty lending file'); } catch (e) { if (!e.conflict) throw e; }
+        try { await ghPut('loans.json', JSON.stringify(publicLoans(first), null, 1) + '\n', null, 'Admin setup: public loans file'); } catch (e) { if (!e.conflict) throw e; }
+        await loadLending();
+      } catch (e) { A = null; return e.message; }
+      return '';
+    }
+  });
+  if (!vals) return;
+  saveSession(); onAdminChange(); toast('🔓 Admin is ready. Next time just type the password.');
+}
+function signOut() { A = null; LEND = null; clearSession(); LOANS = { loans: {}, holds: {} }; loadPublicLoans().then(function () { onAdminChange(); }); toast('🔒 Signed out'); }
+
+function onAdminChange() {
+  $('#admin-btn').textContent = A ? '🔓' : '🔑';
+  $('#admin-btn').title = A ? 'Sign out' : 'Admin sign in';
+  var bar = $('#adminbar');
+  if (A && LEND) {
+    var late = Object.keys(LEND.loans).filter(function (id) { return isOverdue(LEND.loans[id].due); }).length;
+    bar.innerHTML = '🔓 Admin <a href="#/borrowers">👥 Borrowers</a><a href="#/overdue">⏰ Overdue' + (late ? '<span class="badge">' + late + '</span>' : '') + '</a><a href="#/reports">📊 Reports</a><button id="so">Sign out</button>';
+    bar.classList.add('show'); $('#so').onclick = signOut;
+  } else { bar.classList.remove('show'); bar.innerHTML = ''; }
+  route();
+}
+
+// ---------------------------------------------------------------- buttons on a book page
+function adminActionsHtml(b) {
+  if (!A || !LEND) return '';
+  var loan = LEND.loans[b._id], hold = LEND.holds[b._id], html = '<div class="admin-actions">';
+  if (loan) {
+    html += '<div style="width:100%;font-size:12.5px">📕 With <b>' + esc(loan.borrower) + '</b> since ' + fmtDate(loan.out) + ', due <span class="' + (isOverdue(loan.due) ? 'late' : '') + '">' + fmtDate(loan.due) + '</span>' + (loan.renewals ? ' · renewed ' + loan.renewals + '×' : '') + '</div>' +
+      '<button class="btn" data-act="checkin">✅ Check in</button><button class="btn" data-act="renew">🔄 Renew</button>';
+  } else html += '<button class="btn" data-act="checkout">📤 Check out</button>';
+  if (hold) html += '<div style="width:100%;font-size:12.5px">🔖 Reserved for <b>' + esc(hold.name) + '</b></div><button class="btn orange" data-act="release">Release hold</button>';
+  else html += '<button class="btn orange" data-act="hold">🔖 Hold</button>';
+  html += '<button class="btn grey" data-act="edit">✏️ Edit</button><button class="btn red" data-act="remove">🗑 Remove</button></div>';
+  return html;
+}
+function bindAdminActions(b) {
+  document.querySelectorAll('.admin-actions [data-act]').forEach(function (btn) {
+    btn.onclick = function () { runAction(btn.dataset.act, b, btn); };
+  });
+}
+function allBorrowers() {
+  var seen = {}, names = [];
+  function add(n) { if (n && !seen[n.toLowerCase()]) { seen[n.toLowerCase()] = 1; names.push(n); } }
+  Object.keys(LEND.loans).forEach(function (id) { add(LEND.loans[id].borrower); });
+  LEND.history.forEach(function (h) { add(h.borrower); });
+  Object.keys(LEND.holds).forEach(function (id) { add(LEND.holds[id].name); });
+  return names.sort();
+}
+async function guarded(work) {
+  try { return await work(); }
+  catch (e) { if (e.status === 401) { A = null; clearSession(); onAdminChange(); } toast('❌ ' + e.message, true); return null; }
+}
+async function runAction(act, b, btn) {
+  var id = b._id, title = b.title;
+  if (btn) btn.disabled = true;
+  var done = await guarded(async function () {
+    if (act === 'checkout') {
+      var hold = LEND.holds[id];
+      var v = await askForm('📤 Check out', [
+        { name: 'who', label: 'Who is borrowing it?', list: allBorrowers(), value: hold ? hold.name : '' },
+        { name: 'due', label: 'Due back', type: 'date', value: addDays(today(), LOAN_DAYS) }], 'Check out', { intro: '<b>' + esc(title) + '</b>' + (hold ? '<br>🔖 Reserved for ' + esc(hold.name) : '') });
+      if (!v) return null;
+      await changeLending(function (d) {
+        if (d.loans[id]) throw new Error('It is already checked out to ' + d.loans[id].borrower + '.');
+        d.loans[id] = { borrower: v.who, title: title, out: today(), due: v.due, renewals: 0 };
+        if (d.holds[id] && d.holds[id].name.toLowerCase() === v.who.toLowerCase()) delete d.holds[id];
+      }, 'Check out: ' + title);
+      return '📤 Checked out to ' + v.who;
+    }
+    if (act === 'checkin') {
+      var who = LEND.loans[id] && LEND.loans[id].borrower, hold2 = LEND.holds[id];
+      await changeLending(function (d) {
+        var l = d.loans[id]; if (!l) return false;
+        d.history.push({ id: id, title: l.title || title, borrower: l.borrower, out: l.out, due: l.due, returned: today(), renewals: l.renewals || 0 });
+        delete d.loans[id];
+      }, 'Check in: ' + title);
+      return '✅ Checked in' + (who ? ' from ' + who : '') + (hold2 ? ' · 🔖 now reserved for ' + hold2.name : '');
+    }
+    if (act === 'renew') {
+      var loan = LEND.loans[id];
+      var base = loan.due > today() ? loan.due : today();
+      var v2 = await askForm('🔄 Renew', [{ name: 'due', label: 'New due date', type: 'date', value: addDays(base, LOAN_DAYS) }], 'Renew', { intro: '<b>' + esc(title) + '</b> with ' + esc(loan.borrower) + ', now due ' + fmtDate(loan.due) });
+      if (!v2) return null;
+      await changeLending(function (d) { var l = d.loans[id]; if (!l) return false; l.due = v2.due; l.renewals = (l.renewals || 0) + 1; }, 'Renew: ' + title);
+      return '🔄 Renewed until ' + fmtDate(v2.due);
+    }
+    if (act === 'hold') {
+      var v3 = await askForm('🔖 Hold', [{ name: 'who', label: 'Reserved for', list: allBorrowers() }], 'Hold it', { intro: '<b>' + esc(title) + '</b><br>Visitors only see “Reserved”, never the name.' });
+      if (!v3) return null;
+      await changeLending(function (d) { d.holds[id] = { name: v3.who, date: today() }; }, 'Hold: ' + title);
+      return '🔖 Reserved for ' + v3.who;
+    }
+    if (act === 'release') {
+      await changeLending(function (d) { if (!d.holds[id]) return false; delete d.holds[id]; }, 'Release hold: ' + title);
+      return '🔖 Hold released';
+    }
+    if (act === 'edit') {
+      var v4 = await askForm('✏️ Edit book', [
+        { name: 'title', label: 'Title', value: b.title }, { name: 'author', label: 'Author', value: b.author || '', required: false },
+        { name: 'tags', label: 'Tags (separated by commas)', value: (b.tags || []).join(', '), required: false }], 'Save');
+      if (!v4) return null;
+      var tags = v4.tags.split(',').map(function (t) { return t.trim(); }).filter(Boolean);
+      var newId = null;
+      await changeBooks(function (list) {
+        var at = idsFor(list).indexOf(id); if (at < 0) throw new Error('That book has changed on GitHub. Reload the page.');
+        list[at].title = v4.title; list[at].author = v4.author; list[at].tags = tags;
+        newId = idsFor(list)[at];
+      }, 'Edit book: ' + v4.title);
+      if (newId && newId !== id) {                 // a book without ISBN is found by title + author: keep its loans with it
+        id = newId;
+        await changeLending(function (d) {
+          var old = b._id; ['loans', 'holds'].forEach(function (k) { if (d[k][old]) { d[k][newId] = d[k][old]; delete d[k][old]; } });
+          d.history.forEach(function (h) { if (h.id === old) h.id = newId; });
+        }, 'Edit book: keep loans');
+        location.hash = '#/book/' + encodeURIComponent(newId);
+      }
+      return '✏️ Saved';
+    }
+    if (act === 'remove') {
+      var out = !!LEND.loans[id];
+      if (!await confirmBox('🗑 Remove this book?', '<b>' + esc(title) + '</b> will be removed from the library.' + (out ? '<br><br>⚠️ It is checked out right now.' : '') + '<br><br>This saves straight to GitHub.', 'Remove', true)) return null;
+      await changeBooks(function (list) { var at = idsFor(list).indexOf(id); if (at < 0) return null; list.splice(at, 1); }, 'Remove book: ' + title);
+      if (LEND.loans[id] || LEND.holds[id]) await changeLending(function (d) { delete d.loans[id]; delete d.holds[id]; }, 'Remove book: clear loan');
+      location.hash = '#/'; return '🗑 Removed';
+    }
+  });
+  if (btn) btn.disabled = false;
+  if (done) { toast(done); onAdminChange(); }
+}
+
+// ---------------------------------------------------------------- admin pages
+function adminView(app, view, arg) {
+  if (!A || !LEND) { app.innerHTML = '<div class="empty-note">🔑 Admins only. <button class="btn" onclick="adminButton()">Sign in</button></div>'; return; }
+  document.title = 'Admin · AJ Ka Reading Nook';
+  var back = '<p class="crumb"><a href="#/">← Back to the catalog</a></p>';
+  function bookTitle(id, fallback) { var b = BY_ID[id]; return b ? '<a href="' + bookLink(b) + '">' + esc(b.title) + '</a>' : esc(fallback || id); }
+  var loans = Object.keys(LEND.loans).map(function (id) { return Object.assign({ id: id }, LEND.loans[id]); });
+  function key(n) { return n.toLowerCase().trim(); }
+  if (view === 'overdue') {
+    var late = loans.filter(function (l) { return isOverdue(l.due); }).sort(function (a, b) { return a.due.localeCompare(b.due); });
+    app.innerHTML = back + '<h1>⏰ Overdue</h1>' + (late.length ? '<div class="panel"><table class="list"><tr><th>Book</th><th>Who</th><th>Due</th><th></th></tr>' + late.map(function (l, i) {
+      return '<tr><td>' + bookTitle(l.id, l.title) + '</td><td>' + esc(l.borrower) + '</td><td class="late">' + fmtDate(l.due) + '<br><small>' + daysBetween(l.due, today()) + ' days late</small></td>' +
+        '<td><button class="btn small" data-copy="' + i + '">📋 Copy reminder</button></td></tr>';
+    }).join('') + '</table></div>' : '<div class="empty-note">🎉 Nothing is overdue.</div>');
+    app.querySelectorAll('[data-copy]').forEach(function (btn) {
+      btn.onclick = function () { var l = late[+btn.dataset.copy]; copyText(reminderText(l)); };
+    });
+  } else if (view === 'borrowers') {
+    var people = {};
+    function person(n) { var k = key(n); return people[k] = people[k] || { name: n, out: [], past: [] }; }
+    loans.forEach(function (l) { person(l.borrower).out.push(l); });
+    LEND.history.forEach(function (h) { person(h.borrower).past.push(h); });
+    Object.keys(LEND.holds).forEach(function (id) { person(LEND.holds[id].name); });
+    var list = Object.keys(people).map(function (k) { return people[k]; }).sort(function (a, b) { return a.name.localeCompare(b.name); });
+    if (arg) { list = list.filter(function (p) { return key(p.name) === key(arg); }); }
+    app.innerHTML = back + '<h1>👥 Borrowers</h1>' + (list.length ? list.map(function (p) {
+      p.past.sort(function (a, b) { return b.returned.localeCompare(a.returned); });
+      return '<div class="panel"><h2>' + esc(p.name) + ' <span class="muted" style="font-weight:400">· ' + p.out.length + ' out · ' + (p.past.length + p.out.length) + ' loans in total</span></h2>' +
+        (p.out.length ? '<table class="list"><tr><th>Out now</th><th>Due</th></tr>' + p.out.map(function (l) { return '<tr><td>' + bookTitle(l.id, l.title) + '</td><td class="' + (isOverdue(l.due) ? 'late' : '') + '">' + fmtDate(l.due) + '</td></tr>'; }).join('') + '</table>' : '') +
+        (p.past.length ? '<details style="margin-top:0.5rem"><summary style="cursor:pointer;font-size:12.5px">History (' + p.past.length + ')</summary><table class="list"><tr><th>Book</th><th>Out</th><th>Returned</th></tr>' +
+          p.past.map(function (h) { return '<tr><td>' + bookTitle(h.id, h.title) + '</td><td>' + fmtDate(h.out) + '</td><td>' + fmtDate(h.returned) + '</td></tr>'; }).join('') + '</table></details>' : '') + '</div>';
+    }).join('') : '<div class="empty-note">No borrowers yet. They appear when you check a book out.</div>');
+  } else {
+    var month = today().slice(0, 7), counts = {};
+    loans.forEach(function (l) { counts[l.id] = (counts[l.id] || 0) + 1; });
+    LEND.history.forEach(function (h) { counts[h.id] = (counts[h.id] || 0) + 1; });
+    var top = Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a]; }).slice(0, 10);
+    var thisMonth = loans.concat(LEND.history).filter(function (l) { return (l.out || '').slice(0, 7) === month; }).length;
+    var out = loans.slice().sort(function (a, b) { return a.due.localeCompare(b.due); });
+    app.innerHTML = back + '<h1>📊 Reports</h1><div class="tiles"><div class="tile"><b>' + loans.length + '</b>out now</div><div class="tile"><b>' +
+      loans.filter(function (l) { return isOverdue(l.due); }).length + '</b>overdue</div><div class="tile"><b>' + thisMonth + '</b>loans this month</div><div class="tile"><b>' +
+      (loans.length + LEND.history.length) + '</b>loans ever</div></div>' +
+      '<div class="panel"><h2>📕 Out now</h2>' + (out.length ? '<table class="list"><tr><th>Book</th><th>Who</th><th>Due</th></tr>' + out.map(function (l) {
+        return '<tr><td>' + bookTitle(l.id, l.title) + '</td><td><a href="#/borrowers/' + encodeURIComponent(l.borrower) + '">' + esc(l.borrower) + '</a></td><td class="' + (isOverdue(l.due) ? 'late' : '') + '">' + fmtDate(l.due) + '</td></tr>'; }).join('') + '</table>' : '<div class="muted">Nothing is out.</div>') + '</div>' +
+      '<div class="panel"><h2>🏆 Most borrowed</h2>' + (top.length ? '<table class="list">' + top.map(function (id) {
+        var t = (LEND.history.filter(function (h) { return h.id === id; })[0] || LEND.loans[id] || {}).title;
+        return '<tr><td>' + bookTitle(id, t) + '</td><td style="text-align:right">' + counts[id] + '×</td></tr>'; }).join('') + '</table>' : '<div class="muted">Nothing yet.</div>') + '</div>' +
+      '<button class="btn" id="csv">⬇️ Download all loans (CSV)</button>';
+    $('#csv').onclick = downloadCsv;
+  }
+}
+function reminderText(l) {
+  return 'Hi ' + l.borrower + '! 📚 A friendly reminder: “' + l.title + '” was due back on ' + fmtDate(l.due) + '. Could you return it when you get a chance? Thank you! – AJ Ka Reading Nook';
+}
+function copyText(text) {
+  function fallback() {
+    var ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select(); var ok = false; try { ok = document.execCommand('copy'); } catch (e) {} ta.remove();
+    toast(ok ? '📋 Copied. Paste it into WhatsApp.' : 'Could not copy. Select and copy it yourself.', !ok);
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { toast('📋 Copied. Paste it into WhatsApp.'); }, fallback);
+  else fallback();
+}
+function downloadCsv() {
+  function cell(v) { v = String(v == null ? '' : v); if (/^[=+\-@]/.test(v)) v = "'" + v; return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
+  var rows = [['Book', 'Borrower', 'Out', 'Due', 'Returned', 'Renewals']];
+  LEND.history.forEach(function (h) { rows.push([h.title, h.borrower, h.out, h.due, h.returned, h.renewals || 0]); });
+  Object.keys(LEND.loans).forEach(function (id) { var l = LEND.loans[id]; rows.push([l.title, l.borrower, l.out, l.due, '', l.renewals || 0]); });
+  var blob = new Blob(['﻿' + rows.map(function (r) { return r.map(cell).join(','); }).join('\n')], { type: 'text/csv' });
+  var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'loans-' + today() + '.csv'; document.body.appendChild(a); a.click(); a.remove();
+}
+
+// ====================================================================== start
+async function boot() {
+  var pending = null;
+  try { var saved = JSON.parse(sessionStorage.getItem('aj_admin') || 'null'); if (saved) pending = { token: saved.t, key: fromB64(saved.k), salt: saved.s }; } catch (e) {}
+  prepBooks(ALL_BOOKS.slice());
+  var dark = $('#dark-toggle');
+  function applyDark(on) { document.body.classList.toggle('dark', on); dark.textContent = on ? '☀️' : '🌙'; }
+  try { applyDark(localStorage.getItem('aj-dark-mode') === '1'); } catch (e) {}
+  dark.onclick = function () { var on = !document.body.classList.contains('dark'); applyDark(on); try { localStorage.setItem('aj-dark-mode', on ? '1' : '0'); } catch (e) {} };
+  $('#admin-btn').onclick = adminButton;
+  window.addEventListener('hashchange', route);
+  route();
+  if (pending) {
+    A = pending;
+    try { await loadLending(); } catch (e) { A = null; LEND = null; clearSession(); toast('Signed out: ' + e.message, true); await loadPublicLoans(); }
+  } else await loadPublicLoans();
+  onAdminChange();
+}
+boot();
+
 </script>
 </body>
 </html>
