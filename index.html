@@ -32,6 +32,7 @@
   .adminbar { background: var(--teal-dark); color: white; padding: 0.4rem 0.75rem; display: none; gap: 0.4rem; flex-wrap: wrap; align-items: center; font-size: 12px; }
   .adminbar.show { display: flex; }
   .adminbar a, .adminbar button { color: white !important; background: rgba(255,255,255,0.18); border: 0; border-radius: 99px; padding: 4px 12px; font-size: 12px; }
+  .gapline { color: var(--held); font-size: 12.5px; margin-top: 0.35rem; }
   .adminbar .badge { background: #c62828; border-radius: 99px; padding: 0 6px; margin-left: 4px; }
 
   #app { padding: 0.75rem; max-width: 1200px; margin: 0 auto; }
@@ -273,7 +274,7 @@ function prepBooks(list) {
     b._age = ageOf(b);
     b._tags = []; var seen = {};
     (b.tags || []).forEach(function (t) { var k = t.toLowerCase(); if (!seen[k]) { seen[k] = 1; b._tags.push(k); } });
-    b._hay = norm([b.title, b.author, b._series, (b.tags || []).join(' '), cleanIsbn(b.isbn)].join(' '));
+    b._hay = norm([b.title, b.author, b._series, (b.tags || []).join(' '), cleanIsbn(b.isbn), b.shelf || ''].join(' '));
     b._titleN = norm(b.title); b._authorN = norm(b.author);
     return b;
   });
@@ -381,7 +382,9 @@ var FACETS = [
   { k: 'decade', title: 'Year',
     vals: function (b) { return [decadeOf(b._year)]; }, label: function (v) { return v; }, sortDecade: true },
   { k: 'series', title: 'Series',
-    vals: function (b) { return b._skey ? [b._skey] : []; }, label: function (v) { return SERIES_LABEL[v] || v; } }
+    vals: function (b) { return b._skey ? [b._skey] : []; }, label: function (v) { return SERIES_LABEL[v] || v; } },
+  { k: 'shelf', title: 'Shelf',
+    vals: function (b) { return b.shelf ? [String(b.shelf).trim()] : []; }, label: function (v) { return '📍 ' + v; } }
 ];
 function facetDef(k) { return FACETS.filter(function (f) { return f.k === k; })[0]; }
 function matchesFacets(b, sel, skip) {
@@ -402,6 +405,34 @@ function seriesBooks(skey) {
     return an - bn || a._titleN.localeCompare(b._titleN);
   });
 }
+// ---- Series totals (series.json) and the gaps in a series
+var SERIES_TOTAL = {}, SERIES_RAW = {};
+async function loadSeriesTotals() {
+  try {
+    var r = await fetch('series.json?t=' + Date.now(), { cache: 'no-store' });
+    if (!r.ok) return;
+    var j = await r.json(); SERIES_TOTAL = {}; SERIES_RAW = {};
+    Object.keys(j).forEach(function (name) { if (name.charAt(0) !== '_' && +j[name] > 0) { SERIES_TOTAL[seriesKey(name)] = +j[name]; SERIES_RAW[name] = +j[name]; } });
+  } catch (e) { /* no series.json: gaps are only found below the highest number you own */ }
+}
+function seriesGaps(skey) {
+  var have = {}, unnumbered = 0;
+  seriesBooks(skey).forEach(function (b) {
+    if (b._num === '' || isNaN(b._num)) unnumbered++;
+    else if (Math.floor(b._num) === b._num && b._num > 0) have[b._num] = 1;        // 8.5 and 9.5 are extras: not counted as gaps
+  });
+  var nums = Object.keys(have).map(Number).sort(function (x, y) { return x - y; });
+  var total = SERIES_TOTAL[skey] || 0, top = Math.max(total, nums.length ? nums[nums.length - 1] : 0), missing = [];
+  for (var n = 1; n <= top; n++) if (!have[n]) missing.push(n);
+  return { have: nums, missing: missing, total: total, top: top, unnumbered: unnumbered, known: total > 0 };
+}
+function rangesText(nums) {          // [4,6,7,8,12] -> "4, 6–8, 12"
+  var out = [], i = 0;
+  while (i < nums.length) { var j = i; while (j + 1 < nums.length && nums[j + 1] === nums[j] + 1) j++; out.push(j - i >= 2 ? nums[i] + '–' + nums[j] : nums.slice(i, j + 1).join(', ')); i = j + 1; }
+  return out.join(', ');
+}
+function isAdminNow() { return typeof A !== 'undefined' && !!A && !!LEND; }
+
 var STOP = {};
 'the a an and or of to in on at for with from by is was are were be been it its this that these those he she they his her their them you your i we our as but not no so if then than too very can will just into out up down over under about after before who whom what which when where why how all any each more most other some such only own same also had has have do does did one two said say says book books story stories'.split(' ').forEach(function (w) { STOP[w] = 1; });
 var WORD_COUNT = null;
@@ -528,7 +559,7 @@ function route() {
   else if (view === 'author') viewList(app, '✍️ ' + p[1], BOOKS.filter(function (b) { return b.author === p[1]; }), 'author');
   else if (view === 'series') viewSeries(app, p[1]);
   else if (view === 'new') viewNew(app);
-  else if (view === 'borrowers' || view === 'overdue' || view === 'reports') adminView(app, view, p[1]);
+  else if (view === 'borrowers' || view === 'overdue' || view === 'reports' || view === 'gaps') adminView(app, view, p[1]);
   else { app.innerHTML = '<div class="empty-note">Page not found. <a href="#/">Back to the catalog</a></div>'; }
   window.scrollTo(0, 0);
 }
@@ -644,6 +675,12 @@ function shelfHtml(items, hereId, showNum) {
       (showNum && o._num !== '' ? '<div class="num">#' + o._num + '</div>' : '') + esc(o.title.replace(/\s*\(.*$/, '')) + '</a>';
   }).join('') + '</div>';
 }
+function gapLineHtml(b) {          // admins only: which numbers of this series are missing
+  if (!isAdminNow() || !b._skey) return '';
+  var g = seriesGaps(b._skey);
+  if (!g.missing.length) return '';
+  return '<div class="gapline">🧩 Missing from this series: <b>' + rangesText(g.missing) + '</b>' + (g.known ? '' : ' <span class="muted">(only up to the highest number you own)</span>') + '</div>';
+}
 function viewBook(app, id) {
   var b = BY_ID[id];
   if (!b) { app.innerHTML = '<div class="empty-note">😕 That book isn’t in the library. <a href="#/">Back to the catalog</a></div>'; return; }
@@ -655,6 +692,7 @@ function viewBook(app, id) {
   fact('Publisher', esc(b._publisher)); fact('Year', b._year || ''); fact('Pages', b._pages || '');
   fact('ISBN', esc(b.isbn)); fact('Language', esc(b.language));
   if (b._genre) fact('Genre', '<a href="#/?genre=' + encodeURIComponent(b._genre.toLowerCase()) + '">' + esc(titleCase(b._genre)) + '</a>');
+  if (b.shelf) fact('Shelf', '<a href="#/?shelf=' + encodeURIComponent(String(b.shelf).trim()) + '">📍 ' + esc(b.shelf) + '</a>');
   fact('Added', b.date_added ? fmtDate(b.date_added) : '');
   var series = b._skey ? seriesBooks(b._skey) : [], more = sameAuthor(b).filter(function (o) { return !b._skey || o._skey !== b._skey; }), like = similarBooks(b);
   var html = '<p class="crumb"><a href="#/" onclick="return goBack()">← Back to the catalog</a></p><div class="panel"><div class="bookpage">' +
@@ -663,6 +701,7 @@ function viewBook(app, id) {
     (b.author ? '<div class="byline">by <a href="' + link('author', b.author) + '">' + esc(b.author) + '</a></div>' : '') +
     (b._series ? '<div class="seriesline">📚 <a href="' + link('series', b._series) + '">' + esc(SERIES_LABEL[b._skey] || b._series) + '</a>' + (b._num !== '' ? ', book ' + b._num : '') + '</div>' : '') +
     (LOANS_LOADED ? '<div class="avail ' + st + '">' + statusLabel(b) + '</div>' : '') +
+    gapLineHtml(b) +
     (like.length ? '<div style="margin-top:0.5rem"><a class="pill" href="#" onclick="document.getElementById(\'likethis\').scrollIntoView({ behavior: \'smooth\' }); return false;">✨ More like this</a></div>' : '') +
     (stars ? '<div class="stars">' + stars + '</div>' : '') + '</div></div>' +
     (b.summary ? '<p class="summary">' + esc(b.summary) + '</p>' : '') +
@@ -688,7 +727,9 @@ function viewList(app, title, books, kind) {
   var sorted = books.slice().sort(function (a, b) { return a._titleN.localeCompare(b._titleN); });
   var seriesNames = {}; sorted.forEach(function (b) { if (b._skey) seriesNames[b._skey] = 1; });
   var extra = Object.keys(seriesNames).map(function (k) { return '<a class="pill" href="' + link('series', SERIES_LABEL[k]) + '">📚 ' + esc(SERIES_LABEL[k]) + '</a>'; }).join(' ');
-  app.innerHTML = gridPage(esc(title), books.length + ' book' + (books.length === 1 ? '' : 's') + ' in the library', sorted) + (extra ? '<div class="quick" style="margin-top:0.8rem">' + extra + '</div>' : '');
+  app.innerHTML = gridPage(esc(title), books.length + ' book' + (books.length === 1 ? '' : 's') + ' in the library', sorted) + (extra ? '<div class="quick" style="margin-top:0.8rem">' + extra + '</div>' : '') +
+    (isAdminNow() ? '<div class="admin-actions" style="margin-top:0.8rem"><button class="btn small grey" id="shelfall">📍 Set shelf for all these books</button></div>' : '');
+  if ($('#shelfall')) $('#shelfall').onclick = function () { bulkShelf(sorted.map(function (b) { return b._id; }), title.replace(/^\S+\s/, '')); };
 }
 function viewSeries(app, name) {
   var key = seriesKey(name), books = seriesBooks(key);
@@ -698,7 +739,21 @@ function viewSeries(app, name) {
   var by = Object.keys(authors).map(function (a) { return '<a href="' + link('author', a) + '">' + esc(a) + '</a>'; }).join(', ');
   var cards = books.map(function (b) { return cardHtml(b).replace('<div class="book-title">', '<div class="book-genre">' + (b._num !== '' ? 'Book ' + b._num : 'Book ?') + '</div><div class="book-title">'); }).join('');
   app.innerHTML = '<p class="crumb"><a href="#/">← Back to the catalog</a></p><h1 style="margin-bottom:0.3rem">📚 ' + esc(label) + '</h1>' +
-    '<p class="muted" style="margin-bottom:0.7rem">' + books.length + ' book' + (books.length === 1 ? '' : 's') + ' in order' + (by ? ' · by ' + by : '') + '</p><div class="books-grid">' + cards + '</div>';
+    '<p class="muted" style="margin-bottom:0.7rem">' + books.length + ' book' + (books.length === 1 ? '' : 's') + ' in order' + (by ? ' · by ' + by : '') + '</p>' + seriesAdminHtml(key, label, books) + '<div class="books-grid">' + cards + '</div>';
+  bindSeriesAdmin(key, label, books);
+}
+function seriesAdminHtml(key, label, books) {
+  if (!isAdminNow()) return '';
+  var g = seriesGaps(key);
+  return '<div class="panel" style="margin-bottom:0.8rem"><div style="font-size:13px">🧩 ' + (g.missing.length ? 'Missing: <b>' + rangesText(g.missing) + '</b>' : '<b>No gaps</b>') +
+    (g.known ? ' <span class="muted">· ' + g.total + ' books in the whole series</span>' : ' <span class="muted">· total unknown, so only gaps below your highest number</span>') +
+    (g.unnumbered ? ' <span class="muted">· ' + g.unnumbered + ' book' + (g.unnumbered === 1 ? '' : 's') + ' without a number</span>' : '') + '</div>' +
+    '<div class="admin-actions"><button class="btn small" id="settotal">🔢 Set the total</button><button class="btn small grey" id="shelfall">📍 Set shelf for all these books</button></div></div>';
+}
+function bindSeriesAdmin(key, label, books) {
+  if (!$('#settotal')) return;
+  $('#settotal').onclick = function () { setSeriesTotal(key, label); };
+  $('#shelfall').onclick = function () { bulkShelf(books.map(function (b) { return b._id; }), label); };
 }
 function viewNew(app) {
   document.title = 'New arrivals · AJ Ka Reading Nook';
@@ -806,7 +861,7 @@ async function changeBooks(change, message) {
 }
 
 // ---------------------------------------------------------------- lending (private) + loans.json (public)
-function emptyLending() { return { loans: {}, holds: {}, history: [], popularBase: {}, popularReset: '' }; }
+function emptyLending() { return { loans: {}, holds: {}, history: [], popularBase: {}, popularReset: '', phones: {} }; }
 function borrowCounts(d) {          // how many times each book has been borrowed, ever
   var counts = {};
   Object.keys(d.loans).forEach(function (id) { counts[id] = (counts[id] || 0) + 1; });
@@ -959,7 +1014,7 @@ function onAdminChange() {
   var bar = $('#adminbar');
   if (A && LEND) {
     var late = Object.keys(LEND.loans).filter(function (id) { return isOverdue(LEND.loans[id].due); }).length;
-    bar.innerHTML = '🔓 Admin <a href="#/borrowers">👥 Borrowers</a><a href="#/overdue">⏰ Overdue' + (late ? '<span class="badge">' + late + '</span>' : '') + '</a><a href="#/reports">📊 Reports</a>' +
+    bar.innerHTML = '🔓 Admin <a href="#/borrowers">👥 Borrowers</a><a href="#/overdue">⏰ Overdue' + (late ? '<span class="badge">' + late + '</span>' : '') + '</a><a href="#/gaps">🧩 Series gaps</a><a href="#/reports">📊 Reports</a>' +
       (document.getElementById('apptabs') ? '' : '<button id="scn">📷 Scanner</button><button id="scnset" title="Change the scanner address">⚙</button>') + '<button id="so">Sign out</button>';
     bar.classList.add('show'); $('#so').onclick = signOut;
     if ($('#scn')) { $('#scn').onclick = function () { openScanner(false); }; $('#scnset').onclick = function () { openScanner(true); }; }
@@ -1005,11 +1060,13 @@ async function runAction(act, b, btn) {
       var hold = LEND.holds[id];
       var v = await askForm('📤 Check out', [
         { name: 'who', label: 'Who is borrowing it?', list: allBorrowers(), value: hold ? hold.name : '' },
-        { name: 'due', label: 'Due back', type: 'date', value: addDays(today(), LOAN_DAYS) }], 'Check out', { intro: '<b>' + esc(title) + '</b>' + (hold ? '<br>🔖 Reserved for ' + esc(hold.name) : '') });
+        { name: 'due', label: 'Due back', type: 'date', value: addDays(today(), LOAN_DAYS) },
+        { name: 'phone', label: 'Phone / WhatsApp (optional, saved privately; leave empty to keep the saved number)', value: '', required: false, placeholder: '+91 98765 43210' }], 'Check out', { intro: '<b>' + esc(title) + '</b>' + (hold ? '<br>🔖 Reserved for ' + esc(hold.name) : '') });
       if (!v) return null;
       await changeLending(function (d) {
         if (d.loans[id]) throw new Error('It is already checked out to ' + d.loans[id].borrower + '.');
         d.loans[id] = { borrower: v.who, title: title, out: today(), due: v.due, renewals: 0 };
+        var ph = normalizePhone(v.phone); if (ph) { d.phones = d.phones || {}; d.phones[v.who.toLowerCase().trim()] = ph; }
         if (d.holds[id] && d.holds[id].name.toLowerCase() === v.who.toLowerCase()) delete d.holds[id];
       }, 'Check out: ' + title);
       return '📤 Checked out to ' + v.who;
@@ -1045,7 +1102,8 @@ async function runAction(act, b, btn) {
       var v4 = await askForm('✏️ Edit book', [
         { name: 'title', label: 'Title', value: b.title }, { name: 'author', label: 'Author', value: b.author || '', required: false },
         { name: 'tags', label: 'Tags (separated by commas)', value: (b.tags || []).join(', '), required: false },
-        { name: 'age', label: 'Reading age: little, middle, ya, adult (empty = automatic)', value: b.age || '', required: false, list: ['little', 'middle', 'ya', 'adult'] }], 'Save', {
+        { name: 'age', label: 'Reading age: little, middle, ya, adult (empty = automatic)', value: b.age || '', required: false, list: ['little', 'middle', 'ya', 'adult'] },
+        { name: 'shelf', label: 'Shelf (for example Shelf A, row 2)', value: b.shelf || '', required: false, placeholder: 'Shelf A, row 2' }], 'Save', {
         check: async function (v) { return v.age && ['little', 'middle', 'ya', 'adult'].indexOf(v.age.toLowerCase()) < 0 ? 'Reading age must be little, middle, ya or adult (or empty).' : ''; } });
       if (!v4) return null;
       var tags = v4.tags.split(',').map(function (t) { return t.trim(); }).filter(Boolean);
@@ -1054,6 +1112,7 @@ async function runAction(act, b, btn) {
         var at = idsFor(list).indexOf(id); if (at < 0) throw new Error('That book has changed on GitHub. Reload the page.');
         list[at].title = v4.title; list[at].author = v4.author; list[at].tags = tags;
         if (v4.age) list[at].age = v4.age.toLowerCase(); else delete list[at].age;
+        if (v4.shelf) list[at].shelf = v4.shelf; else delete list[at].shelf;
         newId = idsFor(list)[at];
       }, 'Edit book: ' + v4.title);
       if (newId && newId !== id) {                 // a book without ISBN is found by title + author: keep its loans with it
@@ -1090,11 +1149,20 @@ function adminView(app, view, arg) {
     var late = loans.filter(function (l) { return isOverdue(l.due); }).sort(function (a, b) { return a.due.localeCompare(b.due); });
     app.innerHTML = back + '<h1>⏰ Overdue</h1>' + (late.length ? '<div class="panel"><table class="list"><tr><th>Book</th><th>Who</th><th>Due</th><th></th></tr>' + late.map(function (l, i) {
       return '<tr><td>' + bookTitle(l.id, l.title) + '</td><td>' + esc(l.borrower) + '</td><td class="late">' + fmtDate(l.due) + '<br><small>' + daysBetween(l.due, today()) + ' days late</small></td>' +
-        '<td><button class="btn small" data-copy="' + i + '">📋 Copy reminder</button></td></tr>';
+        '<td><a class="btn small" target="_blank" rel="noopener" href="' + waLink(l.borrower, reminderText(l)) + '">💬 WhatsApp</a> <button class="btn small grey" data-copy="' + i + '">📋 Copy</button></td></tr>';
     }).join('') + '</table></div>' : '<div class="empty-note">🎉 Nothing is overdue.</div>');
     app.querySelectorAll('[data-copy]').forEach(function (btn) {
       btn.onclick = function () { var l = late[+btn.dataset.copy]; copyText(reminderText(l)); };
     });
+  } else if (view === 'gaps') {
+    var rows = Object.keys(SERIES_LABEL).map(function (k) { return { key: k, label: SERIES_LABEL[k], g: seriesGaps(k) }; }).filter(function (r) { return r.g.missing.length; });
+    rows.sort(function (x, y) { return x.g.missing.length - y.g.missing.length || x.label.localeCompare(y.label); });
+    app.innerHTML = back + '<h1>🧩 Series with gaps</h1><p class="muted" style="margin-bottom:0.7rem">A shopping list: the numbers you don’t have yet. Where the total is unknown, only gaps below your highest number are shown. Tap <b>Set the total</b> to fix that.</p>' +
+      (rows.length ? '<div class="panel"><table class="list"><tr><th>Series</th><th>You have</th><th>Missing</th><th></th></tr>' + rows.map(function (r) {
+        return '<tr><td><a href="' + link('series', r.label) + '">' + esc(r.label) + '</a>' + (r.g.unnumbered ? '<br><small class="muted">' + r.g.unnumbered + ' without a number</small>' : '') + '</td><td>' + r.g.have.length + (r.g.known ? ' of ' + r.g.total : '') + '</td><td><b>' + rangesText(r.g.missing) + '</b></td>' +
+          '<td>' + (r.g.known ? '' : '<button class="btn small grey" data-total="' + esc(r.key) + '">🔢 Set the total</button>') + '</td></tr>';
+      }).join('') + '</table></div>' : '<div class="empty-note">🎉 No gaps in any series.</div>');
+    app.querySelectorAll('[data-total]').forEach(function (btn) { btn.onclick = function () { setSeriesTotal(btn.dataset.total, SERIES_LABEL[btn.dataset.total]); }; });
   } else if (view === 'borrowers') {
     var people = {};
     function person(n) { var k = key(n); return people[k] = people[k] || { name: n, out: [], past: [] }; }
@@ -1105,11 +1173,16 @@ function adminView(app, view, arg) {
     if (arg) { list = list.filter(function (p) { return key(p.name) === key(arg); }); }
     app.innerHTML = back + '<h1>👥 Borrowers</h1>' + (list.length ? list.map(function (p) {
       p.past.sort(function (a, b) { return b.returned.localeCompare(a.returned); });
+      var phone = (LEND.phones || {})[key(p.name)];
       return '<div class="panel"><h2>' + esc(p.name) + ' <span class="muted" style="font-weight:400">· ' + p.out.length + ' out · ' + (p.past.length + p.out.length) + ' loans in total</span></h2>' +
+        '<div class="admin-actions" style="margin-bottom:0.6rem">' + (phone ? '<span style="font-size:13px">📞 +' + esc(phone) + '</span> ' : '<span class="muted" style="font-size:12.5px">No phone saved</span> ') +
+        '<button class="btn small grey" data-phone="' + esc(p.name) + '">' + (phone ? '✏️ Change' : '📞 Add phone') + '</button> ' +
+        '<a class="btn small" target="_blank" rel="noopener" href="' + waLink(p.name, 'Hi ' + p.name + '! 📚') + '">💬 WhatsApp</a></div>' +
         (p.out.length ? '<table class="list"><tr><th>Out now</th><th>Due</th></tr>' + p.out.map(function (l) { return '<tr><td>' + bookTitle(l.id, l.title) + '</td><td class="' + (isOverdue(l.due) ? 'late' : '') + '">' + fmtDate(l.due) + '</td></tr>'; }).join('') + '</table>' : '') +
         (p.past.length ? '<details style="margin-top:0.5rem"><summary style="cursor:pointer;font-size:12.5px">History (' + p.past.length + ')</summary><table class="list"><tr><th>Book</th><th>Out</th><th>Returned</th></tr>' +
           p.past.map(function (h) { return '<tr><td>' + bookTitle(h.id, h.title) + '</td><td>' + fmtDate(h.out) + '</td><td>' + fmtDate(h.returned) + '</td></tr>'; }).join('') + '</table></details>' : '') + '</div>';
     }).join('') : '<div class="empty-note">No borrowers yet. They appear when you check a book out.</div>');
+    app.querySelectorAll('[data-phone]').forEach(function (btn) { btn.onclick = function () { editPhone(btn.dataset.phone); }; });
   } else {
     var month = today().slice(0, 7), counts = {};
     loans.forEach(function (l) { counts[l.id] = (counts[l.id] || 0) + 1; });
@@ -1128,11 +1201,78 @@ function adminView(app, view, arg) {
       '<div class="panel"><h2>🔥 The public “Most popular” list</h2><div class="muted" style="margin-bottom:0.6rem">' +
         (LEND.popularReset ? 'Counting loans since <b>' + fmtDate(LEND.popularReset) + '</b>. Older loans are still in your history and in the reports above.' : 'Counting every loan ever made.') + '</div>' +
         '<button class="btn orange" id="popreset">🔄 Reset the list</button>' + (LEND.popularReset ? ' <button class="btn grey" id="popall">Count everything again</button>' : '') + '</div>' +
+      '<div class="panel"><h2>💾 Backup</h2><div class="muted" style="margin-bottom:0.6rem">One file with all your books, loans, borrower history and phone numbers. It has names in plain text, so keep it private.' + lastBackupText() + '</div>' +
+        '<button class="btn" id="backup">💾 Download backup</button></div>' +
       '<button class="btn" id="csv">⬇️ Download all loans (CSV)</button>';
     $('#csv').onclick = downloadCsv;
+    $('#backup').onclick = downloadBackup;
     $('#popreset').onclick = function () { resetPopular(true); };
     if ($('#popall')) $('#popall').onclick = function () { resetPopular(false); };
   }
+}
+// ---------------------------------------------------------------- phones, WhatsApp, backup, series totals, shelves
+function normalizePhone(s) {
+  var d = String(s || '').replace(/\D/g, '');
+  if (!d) return '';
+  if (d.length === 10) return '91' + d;                         // a plain Indian number
+  if (d.length === 11 && d.charAt(0) === '0') return '91' + d.slice(1);
+  return d;
+}
+function waLink(name, text) {
+  var ph = LEND && LEND.phones ? LEND.phones[String(name || '').toLowerCase().trim()] : '';
+  return 'https://wa.me/' + (ph || '') + '?text=' + encodeURIComponent(text);       // without a number, WhatsApp lets you pick the person
+}
+async function editPhone(name) {
+  var cur = (LEND.phones || {})[name.toLowerCase().trim()] || '';
+  var v = await askForm('📞 Phone for ' + name, [{ name: 'phone', label: 'Phone / WhatsApp number (empty removes it)', value: cur ? '+' + cur : '', required: false, placeholder: '+91 98765 43210' }], 'Save', {
+    intro: 'Saved privately (locked with your admin password). Add the country code, or just 10 digits for India.',
+    check: async function (x) { var n = normalizePhone(x.phone); return x.phone && (n.length < 8 || n.length > 15) ? 'That does not look like a phone number.' : ''; } });
+  if (!v) return;
+  await guarded(async function () {
+    await changeLending(function (d) { d.phones = d.phones || {}; var n = normalizePhone(v.phone); if (n) d.phones[name.toLowerCase().trim()] = n; else delete d.phones[name.toLowerCase().trim()]; }, 'Phone: ' + name);
+    toast('📞 Saved'); route();
+  });
+}
+function lastBackupText() { var t = ''; try { t = localStorage.getItem('aj_last_backup') || ''; } catch (e) {} return t ? ' <br>Last backup from this device: <b>' + fmtDate(t) + '</b>.' : ' <br>No backup from this device yet.'; }
+function downloadBackup() {
+  var data = { about: 'AJ Ka Reading Nook backup. Contains borrowers\' names and phone numbers: keep it private.', created: new Date().toISOString(),
+    books: BOOKS.map(cleanBook), public_loans: publicLoans(LEND), lending: LEND, series_totals: SERIES_RAW };
+  var blob = new Blob([JSON.stringify(data, null, 1)], { type: 'application/json' });
+  var url = URL.createObjectURL(blob), a = document.createElement('a');
+  a.href = url; a.download = 'AJ-Reading-Nook-backup-' + today() + '.json'; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+  try { localStorage.setItem('aj_last_backup', today()); } catch (e) {}
+  toast('💾 Backup downloaded: ' + data.books.length + ' books'); route();
+}
+async function setSeriesTotal(skey, label) {
+  var g = seriesGaps(skey);
+  var v = await askForm('🔢 How many books in “' + label + '”?', [{ name: 'n', label: 'Total number of books in the whole series', type: 'number', value: g.total || g.top || '' }], 'Save', {
+    check: async function (x) { var n = parseInt(x.n, 10); return n >= 1 && n <= 300 ? '' : 'Type a number from 1 to 300.'; } });
+  if (!v) return;
+  await guarded(async function () {
+    await updateFile('series.json', function (text) {
+      var obj = {}; try { obj = JSON.parse(text || '{}'); } catch (e) {}
+      Object.keys(obj).forEach(function (k) { if (seriesKey(k) === skey) delete obj[k]; });
+      obj[label] = parseInt(v.n, 10);
+      return { text: JSON.stringify(obj, null, 1) + '\n' };
+    }, 'Series total: ' + label);
+    SERIES_TOTAL[skey] = parseInt(v.n, 10); SERIES_RAW[label] = parseInt(v.n, 10);
+    toast('🔢 Saved'); route();
+  });
+}
+async function bulkShelf(ids, label) {
+  var v = await askForm('📍 Shelf for ' + ids.length + ' book' + (ids.length === 1 ? '' : 's'), [{ name: 'shelf', label: 'Shelf name (empty clears it)', required: false, placeholder: 'Shelf A, row 2' }], 'Save', {
+    intro: 'Every book of <b>' + esc(label) + '</b> gets this shelf. This saves straight to GitHub.' });
+  if (!v) return;
+  await guarded(async function () {
+    var n = 0;
+    await changeBooks(function (list) {
+      var all = idsFor(list);
+      ids.forEach(function (id) { var at = all.indexOf(id); if (at < 0) return; n++; if (v.shelf) list[at].shelf = v.shelf; else delete list[at].shelf; });
+      if (!n) throw new Error('Those books have changed on GitHub. Reload the page.');
+    }, 'Shelf for ' + ids.length + ' books: ' + (v.shelf || 'cleared'));
+    toast('📍 ' + n + ' book' + (n === 1 ? '' : 's') + ' saved'); route();
+  });
 }
 function reminderText(l) {
   return 'Hi ' + l.borrower + '! 📚 A friendly reminder: “' + l.title + '” was due back on ' + fmtDate(l.due) + '. Could you return it when you get a chance? Thank you! – AJ Ka Reading Nook';
@@ -1171,6 +1311,7 @@ async function boot() {
     A = pending;
     try { await loadLending(); syncPopular(); } catch (e) { A = null; LEND = null; clearSession(); toast('Signed out: ' + e.message, true); await loadPublicLoans(); }
   } else await loadPublicLoans();
+  await loadSeriesTotals();
   onAdminChange();
 }
 boot();
