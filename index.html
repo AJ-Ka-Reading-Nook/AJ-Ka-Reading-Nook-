@@ -32,6 +32,7 @@
   .adminbar { background: var(--teal-dark); color: white; padding: 0.4rem 0.75rem; display: none; gap: 0.4rem; flex-wrap: wrap; align-items: center; font-size: 12px; }
   .adminbar.show { display: flex; }
   .adminbar a, .adminbar button { color: white !important; background: rgba(255,255,255,0.18); border: 0; border-radius: 99px; padding: 4px 12px; font-size: 12px; }
+  .notebox { margin-bottom: 0.6rem; }
   .gapline { color: var(--held); font-size: 12.5px; margin-top: 0.35rem; }
   .adminbar .badge { background: #c62828; border-radius: 99px; padding: 0 6px; margin-left: 4px; }
 
@@ -861,7 +862,7 @@ async function changeBooks(change, message) {
 }
 
 // ---------------------------------------------------------------- lending (private) + loans.json (public)
-function emptyLending() { return { loans: {}, holds: {}, history: [], popularBase: {}, popularReset: '', phones: {} }; }
+function emptyLending() { return { loans: {}, holds: {}, history: [], popularBase: {}, popularReset: '', phones: {}, notes: {} }; }
 function borrowCounts(d) {          // how many times each book has been borrowed, ever
   var counts = {};
   Object.keys(d.loans).forEach(function (id) { counts[id] = (counts[id] || 0) + 1; });
@@ -1148,7 +1149,7 @@ function adminView(app, view, arg) {
   if (view === 'overdue') {
     var late = loans.filter(function (l) { return isOverdue(l.due); }).sort(function (a, b) { return a.due.localeCompare(b.due); });
     app.innerHTML = back + '<h1>⏰ Overdue</h1>' + (late.length ? '<div class="panel"><table class="list"><tr><th>Book</th><th>Who</th><th>Due</th><th></th></tr>' + late.map(function (l, i) {
-      return '<tr><td>' + bookTitle(l.id, l.title) + '</td><td>' + esc(l.borrower) + '</td><td class="late">' + fmtDate(l.due) + '<br><small>' + daysBetween(l.due, today()) + ' days late</small></td>' +
+      return '<tr><td>' + bookTitle(l.id, l.title) + '</td><td>' + esc(l.borrower) + noteMark(l.borrower) + '</td><td class="late">' + fmtDate(l.due) + '<br><small>' + daysBetween(l.due, today()) + ' days late</small></td>' +
         '<td><a class="btn small" target="_blank" rel="noopener" href="' + waLink(l.borrower, reminderText(l)) + '">💬 WhatsApp</a> <button class="btn small grey" data-copy="' + i + '">📋 Copy</button></td></tr>';
     }).join('') + '</table></div>' : '<div class="empty-note">🎉 Nothing is overdue.</div>');
     app.querySelectorAll('[data-copy]').forEach(function (btn) {
@@ -1178,10 +1179,13 @@ function adminView(app, view, arg) {
         '<div class="admin-actions" style="margin-bottom:0.6rem">' + (phone ? '<span style="font-size:13px">📞 +' + esc(phone) + '</span> ' : '<span class="muted" style="font-size:12.5px">No phone saved</span> ') +
         '<button class="btn small grey" data-phone="' + esc(p.name) + '">' + (phone ? '✏️ Change' : '📞 Add phone') + '</button> ' +
         '<a class="btn small" target="_blank" rel="noopener" href="' + waLink(p.name, 'Hi ' + p.name + '! 📚') + '">💬 WhatsApp</a></div>' +
+        '<div class="notebox"><span style="font-size:13px">📝 ' + ((LEND.notes || {})[key(p.name)] ? esc(LEND.notes[key(p.name)]).replace(/\n/g, '<br>') : '<span class="muted">No notes</span>') + '</span> ' +
+        '<button class="btn small grey" data-note="' + esc(p.name) + '">' + ((LEND.notes || {})[key(p.name)] ? '✏️ Edit note' : '📝 Add note') + '</button></div>' +
         (p.out.length ? '<table class="list"><tr><th>Out now</th><th>Due</th></tr>' + p.out.map(function (l) { return '<tr><td>' + bookTitle(l.id, l.title) + '</td><td class="' + (isOverdue(l.due) ? 'late' : '') + '">' + fmtDate(l.due) + '</td></tr>'; }).join('') + '</table>' : '') +
         (p.past.length ? '<details style="margin-top:0.5rem"><summary style="cursor:pointer;font-size:12.5px">History (' + p.past.length + ')</summary><table class="list"><tr><th>Book</th><th>Out</th><th>Returned</th></tr>' +
           p.past.map(function (h) { return '<tr><td>' + bookTitle(h.id, h.title) + '</td><td>' + fmtDate(h.out) + '</td><td>' + fmtDate(h.returned) + '</td></tr>'; }).join('') + '</table></details>' : '') + '</div>';
     }).join('') : '<div class="empty-note">No borrowers yet. They appear when you check a book out.</div>');
+    app.querySelectorAll('[data-note]').forEach(function (btn) { btn.onclick = function () { editNote(btn.dataset.note); }; });
     app.querySelectorAll('[data-phone]').forEach(function (btn) { btn.onclick = function () { editPhone(btn.dataset.phone); }; });
   } else {
     var month = today().slice(0, 7), counts = {};
@@ -1221,6 +1225,21 @@ function normalizePhone(s) {
 function waLink(name, text) {
   var ph = LEND && LEND.phones ? LEND.phones[String(name || '').toLowerCase().trim()] : '';
   return 'https://wa.me/' + (ph || '') + '?text=' + encodeURIComponent(text);       // without a number, WhatsApp lets you pick the person
+}
+function noteMark(name) {
+  var n = (LEND.notes || {})[String(name || '').toLowerCase().trim()];
+  return n ? ' <a href="#/borrowers/' + encodeURIComponent(name) + '" title="' + esc(n) + '">📝</a>' : '';
+}
+async function editNote(name) {
+  var k = name.toLowerCase().trim(), cur = (LEND.notes || {})[k] || '';
+  var v = await askForm('📝 Notes for ' + name, [{ name: 'note', label: 'Note (empty removes it)', value: cur, required: false, maxlength: 500, placeholder: 'Prefers WhatsApp after 6pm' }], 'Save', {
+    intro: 'Saved privately (locked with your admin password). Visitors never see it.',
+    check: async function (x) { return x.note.length > 500 ? 'Please keep it under 500 characters.' : ''; } });
+  if (!v) return;
+  await guarded(async function () {
+    await changeLending(function (d) { d.notes = d.notes || {}; var t = v.note.trim().slice(0, 500); if (t) d.notes[k] = t; else delete d.notes[k]; }, 'Note: ' + name);
+    toast('📝 Saved'); route();
+  });
 }
 async function editPhone(name) {
   var cur = (LEND.phones || {})[name.toLowerCase().trim()] || '';
