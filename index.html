@@ -806,14 +806,20 @@ async function changeBooks(change, message) {
 }
 
 // ---------------------------------------------------------------- lending (private) + loans.json (public)
-function emptyLending() { return { loans: {}, holds: {}, history: [] }; }
-function publicLoans(d) {
-  var pub = { loans: {}, holds: {}, popular: {}, updated: today() }, counts = {};
+function emptyLending() { return { loans: {}, holds: {}, history: [], popularBase: {}, popularReset: '' }; }
+function borrowCounts(d) {          // how many times each book has been borrowed, ever
+  var counts = {};
   Object.keys(d.loans).forEach(function (id) { counts[id] = (counts[id] || 0) + 1; });
   (d.history || []).forEach(function (h) { counts[h.id] = (counts[h.id] || 0) + 1; });
-  Object.keys(counts).sort().forEach(function (id) { pub.popular[id] = counts[id]; });          // counts only: no names
+  return counts;
+}
+function publicLoans(d) {
+  var pub = { loans: {}, holds: {}, popular: {}, updated: today() }, counts = borrowCounts(d), base = d.popularBase || {};
   Object.keys(d.loans).forEach(function (id) { pub.loans[id] = { due: d.loans[id].due }; });
   Object.keys(d.holds).forEach(function (id) { pub.holds[id] = true; });
+  Object.keys(counts).sort().forEach(function (id) {            // counts only: no names. Loans from before a reset are taken off.
+    var n = counts[id] - (base[id] || 0); if (n > 0) pub.popular[id] = n;
+  });
   return pub;
 }
 function showLending(d) { LEND = d; var p = publicLoans(d); LOANS = { loans: p.loans, holds: p.holds, popular: p.popular }; LOANS_LOADED = true; }
@@ -836,6 +842,20 @@ async function syncPopular() {
       return { text: JSON.stringify(want, null, 1) + '\n' };
     }, 'Update the most popular counts');
   } catch (e) { /* not important: the next lending action fixes it */ }
+}
+// Empties the public "Most popular" list without touching the history: it remembers today's counts and shows only what comes after.
+async function resetPopular(reset) {
+  var ok = await confirmBox(reset ? '🔄 Reset the Most popular list?' : 'Count everything again?',
+    reset ? 'The public list starts again from zero. Your lending history and the reports are <b>not</b> touched, and you can bring the old counts back later.'
+          : 'The public list will count every loan ever made again, including the ones before the reset.', reset ? 'Reset' : 'Count everything', false);
+  if (!ok) return;
+  await guarded(async function () {
+    await changeLending(function (d) {
+      if (reset) { d.popularBase = borrowCounts(d); d.popularReset = today(); } else { d.popularBase = {}; d.popularReset = ''; }
+    }, reset ? 'Reset the most popular list' : 'Most popular: count everything again');
+    toast(reset ? '🔄 The Most popular list is empty again' : '🔥 Counting everything again');
+    route();
+  });
 }
 async function changeLending(change, message) {
   var result = null, salt = A.salt;
@@ -1105,8 +1125,13 @@ function adminView(app, view, arg) {
       '<div class="panel"><h2>🏆 Most borrowed</h2>' + (top.length ? '<table class="list">' + top.map(function (id) {
         var t = (LEND.history.filter(function (h) { return h.id === id; })[0] || LEND.loans[id] || {}).title;
         return '<tr><td>' + bookTitle(id, t) + '</td><td style="text-align:right">' + counts[id] + '×</td></tr>'; }).join('') + '</table>' : '<div class="muted">Nothing yet.</div>') + '</div>' +
+      '<div class="panel"><h2>🔥 The public “Most popular” list</h2><div class="muted" style="margin-bottom:0.6rem">' +
+        (LEND.popularReset ? 'Counting loans since <b>' + fmtDate(LEND.popularReset) + '</b>. Older loans are still in your history and in the reports above.' : 'Counting every loan ever made.') + '</div>' +
+        '<button class="btn orange" id="popreset">🔄 Reset the list</button>' + (LEND.popularReset ? ' <button class="btn grey" id="popall">Count everything again</button>' : '') + '</div>' +
       '<button class="btn" id="csv">⬇️ Download all loans (CSV)</button>';
     $('#csv').onclick = downloadCsv;
+    $('#popreset').onclick = function () { resetPopular(true); };
+    if ($('#popall')) $('#popall').onclick = function () { resetPopular(false); };
   }
 }
 function reminderText(l) {
