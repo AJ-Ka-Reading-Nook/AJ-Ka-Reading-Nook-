@@ -33,6 +33,8 @@
   .adminbar.show { display: flex; }
   .adminbar a, .adminbar button { color: white !important; background: rgba(255,255,255,0.18); border: 0; border-radius: 99px; padding: 4px 12px; font-size: 12px; }
   .badge.soon { background: var(--held); }
+  .seriesbar { height: 10px; border-radius: 6px; background: var(--border); overflow: hidden; max-width: 420px; }
+  .seriesbar-fill { height: 100%; background: var(--teal); border-radius: 6px; }
   .notebox { margin-bottom: 0.6rem; }
   .gapline { color: var(--held); font-size: 12.5px; margin-top: 0.35rem; }
   .adminbar .badge { background: #c62828; border-radius: 99px; padding: 0 6px; margin-left: 4px; }
@@ -566,7 +568,7 @@ function route() {
   else if (view === 'author') viewList(app, '✍️ ' + p[1], BOOKS.filter(function (b) { return b.author === p[1]; }), 'author');
   else if (view === 'series') viewSeries(app, p[1]);
   else if (view === 'new') viewNew(app);
-  else if (view === 'borrowers' || view === 'overdue' || view === 'reports' || view === 'gaps') adminView(app, view, p[1]);
+  else if (view === 'borrowers' || view === 'overdue' || view === 'reports' || view === 'gaps' || view === 'plans') adminView(app, view, p[1]);
   else { app.innerHTML = '<div class="empty-note">Page not found. <a href="#/">Back to the catalog</a></div>'; }
   window.scrollTo(0, 0);
 }
@@ -746,8 +748,15 @@ function viewSeries(app, name) {
   var by = Object.keys(authors).map(function (a) { return '<a href="' + link('author', a) + '">' + esc(a) + '</a>'; }).join(', ');
   var cards = books.map(function (b) { return cardHtml(b).replace('<div class="book-title">', '<div class="book-genre">' + (b._num !== '' ? 'Book ' + b._num : 'Book ?') + '</div><div class="book-title">'); }).join('');
   app.innerHTML = '<p class="crumb"><a href="#/">← Back to the catalog</a></p><h1 style="margin-bottom:0.3rem">📚 ' + esc(label) + '</h1>' +
-    '<p class="muted" style="margin-bottom:0.7rem">' + books.length + ' book' + (books.length === 1 ? '' : 's') + ' in order' + (by ? ' · by ' + by : '') + '</p>' + seriesAdminHtml(key, label, books) + '<div class="books-grid">' + cards + '</div>';
+    '<p class="muted" style="margin-bottom:0.7rem">' + books.length + ' book' + (books.length === 1 ? '' : 's') + ' in order' + (by ? ' · by ' + by : '') + '</p>' + seriesProgressHtml(key) + seriesAdminHtml(key, label, books) + '<div class="books-grid">' + cards + '</div>';
   bindSeriesAdmin(key, label, books);
+}
+function seriesProgressHtml(key) {
+  var g = seriesGaps(key);
+  if (!g.known) return '';
+  var own = Math.min(g.total, g.have.filter(function (n) { return n <= g.total; }).length + g.unnumbered), pct = Math.round(own * 100 / g.total);
+  return '<div class="seriesbar" title="' + own + ' of ' + g.total + '"><div class="seriesbar-fill" style="width:' + pct + '%"></div></div>' +
+    '<p class="muted" style="margin:0.25rem 0 0.8rem;font-size:13px">📚 We have <b>' + own + ' of ' + g.total + '</b> books in this series' + (own >= g.total ? ' 🎉 the whole set!' : '') + '</p>';
 }
 function seriesAdminHtml(key, label, books) {
   if (!isAdminNow()) return '';
@@ -1031,7 +1040,7 @@ function onAdminChange() {
   if (A && LEND) {
     var late = Object.keys(LEND.loans).filter(function (id) { return isOverdue(LEND.loans[id].due); }).length;
     var soon = Object.keys(LEND.loans).filter(function (id) { var n = daysBetween(today(), LEND.loans[id].due); return n >= 0 && n <= 2; }).length;
-    bar.innerHTML = '🔓 Admin <a href="#/borrowers">👥 Borrowers</a><a href="#/overdue">⏰ Overdue' + (late ? '<span class="badge">' + late + '</span>' : '') + (soon ? '<span class="badge soon">' + soon + ' soon</span>' : '') + '</a><a href="#/gaps">🧩 Series gaps</a><a href="#/reports">📊 Reports</a>' +
+    bar.innerHTML = '🔓 Admin <a href="#/borrowers">👥 Borrowers</a><a href="#/overdue">⏰ Overdue' + (late ? '<span class="badge">' + late + '</span>' : '') + (soon ? '<span class="badge soon">' + soon + ' soon</span>' : '') + '</a><a href="#/plans">🏅 Plans</a><a href="#/gaps">🧩 Series gaps</a><a href="#/reports">📊 Reports' + (backupDue() ? '<span class="badge soon" title="Your last backup is more than 7 days old">backup</span>' : '') + '</a>' +
       (document.getElementById('apptabs') ? '' : '<button id="scn">📷 Scanner</button><button id="scnset" title="Change the scanner address">⚙</button>') + '<button id="so">Sign out</button>';
     bar.classList.add('show'); $('#so').onclick = signOut;
     if ($('#scn')) { $('#scn').onclick = function () { openScanner(false); }; $('#scnset').onclick = function () { openScanner(true); }; }
@@ -1185,6 +1194,21 @@ function adminView(app, view, arg) {
     app.querySelectorAll('[data-copy]').forEach(function (btn) {
       btn.onclick = function () { var l = late[+btn.dataset.copy]; copyText(reminderText(l)); };
     });
+  } else if (view === 'plans') {
+    var names = {}; Object.keys(LEND.loans).forEach(function (id) { names[LEND.loans[id].borrower.trim()] = 1; });
+    LEND.history.forEach(function (x) { names[x.borrower.trim()] = 1; });
+    Object.keys(LEND.plans || {}).forEach(function (k) { if (!Object.keys(names).some(function (n) { return n.toLowerCase() === k; })) names[k] = 1; });
+    var rowsP = Object.keys(names).map(function (n) {
+      var pl = (LEND.plans || {})[n.toLowerCase().trim()] || '', lim = PLANS[pl] || 0, used = monthCount(LEND, n);
+      var now = Object.keys(LEND.loans).filter(function (id) { return LEND.loans[id].borrower.toLowerCase().trim() === n.toLowerCase().trim(); }).length;
+      return { n: n, pl: pl, lim: lim, used: used, now: now, over: !!(lim && used >= lim) };
+    }).sort(function (x, y) { return (y.over - x.over) || x.n.localeCompare(y.n); });
+    app.innerHTML = back + '<h1>🏅 Plans</h1><p class="muted" style="margin-bottom:0.7rem">Who is on which plan, and how many books they have taken this month.</p>' +
+      (rowsP.length ? '<div class="panel"><table class="list"><tr><th>Borrower</th><th>Plan</th><th>This month</th><th>Out now</th><th></th></tr>' + rowsP.map(function (r) {
+        return '<tr><td>' + esc(r.n) + '</td><td>' + (r.pl ? esc(r.pl) : '<span class="muted">none yet</span>') + '</td><td>' + r.used + (r.lim ? ' of ' + r.lim : (r.pl ? ' (unlimited)' : '')) + (r.over ? ' <b class="late">at the limit</b>' : '') + '</td><td>' + r.now + '</td>' +
+          '<td><button class="btn small grey" data-plan="' + esc(r.n) + '">Change plan</button></td></tr>';
+      }).join('') + '</table></div>' : '<div class="empty-note">No borrowers yet.</div>');
+    app.querySelectorAll('[data-plan]').forEach(function (btn) { btn.onclick = function () { editPlan(btn.dataset.plan); }; });
   } else if (view === 'gaps') {
     var rows = Object.keys(SERIES_LABEL).map(function (k) { return { key: k, label: SERIES_LABEL[k], g: seriesGaps(k) }; }).filter(function (r) { return r.g.missing.length; });
     rows.sort(function (x, y) { return x.g.missing.length - y.g.missing.length || x.label.localeCompare(y.label); });
@@ -1294,6 +1318,7 @@ async function editPhone(name) {
     toast('📞 Saved'); route();
   });
 }
+function backupDue() { var t = ''; try { t = localStorage.getItem('aj_last_backup') || ''; } catch (e) {} return !t || daysBetween(t, today()) > 7; }
 function lastBackupText() { var t = ''; try { t = localStorage.getItem('aj_last_backup') || ''; } catch (e) {} return t ? ' <br>Last backup from this device: <b>' + fmtDate(t) + '</b>.' : ' <br>No backup from this device yet.'; }
 function downloadBackup() {
   var data = { about: 'AJ Ka Reading Nook backup. Contains borrowers\' names and phone numbers: keep it private.', created: new Date().toISOString(),
@@ -1303,7 +1328,7 @@ function downloadBackup() {
   a.href = url; a.download = 'AJ-Reading-Nook-backup-' + today() + '.json'; document.body.appendChild(a); a.click(); a.remove();
   setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
   try { localStorage.setItem('aj_last_backup', today()); } catch (e) {}
-  toast('💾 Backup downloaded: ' + data.books.length + ' books'); route();
+  toast('💾 Backup downloaded: ' + data.books.length + ' books'); onAdminChange(); route();
 }
 async function setSeriesTotal(skey, label) {
   var g = seriesGaps(skey);
