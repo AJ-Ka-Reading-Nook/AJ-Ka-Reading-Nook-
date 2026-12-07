@@ -435,6 +435,7 @@ function rangesText(nums) {          // [4,6,7,8,12] -> "4, 6–8, 12"
   while (i < nums.length) { var j = i; while (j + 1 < nums.length && nums[j + 1] === nums[j] + 1) j++; out.push(j - i >= 2 ? nums[i] + '–' + nums[j] : nums.slice(i, j + 1).join(', ')); i = j + 1; }
   return out.join(', ');
 }
+function ordinalText(n) { n = +n; var t = n % 100; return n + ((t >= 11 && t <= 13) ? 'th' : ({ 1: 'st', 2: 'nd', 3: 'rd' }[n % 10] || 'th')); }
 function isAdminNow() { return typeof A !== 'undefined' && !!A && !!LEND; }
 
 var STOP = {};
@@ -701,7 +702,7 @@ function viewBook(app, id) {
   fact('Publisher', esc(b._publisher)); fact('Year', b._year || ''); fact('Pages', b._pages || '');
   fact('ISBN', esc(b.isbn)); fact('Language', esc(b.language));
   if (b._genre) fact('Genre', '<a href="#/?genre=' + encodeURIComponent(b._genre.toLowerCase()) + '">' + esc(titleCase(b._genre)) + '</a>');
-  if (b.shelf) fact('Shelf', '<a href="#/?shelf=' + encodeURIComponent(String(b.shelf).trim()) + '">📍 ' + esc(b.shelf) + '</a>');
+  if (b.shelf) fact('Shelf', '<a href="#/?shelf=' + encodeURIComponent(String(b.shelf).trim()) + '">📍 ' + esc(b.shelf) + '</a>' + (b.slot ? ' · ' + ordinalText(b.slot) + ' book from the left' : ''));
   fact('Added', b.date_added ? fmtDate(b.date_added) : '');
   var series = b._skey ? seriesBooks(b._skey) : [], more = sameAuthor(b).filter(function (o) { return !b._skey || o._skey !== b._skey; }), like = similarBooks(b);
   var html = '<p class="crumb"><a href="#/" onclick="return goBack()">← Back to the catalog</a></p><div class="panel"><div class="bookpage">' +
@@ -1147,6 +1148,7 @@ async function runAction(act, b, btn) {
         var at = idsFor(list).indexOf(id); if (at < 0) throw new Error('That book has changed on GitHub. Reload the page.');
         list[at].title = v4.title; list[at].author = v4.author; list[at].tags = tags;
         if (v4.age) list[at].age = v4.age.toLowerCase(); else delete list[at].age;
+        if ((v4.shelf || '') !== (list[at].shelf || '')) delete list[at].slot;          // a hand-edited shelf: the old position no longer applies
         if (v4.shelf) list[at].shelf = v4.shelf; else delete list[at].shelf;
         newId = idsFor(list)[at];
       }, 'Edit book: ' + v4.title);
@@ -1354,7 +1356,7 @@ async function bulkShelf(ids, label) {
     var n = 0;
     await changeBooks(function (list) {
       var all = idsFor(list);
-      ids.forEach(function (id) { var at = all.indexOf(id); if (at < 0) return; n++; if (v.shelf) list[at].shelf = v.shelf; else delete list[at].shelf; });
+      ids.forEach(function (id) { var at = all.indexOf(id); if (at < 0) return; n++; delete list[at].slot; if (v.shelf) list[at].shelf = v.shelf; else delete list[at].shelf; });
       if (!n) throw new Error('Those books have changed on GitHub. Reload the page.');
     }, 'Shelf for ' + ids.length + ' books: ' + (v.shelf || 'cleared'));
     toast('📍 ' + n + ' book' + (n === 1 ? '' : 's') + ' saved'); route();
