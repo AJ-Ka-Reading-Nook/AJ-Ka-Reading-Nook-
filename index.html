@@ -120,7 +120,7 @@
   #modal .box { background: var(--card); border-radius: 12px; padding: 1.2rem; width: 100%; max-width: 420px; max-height: 90vh; overflow: auto; }
   #modal h2 { font-size: 17px; margin-bottom: 0.7rem; }
   #modal label { display: block; font-size: 12px; font-weight: 600; margin: 0.6rem 0 0.2rem; }
-  #modal input { width: 100%; font-family: inherit; font-size: 14px; padding: 9px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); color: var(--text); }
+  #modal input, #modal select { width: 100%; font-family: inherit; font-size: 14px; padding: 9px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); color: var(--text); }
   #modal .hint { font-size: 12px; color: var(--muted); margin-top: 0.4rem; line-height: 1.5; }
   #modal .err { color: var(--out); font-size: 13px; margin-top: 0.5rem; }
   #modal .row { display: flex; gap: 8px; margin-top: 1rem; justify-content: flex-end; }
@@ -488,6 +488,11 @@ function askForm(title, fields, ok, opts) {
   return new Promise(function (resolve) {
     var html = '<h2>' + esc(title) + '</h2>' + (opts.intro ? '<div class="hint">' + opts.intro + '</div>' : '') + '<form id="mform" autocomplete="off">';
     fields.forEach(function (f) {
+      if (f.choices) {                                    // a multiple-choice box
+        html += '<label for="m-' + f.name + '">' + esc(f.label) + '</label><select id="m-' + f.name + '" name="' + f.name + '">' +
+          f.choices.map(function (x) { var val = typeof x === 'string' ? x : x.value, lab = typeof x === 'string' ? x : x.label; return '<option value="' + esc(val) + '"' + (val === (f.value || '') ? ' selected' : '') + '>' + esc(lab) + '</option>'; }).join('') + '</select>';
+        return;
+      }
       html += '<label for="m-' + f.name + '">' + esc(f.label) + '</label><input id="m-' + f.name + '" name="' + f.name + '" type="' + (f.type || 'text') + '" value="' + esc(f.value || '') + '"' +
         (f.list ? ' list="dl-' + f.name + '"' : '') + (f.placeholder ? ' placeholder="' + esc(f.placeholder) + '"' : '') + (f.required === false ? '' : ' required') +
         (f.type === 'password' ? ' autocomplete="' + (f.autocomplete || 'current-password') + '"' : '') + '>';
@@ -863,7 +868,16 @@ async function changeBooks(change, message) {
 }
 
 // ---------------------------------------------------------------- lending (private) + loans.json (public)
-function emptyLending() { return { loans: {}, holds: {}, history: [], popularBase: {}, popularReset: '', phones: {}, notes: {} }; }
+var PLANS = { Gold: 1, Platinum: 3, Diamond: 5, Ultimate: 0 };       // books per month; 0 = unlimited
+function planLabel(p) { return p + (PLANS[p] ? ' (' + PLANS[p] + ' book' + (PLANS[p] === 1 ? '' : 's') + ' a month)' : ' (unlimited)'); }
+function planChoices() { return Object.keys(PLANS).map(function (p) { return { value: p, label: planLabel(p) }; }); }
+function monthCount(d, name) {         // books this borrower took out in the current calendar month (still out or already returned)
+  var k = String(name || '').toLowerCase().trim(), m = today().slice(0, 7), n = 0;
+  Object.keys(d.loans).forEach(function (id) { var l = d.loans[id]; if (l.borrower.toLowerCase().trim() === k && (l.out || '').slice(0, 7) === m) n++; });
+  d.history.forEach(function (h) { if (h.borrower.toLowerCase().trim() === k && (h.out || '').slice(0, 7) === m) n++; });
+  return n;
+}
+function emptyLending() { return { loans: {}, holds: {}, history: [], popularBase: {}, popularReset: '', phones: {}, notes: {}, plans: {} }; }
 function borrowCounts(d) {          // how many times each book has been borrowed, ever
   var counts = {};
   Object.keys(d.loans).forEach(function (id) { counts[id] = (counts[id] || 0) + 1; });
@@ -1066,7 +1080,16 @@ async function runAction(act, b, btn) {
         { name: 'due', label: 'Due back', type: 'date', value: addDays(today(), LOAN_DAYS) },
         { name: 'phone', label: 'Phone / WhatsApp (optional, saved privately; leave empty to keep the saved number)', value: '', required: false, placeholder: '+91 98765 43210' }], 'Check out', { intro: '<b>' + esc(title) + '</b>' + (hold ? '<br>🔖 Reserved for ' + esc(hold.name) : '') });
       if (!v) return null;
+      var wk = v.who.toLowerCase().trim(), plan = (LEND.plans || {})[wk];
+      if (!plan) {                        // first time: ask which membership plan (saved from then on)
+        var pv = await askForm('🏅 Which plan is ' + v.who + ' on?', [{ name: 'plan', label: 'Membership plan', choices: planChoices(), value: 'Gold' }], 'Save plan', { intro: 'Asked once, then saved on their card (you can change it in 👥 Borrowers).' });
+        if (!pv) return null;
+        plan = pv.plan;
+      }
+      var limit = PLANS[plan] || 0, used = monthCount(LEND, v.who);
+      if (limit && used >= limit && !(await confirmBox('⚠️ Over the plan limit', '<b>' + esc(v.who) + '</b> is on <b>' + esc(plan) + '</b> (' + limit + ' book' + (limit === 1 ? '' : 's') + ' a month) and has already taken out <b>' + used + '</b> this month.<br>Check out anyway?', 'Check out anyway'))) return null;
       await changeLending(function (d) {
+        d.plans = d.plans || {}; d.plans[wk] = plan;
         if (d.loans[id]) throw new Error('It is already checked out to ' + d.loans[id].borrower + '.');
         d.loans[id] = { borrower: v.who, title: title, out: today(), due: v.due, renewals: 0 };
         var ph = normalizePhone(v.phone); if (ph) { d.phones = d.phones || {}; d.phones[v.who.toLowerCase().trim()] = ph; }
@@ -1186,12 +1209,14 @@ function adminView(app, view, arg) {
         '<div class="admin-actions" style="margin-bottom:0.6rem">' + (phone ? '<span style="font-size:13px">📞 +' + esc(phone) + '</span> ' : '<span class="muted" style="font-size:12.5px">No phone saved</span> ') +
         '<button class="btn small grey" data-phone="' + esc(p.name) + '">' + (phone ? '✏️ Change' : '📞 Add phone') + '</button> ' +
         '<a class="btn small" target="_blank" rel="noopener" href="' + waLink(p.name, 'Hi ' + p.name + '! 📚') + '">💬 WhatsApp</a> <button class="btn small grey" data-print="' + esc(p.name) + '">🖨 Print card</button></div>' +
+        '<div class="notebox"><span style="font-size:13px">🏅 ' + (((LEND.plans || {})[key(p.name)]) ? esc(planLabel(LEND.plans[key(p.name)])) + ' · <b>' + monthCount(LEND, p.name) + '</b> this month' : '<span class="muted">No plan yet (asked at the next checkout)</span>') + '</span> <button class="btn small grey" data-plan="' + esc(p.name) + '">Change plan</button></div>' +
         '<div class="notebox"><span style="font-size:13px">📝 ' + ((LEND.notes || {})[key(p.name)] ? esc(LEND.notes[key(p.name)]).replace(/\n/g, '<br>') : '<span class="muted">No notes</span>') + '</span> ' +
         '<button class="btn small grey" data-note="' + esc(p.name) + '">' + ((LEND.notes || {})[key(p.name)] ? '✏️ Edit note' : '📝 Add note') + '</button></div>' +
         (p.out.length ? '<table class="list"><tr><th>Out now</th><th>Due</th></tr>' + p.out.map(function (l) { return '<tr><td>' + bookTitle(l.id, l.title) + '</td><td class="' + (isOverdue(l.due) ? 'late' : '') + '">' + fmtDate(l.due) + '</td></tr>'; }).join('') + '</table>' : '') +
         (p.past.length ? '<details style="margin-top:0.5rem"><summary style="cursor:pointer;font-size:12.5px">History (' + p.past.length + ')</summary><table class="list"><tr><th>Book</th><th>Out</th><th>Returned</th></tr>' +
           p.past.map(function (h) { return '<tr><td>' + bookTitle(h.id, h.title) + '</td><td>' + fmtDate(h.out) + '</td><td>' + fmtDate(h.returned) + '</td></tr>'; }).join('') + '</table></details>' : '') + '</div>';
     }).join('') : '<div class="empty-note">No borrowers yet. They appear when you check a book out.</div>');
+    app.querySelectorAll('[data-plan]').forEach(function (btn) { btn.onclick = function () { editPlan(btn.dataset.plan); }; });
     app.querySelectorAll('[data-print]').forEach(function (btn) { btn.onclick = function () { printCard(btn.dataset.print); }; });
     app.querySelectorAll('[data-note]').forEach(function (btn) { btn.onclick = function () { editNote(btn.dataset.note); }; });
     app.querySelectorAll('[data-phone]').forEach(function (btn) { btn.onclick = function () { editPhone(btn.dataset.phone); }; });
@@ -1237,6 +1262,15 @@ function waLink(name, text) {
 function noteMark(name) {
   var n = (LEND.notes || {})[String(name || '').toLowerCase().trim()];
   return n ? ' <a href="#/borrowers/' + encodeURIComponent(name) + '" title="' + esc(n) + '">📝</a>' : '';
+}
+async function editPlan(name) {
+  var k = name.toLowerCase().trim();
+  var v = await askForm('🏅 Plan for ' + name, [{ name: 'plan', label: 'Membership plan', choices: planChoices(), value: (LEND.plans || {})[k] || 'Gold' }], 'Save');
+  if (!v) return;
+  await guarded(async function () {
+    await changeLending(function (d) { d.plans = d.plans || {}; d.plans[k] = v.plan; }, 'Plan: ' + name);
+    toast('🏅 Saved'); route();
+  });
 }
 async function editNote(name) {
   var k = name.toLowerCase().trim(), cur = (LEND.notes || {})[k] || '';
