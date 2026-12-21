@@ -1698,5 +1698,119 @@
     "a": 3
    }
   ]
+ },
+ {
+  "isbn": "140885595X",
+  "title": "Harry Potter and the Deathly Hallows",
+  "author": "J. K. Rowling",
+  "questions": [
+   {
+    "q": "What is the primary purpose of Harry's journey to Gringotts in 'Deathly Hallows'?",
+    "o": [
+     "To retrieve the lost Horcruxes",
+     "To seek refuge from Voldemort's forces.",
+     "To exchange a valuable family heirloom.",
+     "To collect rare magical ingredients."
+    ],
+    "a": 0
+   },
+   {
+    "q": "What is the significance of the Mirror of Erised?",
+    "o": [
+     "It protects against dark magic.",
+     "It allows one to travel through time.",
+     "It shows the viewer's deepest desires",
+     "It reveals the future."
+    ],
+    "a": 2
+   },
+   {
+    "q": "Which of the following best describes Dobby's ultimate sacrifice?",
+    "o": [
+     "He successfully destroys Voldemort.",
+     "He secures a powerful magical artifact.",
+     "He dies protecting Harry and his friends",
+     "He escapes from Azkaban prison."
+    ],
+    "a": 2
+   },
+   {
+    "q": "What is the function of the Resurrection Stone?",
+    "o": [
+     "It can conjure objects from thin air.",
+     "It allows the user to communicate with the dead",
+     "It can heal any injury.",
+     "It grants immortality."
+    ],
+    "a": 1
+   },
+   {
+    "q": "What is the final outcome of the Battle of Hogwarts?",
+    "o": [
+     "A new magical institution is established.",
+     "The wizarding world enters a period of peace and prosperity.",
+     "Harry defeats Voldemort in a duel.",
+     "Voldemort is defeated and Harry is crowned Master of Wizards"
+    ],
+    "a": 3
+   }
+  ]
+ },
+ {
+  "isbn": "0241686741",
+  "title": "Puffin Classics Anne of Green Gables Illustrated Edition.",
+  "author": "L. M. Montgomery",
+  "questions": [
+   {
+    "q": "What is the primary reason Matthew Cuthbert initially brings Anne Shirley to Green Gables?",
+    "o": [
+     "To provide companionship for Diana",
+     "To fulfill his late brother's wishes",
+     "To escape his own loneliness",
+     "To help him manage the farm"
+    ],
+    "a": 3
+   },
+   {
+    "q": "What significant event leads to Anne's initial feelings of isolation and sadness?",
+    "o": [
+     "Her difficulties learning to read",
+     "Her disappointment at not being invited to the Kingston picnic",
+     "Her struggles with housework",
+     "Her argument with Gilbert Blythe"
+    ],
+    "a": 1
+   },
+   {
+    "q": "What does Anne create to earn money and gain recognition for her artistic talent?",
+    "o": [
+     "A collection of poems about nature",
+     "A series of intricate tapestries",
+     "A collection of watercolors depicting Green Gables and its surroundings",
+     "A detailed map of Avonlea"
+    ],
+    "a": 2
+   },
+   {
+    "q": "How does Anne ultimately resolve her rivalry with Gilbert Blythe?",
+    "o": [
+     "She publicly humiliates him",
+     "They become friends and classmates",
+     "He transfers to another school",
+     "They continue to compete fiercely"
+    ],
+    "a": 1
+   },
+   {
+    "q": "What is the significance of the 'secret' Anne discovers about her parents' past?",
+    "o": [
+     "That Matthew was a wealthy landowner",
+     "That Matthew's brother, John, was a successful businessman",
+     "That Matthew was a farmer before his brother's death",
+     "That Matthew was a soldier in the Crimean War"
+    ],
+    "a": 1
+   }
+  ]
  }
 ]
