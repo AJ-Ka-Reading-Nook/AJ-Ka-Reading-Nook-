@@ -1138,5 +1138,565 @@
     "a": 0
    }
   ]
+ },
+ {
+  "isbn": "0670451495",
+  "title": "Make Way for Ducklings",
+  "author": "Robert McCloskey",
+  "questions": [
+   {
+    "q": "What is the primary reason the ducklings leave their nest?",
+    "o": [
+     "To explore the world",
+     "To join other ducks",
+     "To find food",
+     "To return home"
+    ],
+    "a": 0
+   },
+   {
+    "q": "What does Mr. and Mrs. Mallard do to help the ducklings?",
+    "o": [
+     "They build a boat",
+     "They build a fence",
+     "They build a nest",
+     "They build a bridge"
+    ],
+    "a": 0
+   },
+   {
+    "q": "What does Donald the duckling do that causes a problem?",
+    "o": [
+     "He wanders into the city",
+     "He falls asleep",
+     "He swims too far",
+     "He gets lost in the woods"
+    ],
+    "a": 0
+   },
+   {
+    "q": "What does the little duckling, Daisy, do that is particularly charming?",
+    "o": [
+     "She sings a song",
+     "She wears a hat",
+     "She chases butterflies",
+     "She builds a tower"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Where do the Mallards ultimately find the ducklings?",
+    "o": [
+     "In a tree",
+     "In a field",
+     "In a pond",
+     "On a park bench"
+    ],
+    "a": 3
+   }
+  ]
+ },
+ {
+  "isbn": "0141371439",
+  "title": "Matilda",
+  "author": "Roald Dahl",
+  "questions": [
+   {
+    "q": "What is the primary reason Miss Trunchbull becomes obsessed with Matilda Wormwood?",
+    "o": [
+     "Her belief that Matilda is a demonic child.",
+     "Her desire to prove her authority to the headmaster.",
+     "Her jealousy of Matilda's intelligence and defiance",
+     "Her frustration with the Wormwoods' lack of respect."
+    ],
+    "a": 2
+   },
+   {
+    "q": "What does Matilda use to communicate with her father and mother?",
+    "o": [
+     "A diary.",
+     "A television",
+     "A telephone.",
+     "A computer."
+    ],
+    "a": 1
+   },
+   {
+    "q": "What does Matilda ultimately do to Miss Trunchbull during the school performance?",
+    "o": [
+     "She locks Miss Trunchbull in a cupboard.",
+     "She uses her telekinesis to make Miss Trunchbull fall through the stage.",
+     "She forces Miss Trunchbull to apologize.",
+     "She gives Miss Trunchbull a severe beating."
+    ],
+    "a": 1
+   },
+   {
+    "q": "What happens to Mr. Wormwood's business after he is exposed?",
+    "o": [
+     "He is promoted to a higher position.",
+     "It is shut down by the police.",
+     "He is given a stern warning.",
+     "He receives a large financial reward."
+    ],
+    "a": 1
+   },
+   {
+    "q": "What does Matilda’s father ultimately do after Matilda is expelled?",
+    "o": [
+     "He attempts to enroll her in another school.",
+     "He abandons Matilda and her mother.",
+     "He moves the family to a new country.",
+     "He accepts responsibility for his actions."
+    ],
+    "a": 0
+   }
+  ]
+ },
+ {
+  "isbn": "1338132318",
+  "title": "Fantastic Beasts and Where to Find Them",
+  "author": "J. K. Rowling",
+  "questions": [
+   {
+    "q": "What is the primary reason for Newt Scamander's journey to New York?",
+    "o": [
+     "To investigate a potential threat to the wizarding world.",
+     "To seek out a rare and valuable potion ingredient.",
+     "To escape a personal crisis and start a new life.",
+     "To study and document magical creatures."
+    ],
+    "a": 3
+   },
+   {
+    "q": "What is the significance of Tina Goldstein's initial expulsion from the wizarding school?",
+    "o": [
+     "She was a member of the Death Eater family.",
+     "She was falsely accused of using dark magic.",
+     "She was caught engaging in underage magic.",
+     "She failed her O.W.L. exams."
+    ],
+    "a": 1
+   },
+   {
+    "q": "What is the purpose of the Niffler's obsession with shiny objects?",
+    "o": [
+     "They are instinctively drawn to anything that glitters.",
+     "They are hoarding treasure for a secret master.",
+     "They are simply attracted to the light.",
+     "They are attempting to pay off a debt."
+    ],
+    "a": 0
+   },
+   {
+    "q": "How does Jacob Kowalski ultimately help to resolve the conflict involving the Qilin?",
+    "o": [
+     "He uses his ability to understand animals to calm the Qilin.",
+     "He uses his knowledge of Newt's methods to subdue the creature.",
+     "He successfully captures the Qilin and brings it back to the Ministry.",
+     "He convinces the Ministry to allow Newt to handle the situation."
+    ],
+    "a": 0
+   }
+  ]
+ },
+ {
+  "isbn": "0141371412",
+  "title": "Going Solo",
+  "author": "Roald Dahl",
+  "questions": [
+   {
+    "q": "What is the primary reason Henry finds himself alone on the yacht?",
+    "o": [
+     "A planned adventure with his father",
+     "A mutiny by the crew",
+     "A sudden storm and the disappearance of his father",
+     "A disagreement with his mother"
+    ],
+    "a": 2
+   },
+   {
+    "q": "What does Henry initially use to try and signal for help?",
+    "o": [
+     "A large SOS signal in the sand",
+     "A mirror to reflect sunlight",
+     "A flare gun",
+     "A smoke signal made from driftwood"
+    ],
+    "a": 2
+   },
+   {
+    "q": "What does Henry eventually learn to do to survive?",
+    "o": [
+     "Growing his own food on the yacht",
+     "Learning to repair the yacht's engine",
+     "Fishing and sailing",
+     "Building a raft from salvaged wood"
+    ],
+    "a": 2
+   },
+   {
+    "q": "What is the significance of the 'Old Man' who appears on the yacht?",
+    "o": [
+     "He is a stowaway seeking refuge",
+     "He is a pirate searching for treasure",
+     "He is a seasoned sailor who teaches Henry valuable skills",
+     "He is a representative of a rescue organization"
+    ],
+    "a": 2
+   },
+   {
+    "q": "How does Henry ultimately return to civilization?",
+    "o": [
+     "He is rescued by a passing freighter",
+     "He sails back to England with the help of the Old Man",
+     "He is found by a local fishing boat",
+     "He builds a makeshift raft and drifts ashore"
+    ],
+    "a": 1
+   }
+  ]
+ },
+ {
+  "isbn": "0141371404",
+  "title": "George's Marvellous Medicine",
+  "author": "Roald Dahl",
+  "questions": [
+   {
+    "q": "What is George's primary motivation for creating the medicines?",
+    "o": [
+     "To impress his parents.",
+     "To make his Grandad tidy his room.",
+     "To make his naughty Grandad eat his vegetables.",
+     "To get revenge on his Grandad."
+    ],
+    "a": 2
+   },
+   {
+    "q": "Which of the following best describes the final effect of the last medicine?",
+    "o": [
+     "Grandad shrinks to a tiny size.",
+     "Grandad becomes invisible.",
+     "Grandad turns into a flower.",
+     "Grandad grows to an enormous size and floats away."
+    ],
+    "a": 3
+   },
+   {
+    "q": "What does George use to deliver the final medicine to Grandad?",
+    "o": [
+     "A small, empty spoon.",
+     "A small, empty bottle.",
+     "A large, empty teapot.",
+     "A large, empty shoe."
+    ],
+    "a": 2
+   },
+   {
+    "q": "How does George initially react when he discovers Grandad has eaten all the vegetables?",
+    "o": [
+     "He is extremely angry and frustrated.",
+     "He is confused and worried.",
+     "He is relieved and happy.",
+     "He is indifferent and bored."
+    ],
+    "a": 0
+   },
+   {
+    "q": "What ultimately happens to the medicines after they have lost their effect?",
+    "o": [
+     "They dissolve completely.",
+     "They are used to make a new potion.",
+     "They explode.",
+     "They are collected by the police."
+    ],
+    "a": 2
+   }
+  ]
+ },
+ {
+  "isbn": "0895310554",
+  "title": "Sherlock Holmes: A Study in Scarlet",
+  "author": "Doyle, Arthur Conan, Sir",
+  "questions": [
+   {
+    "q": "What is the primary motive behind the murder of Enoch Dorrell?",
+    "o": [
+     "Revenge for a past betrayal by the Stapletons",
+     "A personal vendetta against Dorrell himself",
+     "A gambling debt",
+     "A dispute over a valuable painting"
+    ],
+    "a": 0
+   },
+   {
+    "q": "What is the nature of the initial clue Sherlock Holmes focuses on?",
+    "o": [
+     "A missing jewel from the Stapleton family",
+     "A strange stain on the carpet",
+     "A peculiar scent in the room",
+     "A coded message in the victim's diary"
+    ],
+    "a": 1
+   },
+   {
+    "q": "What is the significance of the 'Sign of Three'?",
+    "o": [
+     "It's a symbol of wealth and status",
+     "It's a secret meeting place for criminals",
+     "It represents a family curse and a connection to the Stapletons",
+     "It's a reference to a historical battle"
+    ],
+    "a": 2
+   },
+   {
+    "q": "What is the profession of Mr. Ronald Morstan?",
+    "o": [
+     "A sailor",
+     "A merchant",
+     "A doctor",
+     "A journalist"
+    ],
+    "a": 0
+   },
+   {
+    "q": "What ultimately leads Holmes to reveal the true identity of the murderer?",
+    "o": [
+     "A confession made under duress",
+     "Evidence of his involvement with the Stapleton family's past",
+     "A discovery of a hidden weapon",
+     "A witness account of the crime"
+    ],
+    "a": 1
+   }
+  ]
+ },
+ {
+  "isbn": "1338596705",
+  "title": "Harry Potter and the Sorcerer's Stone (Harry Potter, Book 1) (MinaLima Edition) (Interactive Illustrated Edition) (1)",
+  "author": "J. K. Rowling",
+  "questions": [
+   {
+    "q": "What is the primary reason Harry receives his acceptance letter to Hogwarts?",
+    "o": [
+     "He was chosen by the Ministry of Magic",
+     "He is the son of a powerful wizard",
+     "He was orphaned by a tragic accident",
+     "He is a wizard"
+    ],
+    "a": 3
+   },
+   {
+    "q": "What is the purpose of the Sorcerer's Stone?",
+    "o": [
+     "To allow anyone to become a wizard",
+     "To provide unlimited magic",
+     "To create a powerful weapon",
+     "To grant immortality"
+    ],
+    "a": 3
+   },
+   {
+    "q": "Who ultimately defeats Professor Quirrell in the chamber?",
+    "o": [
+     "Hermione Granger",
+     "Ron Weasley",
+     "Albus Dumbledore",
+     "Harry Potter"
+    ],
+    "a": 3
+   },
+   {
+    "q": "What is the significance of the Mirror of Erised?",
+    "o": [
+     "It allows one to travel through time",
+     "It shows the viewer's deepest desires",
+     "It displays magical spells",
+     "It reveals the future"
+    ],
+    "a": 1
+   },
+   {
+    "q": "What does Harry discover about his parents' deaths?",
+    "o": [
+     "They willingly left him",
+     "They were murdered by Lord Voldemort",
+     "They were victims of a magical curse",
+     "They died in a tragic accident"
+    ],
+    "a": 1
+   }
+  ]
+ },
+ {
+  "isbn": "0141371366",
+  "title": "Charlie And the Great Glass Elevator",
+  "author": "Roald Dahl",
+  "questions": [
+   {
+    "q": "What initially motivates Charlie to pursue the elevator?",
+    "o": [
+     "To become a famous inventor",
+     "To impress Mr. Mint",
+     "To help his sick mother",
+     "The promise of a reward"
+    ],
+    "a": 3
+   },
+   {
+    "q": "What is the primary method used by Augustus Beaufort Dillings to track Charlie?",
+    "o": [
+     "A tracking device",
+     "A series of coded messages",
+     "A network of informants",
+     "A team of detectives"
+    ],
+    "a": 0
+   },
+   {
+    "q": "What ultimately happens to Mr. Mint?",
+    "o": [
+     "He escapes and disappears",
+     "He is pushed into the elevator",
+     "He dies of a heart attack",
+     "He is arrested for fraud"
+    ],
+    "a": 1
+   },
+   {
+    "q": "What is the name of the inventor who initially designs the Great Glass Elevator?",
+    "o": [
+     "Professor Pendergast",
+     "Augustus Beaufort Dillings",
+     "Mr. Mint",
+     "Charlie Gordon"
+    ],
+    "a": 1
+   },
+   {
+    "q": "How does Charlie ultimately achieve his goal of receiving the reward?",
+    "o": [
+     "By manipulating the elevator's controls",
+     "By revealing Dillings's scheme to the police",
+     "By finding a hidden stash of money",
+     "By convincing Dillings to change his mind"
+    ],
+    "a": 0
+   }
+  ]
+ },
+ {
+  "isbn": "014137148X",
+  "title": "The Witches",
+  "author": "Roald Dahl",
+  "questions": [
+   {
+    "q": "What is the primary reason Glorious Wilhelmina wants to eradicate all children?",
+    "o": [
+     "To establish a new world order based on her ideals.",
+     "To punish the children for their disobedience.",
+     "To eliminate competition for resources.",
+     "To create a world of adults who will appreciate her genius."
+    ],
+    "a": 3
+   },
+   {
+    "q": "What crucial item does Luke discover that allows him to defeat the witches?",
+    "o": [
+     "A lollipop",
+     "A magic wand",
+     "A spell book",
+     "A potion of invisibility"
+    ],
+    "a": 0
+   },
+   {
+    "q": "What is the name of the boy who accompanies Luke on his adventure?",
+    "o": [
+     "Charlie",
+     "Ben",
+     "George",
+     "Simon"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Where does the story primarily take place?",
+    "o": [
+     "A dark forest",
+     "A seaside hotel",
+     "A bustling city",
+     "A remote island"
+    ],
+    "a": 1
+   },
+   {
+    "q": "What ultimately happens to the Grand High Witch?",
+    "o": [
+     "She is imprisoned indefinitely",
+     "She is burned to ashes",
+     "She escapes to another dimension",
+     "She transforms into a harmless cat"
+    ],
+    "a": 1
+   }
+  ]
+ },
+ {
+  "isbn": "1408855941",
+  "title": "Harry Potter and the Half-Blood Prince",
+  "author": "Joanne K. Rowling",
+  "questions": [
+   {
+    "q": "What is the primary reason for Dumbledore's decision to send Harry, Ron, and Hermione to the Department of Mysteries?",
+    "o": [
+     "To apprehend Draco Malfoy for his involvement in dark magic.",
+     "To uncover information about the origins of Horcruxes.",
+     "To investigate the mysterious deaths of the Unspeakables.",
+     "To retrieve the prophecy regarding Voldemort's downfall."
+    ],
+    "a": 2
+   },
+   {
+    "q": "What crucial piece of information does Harry learn from Dumbledore's memories regarding Voldemort's past?",
+    "o": [
+     "Voldemort's birth name was Tom Riddle.",
+     "Voldemort's mother was a powerful witch.",
+     "Voldemort's father was a Muggle businessman.",
+     "Voldemort was born in a small village in Scotland."
+    ],
+    "a": 0
+   },
+   {
+    "q": "What is the significance of the potion Snape teaches Harry in his Potions class?",
+    "o": [
+     "It is a Draught of Living Death.",
+     "It is a potion that allows the drinker to communicate with ghosts.",
+     "It is a potion that grants the drinker invisibility.",
+     "It is a potion that heals severe injuries instantly."
+    ],
+    "a": 0
+   },
+   {
+    "q": "How does Draco Malfoy ultimately die?",
+    "o": [
+     "He is killed by a rogue Horcrux.",
+     "He is killed by a Killing Curse cast by Dumbledore.",
+     "He is killed in a duel with Harry Potter.",
+     "He is killed during a battle at Hogwarts."
+    ],
+    "a": 1
+   },
+   {
+    "q": "What is the purpose of the final memory Dumbledore shows Harry?",
+    "o": [
+     "It shows Harry's parents' wedding day.",
+     "It explains the origins of the Dark Arts.",
+     "It reveals the location of a hidden treasure.",
+     "It reveals Voldemort's true identity and the creation of his Horcruxes."
+    ],
+    "a": 3
+   }
+  ]
  }
 ]
