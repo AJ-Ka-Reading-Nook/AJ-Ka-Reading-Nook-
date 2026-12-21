@@ -1,0 +1,464 @@
+[
+ {
+  "id": "AC-1",
+  "ref": "section 1",
+  "area": "website",
+  "summary": "Given a genre and an availability filter are chosen together, then only books matching both are listed. The author, reading age, keyword or tag, language, year and series filters narrow the list the same way.",
+  "parts": 1
+ },
+ {
+  "id": "AC-2",
+  "ref": "section 1",
+  "area": "website",
+  "summary": "Given a book is opened, then its page shows title, author, availability, description, publisher, pages, ISBN, language, genre and tags, plus “more by the same author” and “more like this”.",
+  "parts": 1
+ },
+ {
+  "id": "AC-3",
+  "ref": "section 1",
+  "area": "website",
+  "summary": "Given a book has a quiz, then its page shows a quiz option. Given it has none, then no quiz option is shown.",
+  "parts": 1
+ },
+ {
+  "id": "AC-4",
+  "ref": "section 1",
+  "area": "website",
+  "summary": "Given loans exist, then “Most popular” lists the most borrowed books first. The search bar finds a book by part of its title or author. The dark and light switch changes the page colours.",
+  "parts": 1
+ },
+ {
+  "id": "AC-5",
+  "ref": "section 1",
+  "area": "website",
+  "summary": "Given the admin is signed in, then each borrower has one card, sorted A to Z, with counts, phone, note, plan, books out with due dates, and past loans. Given the admin is not signed in, then the page asks to sign in and shows no names.",
+  "parts": 1
+ },
+ {
+  "id": "AC-6",
+  "ref": "section 1",
+  "area": "website",
+  "summary": "Given a book is past its due date, then Overdue lists it, oldest first, with “N days late” in red. Books due in the next few days appear under Due soon. The WhatsApp button opens a chat with a pre-written message.",
+  "parts": 1
+ },
+ {
+  "id": "AC-7",
+  "ref": "section 1",
+  "area": "website",
+  "summary": "Given a borrower on Gold has taken 1 book this month, then they show an “at the limit” tag and checkout warns and asks “Check out anyway?”. Platinum allows 3, Diamond 5 and Ultimate has no limit.",
+  "parts": 1
+ },
+ {
+  "id": "AC-8",
+  "ref": "section 1",
+  "area": "website",
+  "summary": "Given a series where only numbers 1, 2 and 5 are owned and the total is unknown, then Series gaps shows 3 and 4 as missing. Given the total is set to 7, then it shows 3, 4, 6 and 7 (a run of three or more is joined, for example 6–8). Half numbers such as 8.5 are never gaps.",
+  "parts": 1
+ },
+ {
+  "id": "AC-9",
+  "ref": "section 1",
+  "area": "website",
+  "summary": "Given Reports is opened, then it shows tiles for books out, overdue, loans this month and loans ever, and a Most borrowed top 10. The backup button downloads one file with the books, loans, lending records and series totals, and the loans CSV opens as a spreadsheet.",
+  "parts": 1
+ },
+ {
+  "id": "AC-10",
+  "ref": "section 1",
+  "area": "website",
+  "summary": "Given the last backup on this device was more than 7 days ago, then a backup reminder badge shows next to Reports.",
+  "parts": 1
+ },
+ {
+  "id": "AC-11",
+  "ref": "section 1",
+  "area": "website",
+  "summary": "Given a wrong admin password is typed on the https site, then sign-in shows “Wrong password” and the lending records stay locked.",
+  "parts": 1
+ },
+ {
+  "id": "AC-12",
+  "ref": "FR-1",
+  "area": "scanner",
+  "summary": "Given a clear photo of one cover or an ISBN, when it is sent in library mode, then the checklist shows the book with title, author, ISBN and page count, and after the manager confirms it the book is in the library.",
+  "parts": 1,
+  "manual": "Check with a real book cover and a real barcode on the real scanner.",
+  "needs": [
+   "real scanner",
+   "real book"
+  ],
+  "human": true
+ },
+ {
+  "id": "AC-13",
+  "ref": "FR-2",
+  "area": "scanner",
+  "summary": "Given Google answers HTTP 429, then the lookup uses Open Library and Google is not asked again for 10 minutes.",
+  "parts": 1
+ },
+ {
+  "id": "AC-14",
+  "ref": "FR-3",
+  "area": "scanner",
+  "summary": "Given books are saved, then books.js in the repository holds them after a pushed commit. Given nothing changed, then saving shows no error.",
+  "parts": 2
+ },
+ {
+  "id": "AC-15",
+  "ref": "FR-4",
+  "area": "scanner",
+  "summary": "Given “Fix old books” cannot save, then the page says plainly why and what to do.",
+  "parts": 1
+ },
+ {
+  "id": "AC-16",
+  "ref": "FR-5",
+  "area": "scanner",
+  "summary": "Given /library/ is opened on the scanner, then the website shows with the tab bar. A visitor sees Library and Admin only; the signed-in manager sees Library, Scan, Details, Lending, Reports and Wishlist.",
+  "parts": 1
+ },
+ {
+  "id": "AC-17",
+  "ref": "FR-6",
+  "area": "scanner",
+  "summary": "Given two overlapping photos of one shelf, then each book appears once in the result.",
+  "parts": 1,
+  "manual": "Photograph a real shelf twice with overlap; each book once in the result (jetson_checks.py with OVERLAP_PHOTOS=first.jpg,second.jpg).",
+  "needs": [
+   "real photos",
+   "Ollama",
+   "Jetson"
+  ],
+  "human": true
+ },
+ {
+  "id": "AC-18",
+  "ref": "FR-7",
+  "area": "scanner",
+  "summary": "Given a photo, then it is cut into 3 to 10 pieces, each at most 1.2 megapixels, and each piece is read in both turned directions.",
+  "parts": 1,
+  "manual": "Watch a real shelf check run on the Jetson (see jetson_checks.py).",
+  "needs": [
+   "Ollama",
+   "real photos"
+  ]
+ },
+ {
+  "id": "AC-19",
+  "ref": "FR-8",
+  "area": "scanner",
+  "summary": "Given a check is running, then the progress page shows the piece number and the minutes left, and Stop ends the job.",
+  "parts": 1,
+  "needs": [
+   "Ollama (for real timings)"
+  ]
+ },
+ {
+  "id": "AC-20",
+  "ref": "FR-9",
+  "area": "scanner",
+  "summary": "Given qwen2.5vl:3b is not installed, then gemma3:4b is used and the page shows the ollama pull qwen2.5vl:3b command.",
+  "parts": 1,
+  "manual": "Stop Ollama's shelf model on the Jetson and check the page shows the pull command.",
+  "needs": [
+   "Ollama"
+  ]
+ },
+ {
+  "id": "AC-21",
+  "ref": "FR-10",
+  "area": "scanner",
+  "summary": "Given the AI starts repeating itself, then the answer is cut off and the complete books before the loop are kept. No request to the shelf model forces an answer shape.",
+  "parts": 2,
+  "manual": "A real AI loop only happens with the real model.",
+  "needs": [
+   "Ollama"
+  ]
+ },
+ {
+  "id": "AC-22",
+  "ref": "FR-11",
+  "area": "scanner",
+  "summary": "Given Ollama answers HTTP 500 for a piece, then that piece is retried at half size; if it fails again the job stops with a plain message. Given a “context size exceeded” error, then the context is raised and the piece is read again.",
+  "parts": 2,
+  "manual": "Needs a real Ollama HTTP 500 / context error.",
+  "needs": [
+   "Ollama"
+  ]
+ },
+ {
+  "id": "AC-23",
+  "ref": "FR-12",
+  "area": "scanner",
+  "summary": "Given a photo with no readable titles, then the page says so and shows the box to type a title.",
+  "parts": 1
+ },
+ {
+  "id": "AC-24",
+  "ref": "FR-13",
+  "area": "scanner",
+  "summary": "Given a quiz exists, then it shows on the book’s page in the Library tab, and the scanner has no quiz button.",
+  "parts": 2
+ },
+ {
+  "id": "AC-25",
+  "ref": "FR-14",
+  "area": "scanner",
+  "summary": "Given a quiz is made, then it has 5 questions with 4 options and exactly one right answer, the right answer is not always in the same position, and no “AI-made” label shows. Given the AI does not know the book, then no quiz is made for it.",
+  "parts": 1
+ },
+ {
+  "id": "AC-26",
+  "ref": "FR-15",
+  "area": "scanner",
+  "summary": "Given the scanner restarts, then no quiz is made for about 60 seconds. Given the scanner was used in the last 45 seconds or a shelf check is running, then no quiz starts. Newest books come first.",
+  "parts": 1
+ },
+ {
+  "id": "AC-27",
+  "ref": "FR-16",
+  "area": "scanner",
+  "summary": "Given 10 quizzes are waiting, then quizzes.json is updated and pushed. Given fewer are waiting, then they are published when the scanner is idle.",
+  "parts": 1
+ },
+ {
+  "id": "AC-28",
+  "ref": "FR-17",
+  "area": "website",
+  "summary": "Given a quiz, then the site matches it by ISBN, or by title and author if there is no ISBN. A reader’s best score is still there after reloading in the same browser.",
+  "parts": 1
+ },
+ {
+  "id": "AC-29",
+  "ref": "FR-18",
+  "area": "scanner",
+  "summary": "Given /quizzes is opened, then it shows which quizzes are made and which are waiting.",
+  "parts": 1
+ },
+ {
+  "id": "AC-30",
+  "ref": "FR-19",
+  "area": "website",
+  "summary": "Given books have shelves, then #/map lists them grouped by bookcase and by row or section, in shelf order.",
+  "parts": 1
+ },
+ {
+  "id": "AC-31",
+  "ref": "FR-20",
+  "area": "website",
+  "summary": "Given a book shares its shelf with at least one other book, then its page shows an “On the shelf” panel. Given it has no shelf, or is alone on its shelf, then no panel shows.",
+  "parts": 1
+ },
+ {
+  "id": "AC-32",
+  "ref": "FR-21",
+  "area": "website",
+  "summary": "Given shelves named “Hall, row 2” and “Hall, section 2”, then both are grouped under “Hall”.",
+  "parts": 1
+ },
+ {
+  "id": "AC-33",
+  "ref": "FR-22",
+  "area": "scanner",
+  "summary": "Given a bookcase photo, then the editor opens with numbered boxes on the photo. Given the AI finds none, then it opens with no boxes and says to add them by hand. The saved photo is at most 1600 pixels wide or tall.",
+  "parts": 1,
+  "manual": "Photograph a real bookcase: the real AI finds the sections; saved photo is at most 1600 px.",
+  "needs": [
+   "Ollama",
+   "real bookcase photo"
+  ],
+  "human": true
+ },
+ {
+  "id": "AC-34",
+  "ref": "FR-23",
+  "area": "scanner",
+  "summary": "Given the editor is open, then one section has an orange dashed outline. Once its width, height and depth are typed, every other section shows a calculated width and height.",
+  "parts": 1
+ },
+ {
+  "id": "AC-35",
+  "ref": "FR-24",
+  "area": "scanner",
+  "summary": "Given the typed width and height of the measured section differ from the shape of its box by more than 8%, then a warning about a tilted photo or a wrong number shows.",
+  "parts": 1
+ },
+ {
+  "id": "AC-36",
+  "ref": "FR-25",
+  "area": "scanner",
+  "summary": "Given a section is selected, then it can be dragged, resized by its corners, renamed and deleted, and a new section can be added. A typed size replaces the calculated one, and a typed section’s size is flagged when it is more than 8% off the estimate. The cursor stays in a box while typing.",
+  "parts": 1
+ },
+ {
+  "id": "AC-37",
+  "ref": "FR-26",
+  "area": "scanner",
+  "summary": "Given a section with a width outside 5 to 500 cm, a height outside 5 to 200 cm, a depth outside 5 to 100 cm, no bookcase name or no sections, then saving is refused with a message that names the problem. Two sections with the same name become “Name” and “Name (2)”.",
+  "parts": 1
+ },
+ {
+  "id": "AC-38",
+  "ref": "FR-27",
+  "area": "scanner",
+  "summary": "Given a saved bookcase, then Edit reopens it with the same sections, and Remove deletes it and its photo. Bookcases typed in earlier still appear and still count in the plan.",
+  "parts": 1
+ },
+ {
+  "id": "AC-39",
+  "ref": "FR-28",
+  "area": "scanner",
+  "summary": "Given a 28 cm tall book and sections 25 cm and 45 cm tall, then the book goes in the 45 cm section. Given a section shallower than the book’s cover width, then the book is not placed there. A book that fits nowhere is listed as such. Order is author, series, series number, then title.",
+  "parts": 1
+ },
+ {
+  "id": "AC-40",
+  "ref": "FR-29",
+  "area": "scanner",
+  "summary": "Given a spare setting of 10%, then no row is filled past 90% of its width. The setting accepts 0 to 50. With “little readers first”, those books go on the bottom rows.",
+  "parts": 1
+ },
+ {
+  "id": "AC-41",
+  "ref": "FR-30",
+  "area": "scanner",
+  "summary": "Given a plan exists, then “Only place the new books” gives a place only to books without a shelf, and existing books keep theirs.",
+  "parts": 1
+ },
+ {
+  "id": "AC-42",
+  "ref": "FR-31",
+  "area": "scanner",
+  "summary": "Given a plan is applied, then each book’s shelf and slot are in books.js after a push, and the shelf map shows them after a refresh.",
+  "parts": 2
+ },
+ {
+  "id": "AC-43",
+  "ref": "FR-32",
+  "area": "scanner",
+  "summary": "Given “Look up real sizes” is tapped, then progress shows “N of M”, and afterwards book_sizes.json has an entry for every book with an ISBN, either a size or “not found”.",
+  "parts": 1
+ },
+ {
+  "id": "AC-44",
+  "ref": "FR-33",
+  "area": "scanner",
+  "summary": "Given “9.2 x 6.1 x 1.4 inches”, then 23.4 × 15.5 × 3.6 cm is stored. Given “210 x 135 x 20 mm”, then 21 × 13.5 × 2 cm. Given a size outside 11 to 45 cm tall or 6 to 40 cm wide, then it is ignored.",
+  "parts": 1
+ },
+ {
+  "id": "AC-45",
+  "ref": "FR-34",
+  "area": "scanner",
+  "summary": "Given a book with no real size and 600 pages, then its thickness is 3.4 cm. Given an atlas, a picture book, a comic or a book under 70 pages, then its height is 28 cm; otherwise 21 cm. Cover width is about two thirds of the height.",
+  "parts": 1
+ },
+ {
+  "id": "AC-46",
+  "ref": "FR-35",
+  "area": "scanner",
+  "summary": "Given a plan is made, then the page states how many placed books use real sizes.",
+  "parts": 1
+ },
+ {
+  "id": "AC-47",
+  "ref": "NFR-1",
+  "area": "scanner",
+  "summary": "Given every site except Open Library, Google Books and GitHub is blocked, then scanning, shelf check and quizzes still work, and no request goes to a cloud AI service.",
+  "parts": 1,
+  "manual": "Block every site except Open Library, Google Books and GitHub on the real network and use the scanner.",
+  "needs": [
+   "real network"
+  ],
+  "human": true
+ },
+ {
+  "id": "AC-48",
+  "ref": "NFR-2",
+  "area": "scanner",
+  "summary": "Given the repository and chat history are searched, then no GitHub token and no scanner.env value is found.",
+  "parts": 2,
+  "manual": "Searching the chat history for a token can only be done by a person.",
+  "human": true
+ },
+ {
+  "id": "AC-49",
+  "ref": "NFR-3",
+  "area": "scanner",
+  "summary": "Given Ollama is started, then its log says “prompt cache is disabled”, and three shelf checks in a row end without the system killing the AI process.",
+  "parts": 2,
+  "manual": "Run jetson_checks.py on the Jetson (with SHELF_PHOTOS set for the three-shelf-checks part).",
+  "needs": [
+   "Ollama",
+   "Jetson"
+  ]
+ },
+ {
+  "id": "AC-50",
+  "ref": "NFR-4",
+  "area": "scanner",
+  "summary": "Given any shelf photo, then no image sent to the shelf model is larger than 1.2 megapixels, and its sides are multiples of 28.",
+  "parts": 1,
+  "manual": "Run jetson_checks.py with SHELF_PHOTOS set: it records every image really sent to Ollama for your photos.",
+  "needs": [
+   "real photos",
+   "Ollama"
+  ]
+ },
+ {
+  "id": "AC-51",
+  "ref": "NFR-5",
+  "area": "scanner",
+  "summary": "Given a shelf check, then the model is not reloaded between its requests after the first.",
+  "parts": 1,
+  "manual": "Run jetson_checks.py on the Jetson with SHELF_PHOTOS set (fake-AI test only proves the settings match, not that the real model stays loaded).",
+  "needs": [
+   "Ollama"
+  ]
+ },
+ {
+  "id": "AC-52",
+  "ref": "NFR-6",
+  "area": "scanner",
+  "summary": "Given the scanner is in use or a shelf check is running, then the quiz worker waits.",
+  "parts": 1
+ },
+ {
+  "id": "AC-53",
+  "ref": "NFR-7",
+  "area": "scanner",
+  "summary": "Given the website folder has unsaved changes, then publishing still succeeds because files are written only at publish time.",
+  "parts": 1
+ },
+ {
+  "id": "AC-54",
+  "ref": "NFR-8",
+  "area": "scanner",
+  "summary": "Given any error, then the page says in one or two plain sentences what happened and what to do next, with no code shown.",
+  "parts": 1,
+  "manual": "Read each error page and check it is one or two plain sentences saying what to do next.",
+  "needs": [
+   "a person to read the pages"
+  ],
+  "human": true
+ },
+ {
+  "id": "AC-55",
+  "ref": "NFR-9",
+  "area": "scanner",
+  "summary": "Given a phone screen 420 pixels wide, then the section editor can drag, resize, edit and save by touch.",
+  "parts": 1,
+  "manual": "Use the editor with fingers on a real phone, 420 px wide.",
+  "needs": [
+   "a real phone"
+  ],
+  "human": true
+ },
+ {
+  "id": "AC-56",
+  "ref": "NFR-10",
+  "area": "scanner",
+  "summary": "Given the test suite is run with no internet, then all 42 tests pass.",
+  "parts": 1
+ }
+]
