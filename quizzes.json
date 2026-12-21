@@ -568,5 +568,575 @@
     "a": 2
    }
   ]
+ },
+ {
+  "isbn": "9386538997",
+  "title": "The Secret Garden [Paperback] FRANCES HODGSON BURNETT (International Edition)",
+  "author": "Frances Hodgson Burnett",
+  "questions": [
+   {
+    "q": "What initially motivates Mary Lennox to move to Misselthwaite Manor?",
+    "o": [
+     "She is being sent to live with a distant relative.",
+     "She wants to escape her spoiled life.",
+     "Her parents' desire for her to recover from her illness.",
+     "She is eager to explore a new country."
+    ],
+    "a": 2
+   },
+   {
+    "q": "What is Colin Craven's primary physical ailment at the beginning of the story?",
+    "o": [
+     "A chronic cough.",
+     "A severe skin condition.",
+     "A broken leg from a fall.",
+     "A wasting illness and depression."
+    ],
+    "a": 3
+   },
+   {
+    "q": "What is the significance of the robin in the secret garden?",
+    "o": [
+     "It is a pet that Colin initially dislikes.",
+     "It is a messenger from the fairies.",
+     "It represents hope and new life.",
+     "It is a symbol of Mary's unhappiness."
+    ],
+    "a": 2
+   },
+   {
+    "q": "What ultimately causes the transformation of the secret garden?",
+    "o": [
+     "A sudden change in the weather.",
+     "Mary, Colin, and Dickon's combined efforts and love for nature.",
+     "The arrival of a wealthy benefactor.",
+     "A magical spell cast by a fairy."
+    ],
+    "a": 1
+   },
+   {
+    "q": "How does Martha Sowerby's role in the story evolve?",
+    "o": [
+     "She becomes a trusted friend and helper to Mary, Colin, and Dickon.",
+     "She actively tries to sabotage their efforts.",
+     "She remains a distant and unfriendly servant.",
+     "She is secretly in love with Mr. Craven."
+    ],
+    "a": 0
+   }
+  ]
+ },
+ {
+  "isbn": "0141371374",
+  "title": "Danny the Champion of the World",
+  "author": "Roald Dahl",
+  "questions": [
+   {
+    "q": "What is Danny's primary method of earning money at the beginning of the story?",
+    "o": [
+     "Working as a stablehand",
+     "Mowing lawns",
+     "Selling lemonade",
+     "Delivering newspapers"
+    ],
+    "a": 0
+   },
+   {
+    "q": "What is the reason for Danny's initial conflict with his father?",
+    "o": [
+     "Disagreement over the care of the horse",
+     "Disagreement about family finances",
+     "Disagreement about school",
+     "Disagreement over chores"
+    ],
+    "a": 0
+   },
+   {
+    "q": "What ultimately leads to Mr. Chuffs death?",
+    "o": [
+     "A riding accident",
+     "A fall from the horse",
+     "Poisoning",
+     "A heart attack"
+    ],
+    "a": 1
+   },
+   {
+    "q": "What does Danny use to win the county fair prize?",
+    "o": [
+     "A pie",
+     "The horse, 'Scrapper'",
+     "A pumpkin",
+     "A ribbon"
+    ],
+    "a": 1
+   },
+   {
+    "q": "What does Danny do after winning the prize money?",
+    "o": [
+     "He uses it to invest in the farm",
+     "He uses it to buy his father a new pair of boots",
+     "He uses it to pay off debts",
+     "He uses it to buy a new horse"
+    ],
+    "a": 1
+   }
+  ]
+ },
+ {
+  "isbn": "1408855933",
+  "title": "Harry Potter and the Order of the Phoenix",
+  "author": "Joanne K. Rowling",
+  "questions": [
+   {
+    "q": "What is the primary reason for Harry's expulsion from Hogwarts in 'Order of the Phoenix'?",
+    "o": [
+     "He was expelled for breaking school rules.",
+     "He was expelled for dueling a teacher.",
+     "He was expelled for underage underage magic.",
+     "He was expelled for failing his O.W.L.s."
+    ],
+    "a": 1
+   },
+   {
+    "q": "What is the significance of the Department of Mysteries?",
+    "o": [
+     "It is a secure location for the Ministry of Magic's records.",
+     "It is a research facility for magical theory.",
+     "It houses powerful and dangerous magical artifacts.",
+     "It is a training school for Aurors."
+    ],
+    "a": 2
+   },
+   {
+    "q": "Which of the following best describes Voldemort's strategy in 'Order of the Phoenix'?",
+    "o": [
+     "He seeks to rebuild the Death Eaters' ranks.",
+     "He attempts to directly assassinate Harry Potter.",
+     "He attempts to destabilize the Ministry of Magic.",
+     "He focuses solely on destroying Hogwarts."
+    ],
+    "a": 2
+   },
+   {
+    "q": "What is the purpose of the 'Phoenix Vector'?",
+    "o": [
+     "It is a method for detecting dark magic.",
+     "It is a device used to locate and track Horcruxes.",
+     "It is a communication device for the Order of the Phoenix.",
+     "It is a magical weapon designed to kill Voldemort."
+    ],
+    "a": 1
+   },
+   {
+    "q": "What ultimately happens to Sirius Black?",
+    "o": [
+     "He is captured and imprisoned by the Ministry of Magic.",
+     "He is killed by Bellatrix Lestrange.",
+     "He escapes Hogwarts and lives in hiding.",
+     "He is rescued by Harry and Ron."
+    ],
+    "a": 1
+   }
+  ]
+ },
+ {
+  "isbn": "0141371358",
+  "title": "CHARLIE AND THE CHOCOLATE FACTORY ROALD DAHL",
+  "author": "Roald Dahl",
+  "questions": [
+   {
+    "q": "What is Willy Wonka's primary motivation for inviting children to tour his factory?",
+    "o": [
+     "To find a deserving heir",
+     "To entertain the children",
+     "To show off his inventions",
+     "To test their manners"
+    ],
+    "a": 0
+   },
+   {
+    "q": "What causes Veruca Salt to become a problem for Charlie and Augustus?",
+    "o": [
+     "Her interest in the factory tour",
+     "Her entitlement and demanding behavior",
+     "Her kindness and generosity",
+     "Her desire to help Charlie"
+    ],
+    "a": 1
+   },
+   {
+    "q": "What ultimately happens to Violet Beaunteaubert after she eats the blueberry chocolate?",
+    "o": [
+     "She develops a chocolate allergy",
+     "She becomes a chocolate sculptor",
+     "She turns into a giant blueberry",
+     "She is immediately transported to a different dimension"
+    ],
+    "a": 2
+   },
+   {
+    "q": "What is the significance of the Golden Ticket?",
+    "o": [
+     "It is a symbol of wealth",
+     "It represents good luck",
+     "It is a reward for kindness",
+     "It grants the holder access to the factory"
+    ],
+    "a": 3
+   },
+   {
+    "q": "Why is Mike Teavee ultimately removed from the chocolate river?",
+    "o": [
+     "He throws rocks into it",
+     "He is feeling unwell",
+     "He is too quiet",
+     "He is admiring the scenery"
+    ],
+    "a": 0
+   }
+  ]
+ },
+ {
+  "isbn": "0866119590",
+  "title": "The Wizard of Oz",
+  "author": "L Frank Baum",
+  "questions": [
+   {
+    "q": "What ultimately causes the Wicked Witch of the East to be destroyed?",
+    "o": [
+     "Dorothy's house landing on her",
+     "A spell cast by Glinda",
+     "The Wizard's magic",
+     "A dragon's attack"
+    ],
+    "a": 0
+   },
+   {
+    "q": "What does the Wizard of Oz primarily use to create the illusion of power?",
+    "o": [
+     "A hidden throne room",
+     "Magic spells",
+     "A large army",
+     "Mirrors and smoke"
+    ],
+    "a": 3
+   },
+   {
+    "q": "What is the primary purpose of the ruby slippers?",
+    "o": [
+     "To grant the wearer wishes",
+     "To control the weather",
+     "To protect the wearer from harm",
+     "To travel through time"
+    ],
+    "a": 0
+   },
+   {
+    "q": "What does Glinda the Good Witch initially offer Dorothy?",
+    "o": [
+     "A powerful spell",
+     "A talking animal companion",
+     "A pair of ruby slippers",
+     "A map to the Emerald City"
+    ],
+    "a": 2
+   },
+   {
+    "q": "What does Dorothy realize about herself at the end of her adventure?",
+    "o": [
+     "She needed the Wizard's help",
+     "She was a princess in disguise",
+     "She was destined to rule Oz",
+     "She always had the power to return home"
+    ],
+    "a": 3
+   }
+  ]
+ },
+ {
+  "isbn": "9387779459",
+  "title": "The Wizard of Oz",
+  "author": "L. Frank Baum",
+  "questions": [
+   {
+    "q": "What ultimately caused the Wicked Witch of the East to be destroyed?",
+    "o": [
+     "A courageous act by the Scarecrow.",
+     "A flying house with Dorothy and her companions.",
+     "A sudden storm and flooding.",
+     "A spell cast by the Wicked Witch of the West."
+    ],
+    "a": 1
+   },
+   {
+    "q": "What was the primary goal of the Wizard of Oz?",
+    "o": [
+     "To eradicate all evil in Oz.",
+     "To help Dorothy return home immediately.",
+     "To maintain his illusion of power.",
+     "To establish a benevolent kingdom."
+    ],
+    "a": 2
+   },
+   {
+    "q": "What did Dorothy receive from the Good Witch of the North?",
+    "o": [
+     "A powerful sword to defeat the Wicked Witch.",
+     "A map leading to the Emerald City.",
+     "A magic potion to grant wishes.",
+     "A pair of silver shoes."
+    ],
+    "a": 3
+   },
+   {
+    "q": "What was the Scarecrow's greatest desire?",
+    "o": [
+     "To have a handsome prince.",
+     "To have a heart.",
+     "To have courage.",
+     "To have a brain."
+    ],
+    "a": 3
+   },
+   {
+    "q": "How did the Tin Woodman ultimately gain a heart?",
+    "o": [
+     "Through a sacrifice of his tin body.",
+     "Through Dorothy's kindness and compassion.",
+     "Through a potion given by the Good Witch.",
+     "Through a magical spell from the Wizard."
+    ],
+    "a": 1
+   }
+  ]
+ },
+ {
+  "isbn": "0141371471",
+  "title": "The Twits",
+  "author": "Roald Dahl",
+  "questions": [
+   {
+    "q": "What is the primary reason the Twits are so unpleasant?",
+    "o": [
+     "They are trying to be kind.",
+     "They are lonely and bored.",
+     "They are greedy and cruel.",
+     "They are simply misunderstood."
+    ],
+    "a": 2
+   },
+   {
+    "q": "What does the boy, George, and the girl, Jane, plan to do with the Twits' money?",
+    "o": [
+     "Donate it to charity.",
+     "Invest in a new house.",
+     "Send it to the zoo.",
+     "Use it to buy themselves toys."
+    ],
+    "a": 2
+   },
+   {
+    "q": "How do the Twits attempt to stop George and Jane from leaving?",
+    "o": [
+     "They tie them up with rope.",
+     "They trap them in the attic.",
+     "They hide all the exits.",
+     "They force them to eat a special potion."
+    ],
+    "a": 1
+   },
+   {
+    "q": "What unusual method does the Twits use to try and make George and Jane behave?",
+    "o": [
+     "They put them in a washing machine.",
+     "They force them to do chores.",
+     "They give them a stern lecture.",
+     "They make them wear silly hats."
+    ],
+    "a": 0
+   },
+   {
+    "q": "What ultimately happens to the Twits?",
+    "o": [
+     "They are arrested by the police.",
+     "They run away to a tropical island.",
+     "They are eaten by the monkeys.",
+     "They are covered in custard."
+    ],
+    "a": 3
+   }
+  ]
+ },
+ {
+  "isbn": "1408855925",
+  "title": "Harry Potter and the Goblet of Fire",
+  "author": "Joanne K. Rowling",
+  "questions": [
+   {
+    "q": "What is the primary reason for Harry's initial disqualification from the Triwizard Tournament?",
+    "o": [
+     "He was drawn by Voldemort.",
+     "He accidentally activated the protective charms.",
+     "He was deemed too dangerous by the Ministry.",
+     "He was deliberately sabotaged by Draco Malfoy."
+    ],
+    "a": 0
+   },
+   {
+    "q": "What significant event occurs at the graveyard in Little Hangleton?",
+    "o": [
+     "Hermione discovers a powerful magical artifact.",
+     "Voldemort returns to a corporeal form.",
+     "Harry defeats Voldemort in a duel.",
+     "Ron reveals a hidden prophecy."
+    ],
+    "a": 1
+   },
+   {
+    "q": "Which creature does Harry face in the first task of the Triwizard Tournament?",
+    "o": [
+     "A Sphinx.",
+     "A griffin.",
+     "A giant squid.",
+     "A dragon."
+    ],
+    "a": 3
+   },
+   {
+    "q": "What is the significance of the graveyard scene's location?",
+    "o": [
+     "It's a place of ancient magical power.",
+     "It's where the Triwizard Tournament is held.",
+     "It's a secret meeting place for Hogwarts students.",
+     "It's the site of Voldemort's previous murder of Harry's parents."
+    ],
+    "a": 3
+   },
+   {
+    "q": "What ultimately happens to Cedric Diggory?",
+    "o": [
+     "He is killed during the final task.",
+     "He is appointed as a judge of the Triwizard Tournament.",
+     "He escapes with Harry to safety.",
+     "He becomes the new Head Boy."
+    ],
+    "a": 0
+   }
+  ]
+ },
+ {
+  "isbn": "0141371447",
+  "title": "The BFG",
+  "author": "Roald Dahl",
+  "questions": [
+   {
+    "q": "What is the BFG's primary job?",
+    "o": [
+     "Collecting clouds",
+     "Selling stories",
+     "Building houses",
+     "Catching dreams"
+    ],
+    "a": 3
+   },
+   {
+    "q": "Why does Sophie initially fear the BFG?",
+    "o": [
+     "He is a giant",
+     "He is unkind",
+     "He is strange",
+     "He is a liar"
+    ],
+    "a": 0
+   },
+   {
+    "q": "What does the BFG use to make his dream-catching bottles?",
+    "o": [
+     "Glass",
+     "Metal",
+     "Stone",
+     "Silk"
+    ],
+    "a": 3
+   },
+   {
+    "q": "What happens to the 'mean dreams' at the end of the book?",
+    "o": [
+     "They are given to children",
+     "They are kept by the BFG",
+     "They are sold to collectors",
+     "They are destroyed"
+    ],
+    "a": 3
+   },
+   {
+    "q": "What does the BFG call Sophie?",
+    "o": [
+     "A Dream",
+     "A Child",
+     "A Friend",
+     "A Monster"
+    ],
+    "a": 2
+   }
+  ]
+ },
+ {
+  "isbn": "1408855909",
+  "title": "Harry Potter and the Chamber of Secrets",
+  "author": "Joanne K. Rowling",
+  "questions": [
+   {
+    "q": "What ultimately causes the attacks on the students at Hogwarts?",
+    "o": [
+     "A group of rogue students",
+     "A basilisk",
+     "A vengeful ghost",
+     "A disgruntled professor"
+    ],
+    "a": 1
+   },
+   {
+    "q": "What object does Tom Riddle use to communicate with Ginny Weasley?",
+    "o": [
+     "A talking portrait",
+     "A magical mirror",
+     "The diary of Tom Riddle",
+     "A cursed necklace"
+    ],
+    "a": 2
+   },
+   {
+    "q": "How does Harry finally defeat the basilisk?",
+    "o": [
+     "With the Sword of Gryffindor",
+     "By using a potion",
+     "By distracting it with a charm",
+     "With a powerful spell"
+    ],
+    "a": 0
+   },
+   {
+    "q": "What is Lucius Malfoy's primary motivation for opening the Chamber of Secrets?",
+    "o": [
+     "To prove his magical superiority",
+     "To resurrect Tom Riddle",
+     "To punish Muggle-borns",
+     "To steal valuable artifacts"
+    ],
+    "a": 1
+   },
+   {
+    "q": "What happens to Ginny Weasley at the end of the book?",
+    "o": [
+     "She is saved from the basilisk's petrification",
+     "She is expelled from Hogwarts",
+     "She is permanently scarred",
+     "She becomes the new heir of Slytherin"
+    ],
+    "a": 0
+   }
+  ]
  }
 ]
