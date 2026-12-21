@@ -1,0 +1,572 @@
+[
+ {
+  "isbn": "0340894547",
+  "title": "Five on a treasure island (famous five book 1)",
+  "author": "Enid Blyton",
+  "questions": [
+   {
+    "q": "What initially leads the Five to investigate the strange happenings at Kirrin Island?",
+    "o": [
+     "A mysterious telegram from Julian's uncle",
+     "A rumour of buried treasure",
+     "A plea for help from a local fisherman",
+     "A sighting of a pirate ship"
+    ],
+    "a": 0
+   },
+   {
+    "q": "What is George's primary contribution to the group's efforts on the island?",
+    "o": [
+     "His talent for playing the piano",
+     "His knowledge of boats and sailing",
+     "His ability to cook elaborate meals",
+     "His exceptional detective skills"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Who is revealed to be the person attempting to steal the treasure?",
+    "o": [
+     "Herbert's uncle, Philip",
+     "Julian's uncle, Mr. Thomas",
+     "George's father, Mr. Crapgam",
+     "Dick's grandfather, Mr. Wetherby"
+    ],
+    "a": 0
+   },
+   {
+    "q": "What ultimately prevents Philip from successfully taking the treasure?",
+    "o": [
+     "He was arrested by the police",
+     "The Five successfully trap him in the cave",
+     "He changed his mind and left",
+     "A sudden storm destroyed his boat"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Where is the treasure finally discovered?",
+    "o": [
+     "In a hidden chamber beneath the lighthouse",
+     "In a cave beneath Kirrin Island",
+     "In a secret tunnel leading to the beach",
+     "Inside a locked chest in Julian's room"
+    ],
+    "a": 1
+   }
+  ]
+ },
+ {
+  "isbn": "9798855026160",
+  "title": "Mockingjay (Hunger Games Trilogy, Book 3)",
+  "author": "Suzanne Collins",
+  "questions": [
+   {
+    "q": "What is Katniss Everdeen's primary motivation for infiltrating District 13?",
+    "o": [
+     "To prove her strategic brilliance to Haymitch.",
+     "To expose President Snow's lies and manipulations.",
+     "To rescue Peeta and provide a chance for a genuine rebellion.",
+     "To personally avenge her father's death."
+    ],
+    "a": 2
+   },
+   {
+    "q": "What crucial event directly leads to the death of District 12's citizens?",
+    "o": [
+     "A targeted bombing by the rebels.",
+     "The Capitol's deliberate poisoning of the water supply.",
+     "A sudden and unexplained plague.",
+     "A massive earthquake triggered by the rebellion."
+    ],
+    "a": 1
+   },
+   {
+    "q": "What is the significance of the 'Mockingjay' symbol?",
+    "o": [
+     "It signifies Katniss's hunting skills.",
+     "It’s a traditional District 12 symbol of mourning.",
+     "It represents defiance, resistance, and the mocking of the Capitol's authority.",
+     "It’s a coded message used by the rebellion."
+    ],
+    "a": 2
+   },
+   {
+    "q": "What ultimately happens to President Coriolanus Snow?",
+    "o": [
+     "He commits suicide after realizing his defeat.",
+     "He is killed by Katniss during the final confrontation.",
+     "He escapes to a remote location to rebuild his power.",
+     "He is captured and imprisoned by the rebels."
+    ],
+    "a": 1
+   },
+   {
+    "q": "What is the primary purpose of the 'playback' technology used throughout the trilogy?",
+    "o": [
+     "To facilitate communication between districts.",
+     "To provide historical records for educational purposes.",
+     "To manipulate public opinion and control the narrative of the rebellion.",
+     "To allow citizens to relive traumatic experiences."
+    ],
+    "a": 2
+   }
+  ]
+ },
+ {
+  "isbn": "1407133187",
+  "title": "Catching Fire (Hunger Games Trilogy, Book 2)",
+  "author": "Suzanne Collins",
+  "questions": [
+   {
+    "q": "What is the primary reason Katniss volunteers as tribute?",
+    "o": [
+     "To defy the Capitol.",
+     "To save her sister, Prim.",
+     "To gain popularity.",
+     "To prove her hunting skills."
+    ],
+    "a": 1
+   },
+   {
+    "q": "What is the significance of the mockingjay symbol?",
+    "o": [
+     "It's a genetically engineered bird.",
+     "It's a decorative element of the arena.",
+     "It represents rebellion and defiance.",
+     "It’s a symbol of Capitol propaganda."
+    ],
+    "a": 2
+   },
+   {
+    "q": "During the Quarter Quell, what crucial event occurs that significantly alters the dynamics of the Games?",
+    "o": [
+     "A storm destroys the arena.",
+     "The Gamemakers change the arena's terrain.",
+     "A career tribute is forced to kill her fellow tribute.",
+     "A new rule is introduced regarding alliances."
+    ],
+    "a": 2
+   },
+   {
+    "q": "What is Finnick Odair's role and connection to the rebellion?",
+    "o": [
+     "He is a skilled tracker and hunter.",
+     "He is a key strategist for the Capitol.",
+     "He is a Capitol guard loyal to President Snow.",
+     "He is a former victor who provides information and support."
+    ],
+    "a": 3
+   },
+   {
+    "q": "What is the purpose of the arena's final design in the 75th Hunger Games?",
+    "o": [
+     "To punish the districts for their past rebellions.",
+     "To provide a clear advantage for the tributes.",
+     "To showcase the Capitol's technological advancements.",
+     "To create a labyrinthine environment with shifting dangers."
+    ],
+    "a": 3
+   }
+  ]
+ },
+ {
+  "isbn": "0439023521",
+  "title": "The Hunger Games (Book 1)",
+  "author": "Suzanne Collins",
+  "questions": [
+   {
+    "q": "What is the primary reason District 12 is impoverished?",
+    "o": [
+     "Agriculture",
+     "Fishing",
+     "Timber harvesting",
+     "Coal mining"
+    ],
+    "a": 3
+   },
+   {
+    "q": "What is the purpose of the Hunger Games?",
+    "o": [
+     "A celebration of victory",
+     "A training exercise",
+     "Punishment and intimidation",
+     "A religious ritual"
+    ],
+    "a": 2
+   },
+   {
+    "q": "What does Katniss do to protect Prim before the Reaping?",
+    "o": [
+     "She prays for a miracle",
+     "She attempts to bribe the Gamemakers",
+     "She hides in the woods",
+     "Volunteers as tribute"
+    ],
+    "a": 3
+   },
+   {
+    "q": "What is Rue's primary method of survival in the arena?",
+    "o": [
+     "Building shelters",
+     "Hunting small animals",
+     "Using traps and camouflage",
+     "Begging for help from other tributes"
+    ],
+    "a": 2
+   },
+   {
+    "q": "What ultimately leads to Katniss and Peeta's victory?",
+    "o": [
+     "A secret message from the Capitol",
+     "Peeta's combat skills",
+     "Their alliance and defiance",
+     "A natural disaster in the arena"
+    ],
+    "a": 2
+   }
+  ]
+ },
+ {
+  "isbn": "0141371420",
+  "title": "James and the Giant Peach",
+  "author": "Roald Dahl",
+  "questions": [
+   {
+    "q": "What initially causes James's parents to move to the countryside?",
+    "o": [
+     "They want a quieter life.",
+     "They lose their fortune.",
+     "They are seeking adventure.",
+     "They are unhappy in London."
+    ],
+    "a": 1
+   },
+   {
+    "q": "What does James use to build his giant peach?",
+    "o": [
+     "Discarded junk.",
+     "Expensive silk fabrics.",
+     "Magical ingredients.",
+     "Rare gemstones."
+    ],
+    "a": 0
+   },
+   {
+    "q": "Which of the following creatures joins James on his journey aboard the peach?",
+    "o": [
+     "Dragon.",
+     "Butterfly.",
+     "Elephant.",
+     "Centipede."
+    ],
+    "a": 3
+   },
+   {
+    "q": "How does the peach ultimately reach its destination?",
+    "o": [
+     "It sinks to the bottom of the sea.",
+     "It floats across the ocean.",
+     "It flies through the air.",
+     "It is carried by a giant bird."
+    ],
+    "a": 1
+   },
+   {
+    "q": "What happens to the Shadow family at the end of the story?",
+    "o": [
+     "They disappear completely.",
+     "They are defeated by James.",
+     "They become James's friends.",
+     "They move to a new country."
+    ],
+    "a": 1
+   }
+  ]
+ },
+ {
+  "isbn": "1848127510",
+  "title": "The Wild Robot Escapes",
+  "author": "Peter Brown (author)",
+  "questions": [
+   {
+    "q": "What initially motivates Roz to leave the research station?",
+    "o": [
+     "To investigate the damage and determine the cause of the disaster.",
+     "To collect samples of the strange plant life.",
+     "To escape the increasingly erratic behavior of the scientists.",
+     "To repair the communication equipment."
+    ],
+    "a": 0
+   },
+   {
+    "q": "What is the primary method Roz uses to communicate with the island's wildlife?",
+    "o": [
+     "Mimicry – she learns and replicates their behaviors and sounds.",
+     "Through complex vocalizations she develops herself.",
+     "By offering them gifts of salvaged materials.",
+     "By using advanced technological devices she finds."
+    ],
+    "a": 0
+   },
+   {
+    "q": "What significant event leads to the creation of the new settlement?",
+    "o": [
+     "The arrival of the migrating birds and their nest-building behavior.",
+     "The arrival of a group of human explorers.",
+     "A sudden and devastating storm.",
+     "The discovery of a large deposit of valuable minerals."
+    ],
+    "a": 0
+   },
+   {
+    "q": "What is the name of the young girl Roz adopts and raises?",
+    "o": [
+     "Willow.",
+     "Coral.",
+     "Robin.",
+     "Piper."
+    ],
+    "a": 2
+   },
+   {
+    "q": "How does Roz ultimately return to the mainland?",
+    "o": [
+     "By swimming across the ocean.",
+     "By being rescued by a group of scientists.",
+     "Using the repaired and modified research station's launch system.",
+     "By hitching a ride on a passing ship."
+    ],
+    "a": 2
+   }
+  ]
+ },
+ {
+  "isbn": "605794450X",
+  "title": "Sherlock Holmes: The hound of the Baskervilles",
+  "author": "Arthur Conan Doyle",
+  "questions": [
+   {
+    "q": "What initially leads Sherlock Holmes to investigate the Baskerville case?",
+    "o": [
+     "A letter from Dr. Mortimer's concern",
+     "A police report of a suspicious death",
+     "A telegram from Mr. Barrymore",
+     "A direct request from Sir Charles Baskerville"
+    ],
+    "a": 2
+   },
+   {
+    "q": "What is the primary reason Dr. Mortimer seeks Holmes's assistance?",
+    "o": [
+     "To request Holmes's expertise in a medical diagnosis",
+     "The legend of the Hound and its potential threat to Harry Baskerville",
+     "To ask Holmes to investigate a robbery",
+     "To seek Holmes's advice on a legal matter"
+    ],
+    "a": 1
+   },
+   {
+    "q": "What crucial piece of evidence does Holmes discover at the top of the moor?",
+    "o": [
+     "A footprint matching the size and shape of the Hound",
+     "A discarded glove belonging to Sir Henry Baskerville",
+     "A fragment of a broken sword",
+     "A collection of rare herbs"
+    ],
+    "a": 0
+   },
+   {
+    "q": "What ultimately happens to Stamford Stapleton?",
+    "o": [
+     "He is killed by Holmes in a confrontation",
+     "He drowns in the moorland stream",
+     "He is arrested by the police",
+     "He escapes to America"
+    ],
+    "a": 0
+   },
+   {
+    "q": "What is the true identity of the Hound?",
+    "o": [
+     "A supernatural creature born of the moor's curse",
+     "A specially bred hunting dog",
+     "A wild boar escaped from a local farm",
+     "A large, savage dog created by Stapleton"
+    ],
+    "a": 3
+   }
+  ]
+ },
+ {
+  "isbn": "0552552097",
+  "title": "Eragon - Inheritance, Book One",
+  "author": "Christopher Paolini",
+  "questions": [
+   {
+    "q": "What is the primary reason Galon Erdragoth initially seeks out the dragon Saphira?",
+    "o": [
+     "To prove his worth to the Varden.",
+     "To steal Saphira's power.",
+     "To fulfill his duty as a Dragon Rider.",
+     "To escape his abusive father."
+    ],
+    "a": 2
+   },
+   {
+    "q": "What crucial event forces Eragon to flee the Spine?",
+    "o": [
+     "A prophecy revealed to him.",
+     "The death of his uncle, Brom.",
+     "An attack by the Ra'zac.",
+     "The discovery of a hidden treasure."
+    ],
+    "a": 1
+   },
+   {
+    "q": "What is the significance of the 'stone of foresight'?",
+    "o": [
+     "It grants immortality.",
+     "It allows glimpses of the future.",
+     "It controls the weather.",
+     "It reveals the location of dragons."
+    ],
+    "a": 1
+   },
+   {
+    "q": "What ultimately happens to Murtagh?",
+    "o": [
+     "He is captured and imprisoned.",
+     "He escapes to join the Varden.",
+     "He willingly sacrifices himself.",
+     "He is killed in a battle against the Empire."
+    ],
+    "a": 3
+   },
+   {
+    "q": "What is the purpose of the Varden's 'Murtagh's Wall'?",
+    "o": [
+     "To serve as a training ground for riders.",
+     "To mark the boundary of the Empire's territory.",
+     "To protect the city of Eldoria.",
+     "To imprison Eragon and Saphira."
+    ],
+    "a": 2
+   }
+  ]
+ },
+ {
+  "isbn": "0141371382",
+  "title": "Fantastic Mr Fox",
+  "author": "Roald Dahl",
+  "questions": [
+   {
+    "q": "What is Mr. Fox's primary motivation throughout the story?",
+    "o": [
+     "To become the richest farmer",
+     "Revenge",
+     "To build a new family",
+     "To simply live a peaceful life"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Why do the Belsnickel and the Ratty characters initially pursue Mr. Fox?",
+    "o": [
+     "To capture him and punish his thieving",
+     "To steal his food",
+     "To become friends",
+     "To offer him a job"
+    ],
+    "a": 0
+   },
+   {
+    "q": "What ultimately happens to the farmer's wife?",
+    "o": [
+     "She is killed by Mr. Fox",
+     "She becomes a successful businesswoman",
+     "She runs away to live with the rats",
+     "She is rescued by the Belsnickel"
+    ],
+    "a": 0
+   },
+   {
+    "q": "What is the significance of the 'great feast' Mr. Fox organizes?",
+    "o": [
+     "It's a plea for help from the rats",
+     "It's a celebration of his successful raids",
+     "It's a religious ceremony",
+     "It's a meeting with the Belsnickel"
+    ],
+    "a": 1
+   },
+   {
+    "q": "At the end of the story, where does Mr. Fox and his family ultimately settle?",
+    "o": [
+     "Underground with the rats",
+     "In a town with many friendly animals",
+     "In a new, fortified burrow",
+     "Back on the original farm"
+    ],
+    "a": 2
+   }
+  ]
+ },
+ {
+  "isbn": "1408855917",
+  "title": "Harry Potter and the Prisoner of Azkaban",
+  "author": "Joanne K. Rowling",
+  "questions": [
+   {
+    "q": "What is the primary purpose of the Time-Turner given to Hermione?",
+    "o": [
+     "To prevent Myrtle's death",
+     "To allow Harry to attend Quidditch practice.",
+     "To travel back in time and change the outcome of the First Wizarding War.",
+     "To help Sirius Black escape Azkaban."
+    ],
+    "a": 0
+   },
+   {
+    "q": "What ultimately happens to Sirius Black's memories?",
+    "o": [
+     "They are transferred to a magical artifact.",
+     "They are erased by the Time-Turner",
+     "He willingly chooses to forget his past.",
+     "They are permanently damaged by his encounter with Voldemort."
+    ],
+    "a": 1
+   },
+   {
+    "q": "What is the significance of the name 'Azkaban'?",
+    "o": [
+     "It's the name of a powerful magical creature.",
+     "It's a prison for dangerous wizards",
+     "It's a reference to a dark prophecy.",
+     "It's the location of a forgotten wizarding school."
+    ],
+    "a": 1
+   },
+   {
+    "q": "How does Harry initially discover the truth about Sirius Black?",
+    "o": [
+     "Through a message from Dumbledore.",
+     "Through a vision provided by the Time-Turner",
+     "Through a direct conversation with Professor McGonagall.",
+     "Through a detailed analysis of the Ministry of Magic's records."
+    ],
+    "a": 1
+   },
+   {
+    "q": "What is the role of Professor Lupin in the events surrounding Sirius Black?",
+    "o": [
+     "He was a former student of Dumbledore's.",
+     "He was a skilled Auror tasked with capturing Sirius.",
+     "He was Sirius's godfather",
+     "He was a powerful wizard who aided Voldemort."
+    ],
+    "a": 2
+   }
+  ]
+ }
+]
