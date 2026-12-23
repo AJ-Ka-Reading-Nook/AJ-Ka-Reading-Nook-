@@ -87,6 +87,14 @@ class Collect(unittest.TextTestResult):
         super().addSkip(test, reason)
         self._add(test, "skip", reason)
 
+    def addExpectedFailure(self, test, err):          # a known gap: reported, never counted as a pass
+        super().addExpectedFailure(test, err)
+        self._add(test, "xfail", "".join(traceback.format_exception(*err)))
+
+    def addUnexpectedSuccess(self, test):             # a known gap that now passes: someone must look at it
+        super().addUnexpectedSuccess(test)
+        self._add(test, "fail", "A test marked as a known gap passed. Check whether the gap is closed and update the test.")
+
 
 def run_modules(module_names, out_file, verbose=False, stream=None):
     """Run the named test modules, write one JSON row per test, return (ok, rows)."""
