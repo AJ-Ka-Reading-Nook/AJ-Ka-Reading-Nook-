@@ -5,54 +5,54 @@
   "author": "Enid Blyton",
   "questions": [
    {
-    "q": "What initially leads the Five to investigate the strange happenings at Kirrin Island?",
+    "q": "Which dog is part of the Famous Five?",
     "o": [
-     "A mysterious telegram from Julian's uncle",
-     "A rumour of buried treasure",
-     "A plea for help from a local fisherman",
-     "A sighting of a pirate ship"
+     "Timmy",
+     "Snowy",
+     "Scamper",
+     "Toby"
     ],
     "a": 0
    },
    {
-    "q": "What is George's primary contribution to the group's efforts on the island?",
+    "q": "Which of the Five is a girl who insists on being called a boy's name?",
     "o": [
-     "His talent for playing the piano",
-     "His knowledge of boats and sailing",
-     "His ability to cook elaborate meals",
-     "His exceptional detective skills"
+     "Dick",
+     "Julian",
+     "Anne",
+     "George"
+    ],
+    "a": 3
+   },
+   {
+    "q": "How are Julian, Dick and Anne related to George?",
+    "o": [
+     "They are her brothers and sister",
+     "They are her cousins",
+     "They are her school friends",
+     "They are her neighbours"
     ],
     "a": 1
    },
    {
-    "q": "Who is revealed to be the person attempting to steal the treasure?",
+    "q": "Whose island is Kirrin Island?",
     "o": [
-     "Herbert's uncle, Philip",
-     "Julian's uncle, Mr. Thomas",
-     "George's father, Mr. Crapgam",
-     "Dick's grandfather, Mr. Wetherby"
+     "The village's",
+     "Uncle Quentin's friend's",
+     "George's",
+     "Julian's"
+    ],
+    "a": 2
+   },
+   {
+    "q": "What are the children hoping to find in the old shipwreck near Kirrin Island?",
+    "o": [
+     "Treasure",
+     "A lost map of Africa",
+     "A message in a bottle",
+     "A hidden school"
     ],
     "a": 0
-   },
-   {
-    "q": "What ultimately prevents Philip from successfully taking the treasure?",
-    "o": [
-     "He was arrested by the police",
-     "The Five successfully trap him in the cave",
-     "He changed his mind and left",
-     "A sudden storm destroyed his boat"
-    ],
-    "a": 1
-   },
-   {
-    "q": "Where is the treasure finally discovered?",
-    "o": [
-     "In a hidden chamber beneath the lighthouse",
-     "In a cave beneath Kirrin Island",
-     "In a secret tunnel leading to the beach",
-     "Inside a locked chest in Julian's room"
-    ],
-    "a": 1
    }
   ]
  },
@@ -62,54 +62,54 @@
   "author": "Suzanne Collins",
   "questions": [
    {
-    "q": "What is Katniss Everdeen's primary motivation for infiltrating District 13?",
+    "q": "Which district secretly survives and leads the rebellion in Mockingjay?",
     "o": [
-     "To prove her strategic brilliance to Haymitch.",
-     "To expose President Snow's lies and manipulations.",
-     "To rescue Peeta and provide a chance for a genuine rebellion.",
-     "To personally avenge her father's death."
+     "District 11",
+     "District 2",
+     "District 4",
+     "District 13"
     ],
-    "a": 2
+    "a": 3
    },
    {
-    "q": "What crucial event directly leads to the death of District 12's citizens?",
+    "q": "Who is the leader of District 13?",
     "o": [
-     "A targeted bombing by the rebels.",
-     "The Capitol's deliberate poisoning of the water supply.",
-     "A sudden and unexplained plague.",
-     "A massive earthquake triggered by the rebellion."
+     "President Snow",
+     "Plutarch Heavensbee",
+     "Effie Trinket",
+     "President Alma Coin"
+    ],
+    "a": 3
+   },
+   {
+    "q": "What do the Capitol do to Peeta, so that he tries to hurt Katniss?",
+    "o": [
+     "They teach him to hunt",
+     "They hijack his mind with tracker jacker venom",
+     "They make him a Gamemaker",
+     "They turn him into a Mutt"
     ],
     "a": 1
    },
    {
-    "q": "What is the significance of the 'Mockingjay' symbol?",
+    "q": "Who does Katniss shoot with her arrow at the end of the book?",
     "o": [
-     "It signifies Katniss's hunting skills.",
-     "It’s a traditional District 12 symbol of mourning.",
-     "It represents defiance, resistance, and the mocking of the Capitol's authority.",
-     "It’s a coded message used by the rebellion."
+     "Haymitch",
+     "President Snow",
+     "Gale",
+     "President Coin"
     ],
-    "a": 2
+    "a": 3
    },
    {
-    "q": "What ultimately happens to President Coriolanus Snow?",
+    "q": "Who is killed when the Capitol bombs children near Snow's mansion?",
     "o": [
-     "He commits suicide after realizing his defeat.",
-     "He is killed by Katniss during the final confrontation.",
-     "He escapes to a remote location to rebuild his power.",
-     "He is captured and imprisoned by the rebels."
+     "Prim",
+     "Cinna",
+     "Finnick",
+     "Rue"
     ],
-    "a": 1
-   },
-   {
-    "q": "What is the primary purpose of the 'playback' technology used throughout the trilogy?",
-    "o": [
-     "To facilitate communication between districts.",
-     "To provide historical records for educational purposes.",
-     "To manipulate public opinion and control the narrative of the rebellion.",
-     "To allow citizens to relive traumatic experiences."
-    ],
-    "a": 2
+    "a": 0
    }
   ]
  },
@@ -119,54 +119,54 @@
   "author": "Suzanne Collins",
   "questions": [
    {
-    "q": "What is the primary reason Katniss volunteers as tribute?",
+    "q": "What is special about the tributes in the 75th Hunger Games (the Third Quarter Quell)?",
     "o": [
-     "To defy the Capitol.",
-     "To save her sister, Prim.",
-     "To gain popularity.",
-     "To prove her hunting skills."
+     "They are all adults over forty",
+     "They are chosen from the earlier winners",
+     "They fight with no weapons",
+     "They are all from District 12"
     ],
     "a": 1
    },
    {
-    "q": "What is the significance of the mockingjay symbol?",
+    "q": "Who is the other tribute from District 12 in the Quarter Quell?",
     "o": [
-     "It's a genetically engineered bird.",
-     "It's a decorative element of the arena.",
-     "It represents rebellion and defiance.",
-     "It’s a symbol of Capitol propaganda."
+     "Peeta Mellark",
+     "Haymitch Abernathy",
+     "Gale Hawthorne",
+     "Finnick Odair"
     ],
-    "a": 2
+    "a": 0
    },
    {
-    "q": "During the Quarter Quell, what crucial event occurs that significantly alters the dynamics of the Games?",
+    "q": "What is the shape of the Quarter Quell arena, with a different danger in each part?",
     "o": [
-     "A storm destroys the arena.",
-     "The Gamemakers change the arena's terrain.",
-     "A career tribute is forced to kill her fellow tribute.",
-     "A new rule is introduced regarding alliances."
-    ],
-    "a": 2
-   },
-   {
-    "q": "What is Finnick Odair's role and connection to the rebellion?",
-    "o": [
-     "He is a skilled tracker and hunter.",
-     "He is a key strategist for the Capitol.",
-     "He is a Capitol guard loyal to President Snow.",
-     "He is a former victor who provides information and support."
+     "A maze",
+     "A pyramid",
+     "A square",
+     "A clock"
     ],
     "a": 3
    },
    {
-    "q": "What is the purpose of the arena's final design in the 75th Hunger Games?",
+    "q": "Which friendly victor from District 4 joins Katniss's alliance?",
     "o": [
-     "To punish the districts for their past rebellions.",
-     "To provide a clear advantage for the tributes.",
-     "To showcase the Capitol's technological advancements.",
-     "To create a labyrinthine environment with shifting dangers."
+     "Cinna",
+     "Marvel",
+     "Finnick Odair",
+     "Cato"
     ],
-    "a": 3
+    "a": 2
+   },
+   {
+    "q": "What has happened to District 12 by the end of the book?",
+    "o": [
+     "It has become the new capital",
+     "It has been given more food",
+     "It has been destroyed by bombs",
+     "It has been renamed"
+    ],
+    "a": 2
    }
   ]
  },
@@ -176,52 +176,52 @@
   "author": "Suzanne Collins",
   "questions": [
    {
-    "q": "What is the primary reason District 12 is impoverished?",
+    "q": "Which district does Katniss Everdeen come from?",
     "o": [
-     "Agriculture",
-     "Fishing",
-     "Timber harvesting",
-     "Coal mining"
+     "District 12",
+     "District 7",
+     "District 1",
+     "District 13"
     ],
-    "a": 3
+    "a": 0
    },
    {
-    "q": "What is the purpose of the Hunger Games?",
+    "q": "Who does Katniss volunteer to replace at the Reaping?",
     "o": [
-     "A celebration of victory",
-     "A training exercise",
-     "Punishment and intimidation",
-     "A religious ritual"
-    ],
-    "a": 2
-   },
-   {
-    "q": "What does Katniss do to protect Prim before the Reaping?",
-    "o": [
-     "She prays for a miracle",
-     "She attempts to bribe the Gamemakers",
-     "She hides in the woods",
-     "Volunteers as tribute"
-    ],
-    "a": 3
-   },
-   {
-    "q": "What is Rue's primary method of survival in the arena?",
-    "o": [
-     "Building shelters",
-     "Hunting small animals",
-     "Using traps and camouflage",
-     "Begging for help from other tributes"
+     "Her friend Madge",
+     "Peeta",
+     "Her sister Prim",
+     "Her mother"
     ],
     "a": 2
    },
    {
-    "q": "What ultimately leads to Katniss and Peeta's victory?",
+    "q": "Who is the male tribute from District 12?",
     "o": [
-     "A secret message from the Capitol",
-     "Peeta's combat skills",
-     "Their alliance and defiance",
-     "A natural disaster in the arena"
+     "Thresh",
+     "Cato",
+     "Peeta Mellark",
+     "Gale Hawthorne"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Which young tribute from District 11 becomes Katniss's ally?",
+    "o": [
+     "Clove",
+     "Rue",
+     "Glimmer",
+     "Foxface"
+    ],
+    "a": 1
+   },
+   {
+    "q": "What does Katniss threaten to do with Peeta at the end of the Games?",
+    "o": [
+     "Burn the arena",
+     "Hide in a cave forever",
+     "Eat poisonous nightlock berries",
+     "Jump off a cliff"
     ],
     "a": 2
    }
@@ -233,52 +233,52 @@
   "author": "Roald Dahl",
   "questions": [
    {
-    "q": "What initially causes James's parents to move to the countryside?",
+    "q": "What happens to James's parents at the start of the book?",
     "o": [
-     "They want a quieter life.",
-     "They lose their fortune.",
-     "They are seeking adventure.",
-     "They are unhappy in London."
+     "They are lost in a forest",
+     "They are eaten by an escaped rhinoceros",
+     "They move to America",
+     "They sail away on a ship"
     ],
     "a": 1
    },
    {
-    "q": "What does James use to build his giant peach?",
+    "q": "Who does James have to live with afterwards?",
     "o": [
-     "Discarded junk.",
-     "Expensive silk fabrics.",
-     "Magical ingredients.",
-     "Rare gemstones."
+     "His uncle Quentin",
+     "His horrible Aunt Sponge and Aunt Spiker",
+     "His kind grandmother",
+     "A farmer and his wife"
+    ],
+    "a": 1
+   },
+   {
+    "q": "What does James drop that makes the peach tree grow a giant peach?",
+    "o": [
+     "A bag of flour",
+     "Magic green crocodile tongues",
+     "A silver coin",
+     "A handful of pepper"
+    ],
+    "a": 1
+   },
+   {
+    "q": "What lifts the peach into the sky?",
+    "o": [
+     "Seagulls tied to it with silk thread",
+     "A hurricane",
+     "A rocket",
+     "A giant balloon"
     ],
     "a": 0
    },
    {
-    "q": "Which of the following creatures joins James on his journey aboard the peach?",
+    "q": "In which city does the peach finally land?",
     "o": [
-     "Dragon.",
-     "Butterfly.",
-     "Elephant.",
-     "Centipede."
-    ],
-    "a": 3
-   },
-   {
-    "q": "How does the peach ultimately reach its destination?",
-    "o": [
-     "It sinks to the bottom of the sea.",
-     "It floats across the ocean.",
-     "It flies through the air.",
-     "It is carried by a giant bird."
-    ],
-    "a": 1
-   },
-   {
-    "q": "What happens to the Shadow family at the end of the story?",
-    "o": [
-     "They disappear completely.",
-     "They are defeated by James.",
-     "They become James's friends.",
-     "They move to a new country."
+     "Paris",
+     "New York",
+     "Sydney",
+     "London"
     ],
     "a": 1
    }
@@ -290,52 +290,52 @@
   "author": "Peter Brown (author)",
   "questions": [
    {
-    "q": "What initially motivates Roz to leave the research station?",
+    "q": "What is Roz?",
     "o": [
-     "To investigate the damage and determine the cause of the disaster.",
-     "To collect samples of the strange plant life.",
-     "To escape the increasingly erratic behavior of the scientists.",
-     "To repair the communication equipment."
-    ],
-    "a": 0
-   },
-   {
-    "q": "What is the primary method Roz uses to communicate with the island's wildlife?",
-    "o": [
-     "Mimicry – she learns and replicates their behaviors and sounds.",
-     "Through complex vocalizations she develops herself.",
-     "By offering them gifts of salvaged materials.",
-     "By using advanced technological devices she finds."
-    ],
-    "a": 0
-   },
-   {
-    "q": "What significant event leads to the creation of the new settlement?",
-    "o": [
-     "The arrival of the migrating birds and their nest-building behavior.",
-     "The arrival of a group of human explorers.",
-     "A sudden and devastating storm.",
-     "The discovery of a large deposit of valuable minerals."
-    ],
-    "a": 0
-   },
-   {
-    "q": "What is the name of the young girl Roz adopts and raises?",
-    "o": [
-     "Willow.",
-     "Coral.",
-     "Robin.",
-     "Piper."
+     "A goose",
+     "A farmer",
+     "A robot",
+     "A fox"
     ],
     "a": 2
    },
    {
-    "q": "How does Roz ultimately return to the mainland?",
+    "q": "What is the name of Roz's adopted gosling son?",
     "o": [
-     "By swimming across the ocean.",
-     "By being rescued by a group of scientists.",
-     "Using the repaired and modified research station's launch system.",
-     "By hitching a ride on a passing ship."
+     "Longneck",
+     "Paddler",
+     "Brightbill",
+     "Fink"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Which animal becomes Roz's friend and is called Fink?",
+    "o": [
+     "A beaver",
+     "An otter",
+     "A bear",
+     "A fox"
+    ],
+    "a": 3
+   },
+   {
+    "q": "Where did Roz live, and learn to survive, in the first book?",
+    "o": [
+     "On a space station",
+     "In a factory",
+     "On a wild island",
+     "In a big city"
+    ],
+    "a": 2
+   },
+   {
+    "q": "What does Roz want most in this book?",
+    "o": [
+     "To be a famous robot",
+     "To become a farmer",
+     "To get back to her island and her family",
+     "To leave Earth"
     ],
     "a": 2
    }
@@ -347,54 +347,54 @@
   "author": "Arthur Conan Doyle",
   "questions": [
    {
-    "q": "What initially leads Sherlock Holmes to investigate the Baskerville case?",
+    "q": "Which doctor asks Holmes for help at the start of the story?",
     "o": [
-     "A letter from Dr. Mortimer's concern",
-     "A police report of a suspicious death",
-     "A telegram from Mr. Barrymore",
-     "A direct request from Sir Charles Baskerville"
+     "Dr Stapleton",
+     "Dr Moriarty",
+     "Dr Watson",
+     "Dr Mortimer"
+    ],
+    "a": 3
+   },
+   {
+    "q": "Where does the story mostly take place?",
+    "o": [
+     "In central London",
+     "In the Scottish Highlands",
+     "On Dartmoor, in Devon",
+     "On the Yorkshire coast"
     ],
     "a": 2
    },
    {
-    "q": "What is the primary reason Dr. Mortimer seeks Holmes's assistance?",
+    "q": "Who is the young heir who comes to Baskerville Hall?",
     "o": [
-     "To request Holmes's expertise in a medical diagnosis",
-     "The legend of the Hound and its potential threat to Harry Baskerville",
-     "To ask Holmes to investigate a robbery",
-     "To seek Holmes's advice on a legal matter"
+     "Sir Charles Baskerville",
+     "Lord Lestrade",
+     "Sir Henry Baskerville",
+     "Colonel Barrymore"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Who turns out to be behind the 'hound'?",
+    "o": [
+     "Stapleton, the naturalist",
+     "Dr Mortimer",
+     "The convict Selden",
+     "Mr Barrymore, the butler"
+    ],
+    "a": 0
+   },
+   {
+    "q": "What makes the hound look so terrifying at night?",
+    "o": [
+     "A glowing collar",
+     "Phosphorus paint",
+     "A magic spell",
+     "A fire on its back"
     ],
     "a": 1
-   },
-   {
-    "q": "What crucial piece of evidence does Holmes discover at the top of the moor?",
-    "o": [
-     "A footprint matching the size and shape of the Hound",
-     "A discarded glove belonging to Sir Henry Baskerville",
-     "A fragment of a broken sword",
-     "A collection of rare herbs"
-    ],
-    "a": 0
-   },
-   {
-    "q": "What ultimately happens to Stamford Stapleton?",
-    "o": [
-     "He is killed by Holmes in a confrontation",
-     "He drowns in the moorland stream",
-     "He is arrested by the police",
-     "He escapes to America"
-    ],
-    "a": 0
-   },
-   {
-    "q": "What is the true identity of the Hound?",
-    "o": [
-     "A supernatural creature born of the moor's curse",
-     "A specially bred hunting dog",
-     "A wild boar escaped from a local farm",
-     "A large, savage dog created by Stapleton"
-    ],
-    "a": 3
    }
   ]
  },
@@ -404,52 +404,52 @@
   "author": "Christopher Paolini",
   "questions": [
    {
-    "q": "What is the primary reason Galon Erdragoth initially seeks out the dragon Saphira?",
+    "q": "What does Eragon find in the mountains called the Spine?",
     "o": [
-     "To prove his worth to the Varden.",
-     "To steal Saphira's power.",
-     "To fulfill his duty as a Dragon Rider.",
-     "To escape his abusive father."
-    ],
-    "a": 2
-   },
-   {
-    "q": "What crucial event forces Eragon to flee the Spine?",
-    "o": [
-     "A prophecy revealed to him.",
-     "The death of his uncle, Brom.",
-     "An attack by the Ra'zac.",
-     "The discovery of a hidden treasure."
-    ],
-    "a": 1
-   },
-   {
-    "q": "What is the significance of the 'stone of foresight'?",
-    "o": [
-     "It grants immortality.",
-     "It allows glimpses of the future.",
-     "It controls the weather.",
-     "It reveals the location of dragons."
-    ],
-    "a": 1
-   },
-   {
-    "q": "What ultimately happens to Murtagh?",
-    "o": [
-     "He is captured and imprisoned.",
-     "He escapes to join the Varden.",
-     "He willingly sacrifices himself.",
-     "He is killed in a battle against the Empire."
+     "A golden crown",
+     "A hidden sword",
+     "A silver ring",
+     "A blue stone that is a dragon's egg"
     ],
     "a": 3
    },
    {
-    "q": "What is the purpose of the Varden's 'Murtagh's Wall'?",
+    "q": "What is the name of Eragon's dragon?",
     "o": [
-     "To serve as a training ground for riders.",
-     "To mark the boundary of the Empire's territory.",
-     "To protect the city of Eldoria.",
-     "To imprison Eragon and Saphira."
+     "Arya",
+     "Glaedr",
+     "Saphira",
+     "Thorn"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Who is the evil king that rules the Empire?",
+    "o": [
+     "Galbatorix",
+     "Durza",
+     "Brom",
+     "Ajihad"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Which old storyteller teaches Eragon to be a Rider?",
+    "o": [
+     "Oromis",
+     "Orik",
+     "Garrow",
+     "Brom"
+    ],
+    "a": 3
+   },
+   {
+    "q": "Which elf does Eragon rescue from prison?",
+    "o": [
+     "Angela",
+     "Katrina",
+     "Arya",
+     "Nasuada"
     ],
     "a": 2
    }
@@ -461,54 +461,54 @@
   "author": "Roald Dahl",
   "questions": [
    {
-    "q": "What is Mr. Fox's primary motivation throughout the story?",
+    "q": "What are the names of the three farmers?",
     "o": [
-     "To become the richest farmer",
-     "Revenge",
-     "To build a new family",
-     "To simply live a peaceful life"
-    ],
-    "a": 1
-   },
-   {
-    "q": "Why do the Belsnickel and the Ratty characters initially pursue Mr. Fox?",
-    "o": [
-     "To capture him and punish his thieving",
-     "To steal his food",
-     "To become friends",
-     "To offer him a job"
-    ],
-    "a": 0
-   },
-   {
-    "q": "What ultimately happens to the farmer's wife?",
-    "o": [
-     "She is killed by Mr. Fox",
-     "She becomes a successful businesswoman",
-     "She runs away to live with the rats",
-     "She is rescued by the Belsnickel"
-    ],
-    "a": 0
-   },
-   {
-    "q": "What is the significance of the 'great feast' Mr. Fox organizes?",
-    "o": [
-     "It's a plea for help from the rats",
-     "It's a celebration of his successful raids",
-     "It's a religious ceremony",
-     "It's a meeting with the Belsnickel"
-    ],
-    "a": 1
-   },
-   {
-    "q": "At the end of the story, where does Mr. Fox and his family ultimately settle?",
-    "o": [
-     "Underground with the rats",
-     "In a town with many friendly animals",
-     "In a new, fortified burrow",
-     "Back on the original farm"
+     "Bunter, Bates and Brown",
+     "Bogg, Bunn and Bell",
+     "Boggis, Bunce and Bean",
+     "Jones, Smith and Bean"
     ],
     "a": 2
+   },
+   {
+    "q": "What do the farmers shoot off Mr Fox?",
+    "o": [
+     "His ear",
+     "His whiskers",
+     "His hat",
+     "His tail"
+    ],
+    "a": 3
+   },
+   {
+    "q": "How do the Foxes escape when the farmers try to dig them out?",
+    "o": [
+     "They keep digging deeper underground",
+     "They swim across a river",
+     "They climb a tree",
+     "They run into the forest"
+    ],
+    "a": 0
+   },
+   {
+    "q": "What does Mr Fox do through his underground tunnels?",
+    "o": [
+     "Builds a bridge",
+     "Escapes to the sea",
+     "Steals food from the three farmers' stores",
+     "Visits the farmers' friends"
+    ],
+    "a": 2
+   },
+   {
+    "q": "What does Mr Fox do at the end for the other starving animals?",
+    "o": [
+     "Sends them to the city",
+     "Gives them a map",
+     "Teaches them to farm",
+     "Throws them a feast underground"
+    ],
+    "a": 3
    }
   ]
  },
@@ -518,52 +518,52 @@
   "author": "Joanne K. Rowling",
   "questions": [
    {
-    "q": "What is the primary purpose of the Time-Turner given to Hermione?",
+    "q": "Which prisoner escapes from Azkaban?",
     "o": [
-     "To prevent Myrtle's death",
-     "To allow Harry to attend Quidditch practice.",
-     "To travel back in time and change the outcome of the First Wizarding War.",
-     "To help Sirius Black escape Azkaban."
+     "Peter Pettigrew",
+     "Barty Crouch",
+     "Sirius Black",
+     "Lucius Malfoy"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Which creatures guard Azkaban and drain happiness?",
+    "o": [
+     "Dementors",
+     "Hippogriffs",
+     "Trolls",
+     "Boggarts"
     ],
     "a": 0
    },
    {
-    "q": "What ultimately happens to Sirius Black's memories?",
+    "q": "What secret does Professor Lupin hide?",
     "o": [
-     "They are transferred to a magical artifact.",
-     "They are erased by the Time-Turner",
-     "He willingly chooses to forget his past.",
-     "They are permanently damaged by his encounter with Voldemort."
+     "He is a vampire",
+     "He is a Death Eater",
+     "He is a werewolf",
+     "He is a giant"
     ],
-    "a": 1
+    "a": 2
    },
    {
-    "q": "What is the significance of the name 'Azkaban'?",
+    "q": "Who is Ron's pet rat Scabbers really?",
     "o": [
-     "It's the name of a powerful magical creature.",
-     "It's a prison for dangerous wizards",
-     "It's a reference to a dark prophecy.",
-     "It's the location of a forgotten wizarding school."
+     "Sirius Black",
+     "Snape",
+     "Peter Pettigrew",
+     "Remus Lupin"
     ],
-    "a": 1
+    "a": 2
    },
    {
-    "q": "How does Harry initially discover the truth about Sirius Black?",
+    "q": "What does Hermione use to be in two places at once?",
     "o": [
-     "Through a message from Dumbledore.",
-     "Through a vision provided by the Time-Turner",
-     "Through a direct conversation with Professor McGonagall.",
-     "Through a detailed analysis of the Ministry of Magic's records."
-    ],
-    "a": 1
-   },
-   {
-    "q": "What is the role of Professor Lupin in the events surrounding Sirius Black?",
-    "o": [
-     "He was a former student of Dumbledore's.",
-     "He was a skilled Auror tasked with capturing Sirius.",
-     "He was Sirius's godfather",
-     "He was a powerful wizard who aided Voldemort."
+     "An Invisibility Cloak",
+     "A Marauder's Map",
+     "A Time-Turner",
+     "A Portkey"
     ],
     "a": 2
    }
@@ -575,52 +575,52 @@
   "author": "Frances Hodgson Burnett",
   "questions": [
    {
-    "q": "What initially motivates Mary Lennox to move to Misselthwaite Manor?",
+    "q": "Where was Mary Lennox living before she goes to Yorkshire?",
     "o": [
-     "She is being sent to live with a distant relative.",
-     "She wants to escape her spoiled life.",
-     "Her parents' desire for her to recover from her illness.",
-     "She is eager to explore a new country."
+     "Australia",
+     "France",
+     "India",
+     "Scotland"
     ],
     "a": 2
    },
    {
-    "q": "What is Colin Craven's primary physical ailment at the beginning of the story?",
+    "q": "Which uncle does Mary go to live with?",
     "o": [
-     "A chronic cough.",
-     "A severe skin condition.",
-     "A broken leg from a fall.",
-     "A wasting illness and depression."
-    ],
-    "a": 3
-   },
-   {
-    "q": "What is the significance of the robin in the secret garden?",
-    "o": [
-     "It is a pet that Colin initially dislikes.",
-     "It is a messenger from the fairies.",
-     "It represents hope and new life.",
-     "It is a symbol of Mary's unhappiness."
-    ],
-    "a": 2
-   },
-   {
-    "q": "What ultimately causes the transformation of the secret garden?",
-    "o": [
-     "A sudden change in the weather.",
-     "Mary, Colin, and Dickon's combined efforts and love for nature.",
-     "The arrival of a wealthy benefactor.",
-     "A magical spell cast by a fairy."
+     "Dr Craven",
+     "Mr Archibald Craven",
+     "Mr Sowerby",
+     "Mr Ben Weatherstaff"
     ],
     "a": 1
    },
    {
-    "q": "How does Martha Sowerby's role in the story evolve?",
+    "q": "Which bird helps Mary find the key to the hidden garden?",
     "o": [
-     "She becomes a trusted friend and helper to Mary, Colin, and Dickon.",
-     "She actively tries to sabotage their efforts.",
-     "She remains a distant and unfriendly servant.",
-     "She is secretly in love with Mr. Craven."
+     "A raven",
+     "A sparrow",
+     "A robin",
+     "A blackbird"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Who is Dickon?",
+    "o": [
+     "Mary's brother",
+     "The gardener's son",
+     "Martha's brother, who loves animals",
+     "Mr Craven's cousin"
+    ],
+    "a": 2
+   },
+   {
+    "q": "What changes for Colin Craven when he starts visiting the garden?",
+    "o": [
+     "He gets stronger and learns to walk",
+     "He learns to ride a horse",
+     "He becomes sleepy",
+     "He leaves for school"
     ],
     "a": 0
    }
@@ -632,54 +632,54 @@
   "author": "Roald Dahl",
   "questions": [
    {
-    "q": "What is Danny's primary method of earning money at the beginning of the story?",
+    "q": "Where do Danny and his father live?",
     "o": [
-     "Working as a stablehand",
-     "Mowing lawns",
-     "Selling lemonade",
-     "Delivering newspapers"
+     "In a flat in London",
+     "In a big castle",
+     "In a houseboat",
+     "In an old caravan behind a petrol station"
+    ],
+    "a": 3
+   },
+   {
+    "q": "What is Danny's father's secret hobby?",
+    "o": [
+     "Collecting stamps",
+     "Painting",
+     "Flying planes",
+     "Poaching pheasants"
+    ],
+    "a": 3
+   },
+   {
+    "q": "What does Danny's father do for a living?",
+    "o": [
+     "He is a farmer",
+     "He runs a garage and petrol station",
+     "He is a teacher",
+     "He is a doctor"
+    ],
+    "a": 1
+   },
+   {
+    "q": "What do Danny and his father put in the raisins to catch the pheasants?",
+    "o": [
+     "Sleeping pills",
+     "Glue",
+     "Salt",
+     "Poison"
     ],
     "a": 0
    },
    {
-    "q": "What is the reason for Danny's initial conflict with his father?",
+    "q": "Whose woods are the pheasants in?",
     "o": [
-     "Disagreement over the care of the horse",
-     "Disagreement about family finances",
-     "Disagreement about school",
-     "Disagreement over chores"
+     "Mr Victor Hazell's",
+     "Mr Boggis's",
+     "Mr Wonka's",
+     "Mr Twit's"
     ],
     "a": 0
-   },
-   {
-    "q": "What ultimately leads to Mr. Chuffs death?",
-    "o": [
-     "A riding accident",
-     "A fall from the horse",
-     "Poisoning",
-     "A heart attack"
-    ],
-    "a": 1
-   },
-   {
-    "q": "What does Danny use to win the county fair prize?",
-    "o": [
-     "A pie",
-     "The horse, 'Scrapper'",
-     "A pumpkin",
-     "A ribbon"
-    ],
-    "a": 1
-   },
-   {
-    "q": "What does Danny do after winning the prize money?",
-    "o": [
-     "He uses it to invest in the farm",
-     "He uses it to buy his father a new pair of boots",
-     "He uses it to pay off debts",
-     "He uses it to buy a new horse"
-    ],
-    "a": 1
    }
   ]
  },
@@ -689,54 +689,54 @@
   "author": "Joanne K. Rowling",
   "questions": [
    {
-    "q": "What is the primary reason for Harry's expulsion from Hogwarts in 'Order of the Phoenix'?",
+    "q": "Who is the new Defence Against the Dark Arts teacher from the Ministry who is so cruel?",
     "o": [
-     "He was expelled for breaking school rules.",
-     "He was expelled for dueling a teacher.",
-     "He was expelled for underage underage magic.",
-     "He was expelled for failing his O.W.L.s."
-    ],
-    "a": 1
-   },
-   {
-    "q": "What is the significance of the Department of Mysteries?",
-    "o": [
-     "It is a secure location for the Ministry of Magic's records.",
-     "It is a research facility for magical theory.",
-     "It houses powerful and dangerous magical artifacts.",
-     "It is a training school for Aurors."
+     "Minerva McGonagall",
+     "Gilderoy Lockhart",
+     "Dolores Umbridge",
+     "Severus Snape"
     ],
     "a": 2
    },
    {
-    "q": "Which of the following best describes Voldemort's strategy in 'Order of the Phoenix'?",
+    "q": "What is the name of the secret group Harry teaches to defend themselves?",
     "o": [
-     "He seeks to rebuild the Death Eaters' ranks.",
-     "He attempts to directly assassinate Harry Potter.",
-     "He attempts to destabilize the Ministry of Magic.",
-     "He focuses solely on destroying Hogwarts."
+     "The Order of the Phoenix",
+     "The Death Eaters",
+     "Dumbledore's Army",
+     "The Marauders"
     ],
     "a": 2
    },
    {
-    "q": "What is the purpose of the 'Phoenix Vector'?",
+    "q": "Where do Harry and his friends go to rescue Sirius?",
     "o": [
-     "It is a method for detecting dark magic.",
-     "It is a device used to locate and track Horcruxes.",
-     "It is a communication device for the Order of the Phoenix.",
-     "It is a magical weapon designed to kill Voldemort."
+     "Azkaban",
+     "The Forbidden Forest",
+     "The Department of Mysteries",
+     "Godric's Hollow"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Who is killed in the Ministry battle?",
+    "o": [
+     "Remus Lupin",
+     "Sirius Black",
+     "Mad-Eye Moody",
+     "Hagrid"
     ],
     "a": 1
    },
    {
-    "q": "What ultimately happens to Sirius Black?",
+    "q": "Who kills him?",
     "o": [
-     "He is captured and imprisoned by the Ministry of Magic.",
-     "He is killed by Bellatrix Lestrange.",
-     "He escapes Hogwarts and lives in hiding.",
-     "He is rescued by Harry and Ron."
+     "Bellatrix Lestrange",
+     "Voldemort",
+     "Draco Malfoy",
+     "Lucius Malfoy"
     ],
-    "a": 1
+    "a": 0
    }
   ]
  },
@@ -746,54 +746,54 @@
   "author": "Roald Dahl",
   "questions": [
    {
-    "q": "What is Willy Wonka's primary motivation for inviting children to tour his factory?",
+    "q": "What does Charlie need to get into Willy Wonka's factory?",
     "o": [
-     "To find a deserving heir",
-     "To entertain the children",
-     "To show off his inventions",
-     "To test their manners"
-    ],
-    "a": 0
-   },
-   {
-    "q": "What causes Veruca Salt to become a problem for Charlie and Augustus?",
-    "o": [
-     "Her interest in the factory tour",
-     "Her entitlement and demanding behavior",
-     "Her kindness and generosity",
-     "Her desire to help Charlie"
+     "A silver key",
+     "A Golden Ticket",
+     "A chocolate coin",
+     "A magic ring"
     ],
     "a": 1
    },
    {
-    "q": "What ultimately happens to Violet Beaunteaubert after she eats the blueberry chocolate?",
+    "q": "What happens to Augustus Gloop?",
     "o": [
-     "She develops a chocolate allergy",
-     "She becomes a chocolate sculptor",
-     "She turns into a giant blueberry",
-     "She is immediately transported to a different dimension"
+     "He falls into the chocolate river and is sucked up a pipe",
+     "He eats too much and sleeps",
+     "He is shrunk by a television",
+     "He is turned into a blueberry"
     ],
-    "a": 2
+    "a": 0
    },
    {
-    "q": "What is the significance of the Golden Ticket?",
+    "q": "What happens to Violet Beauregarde?",
     "o": [
-     "It is a symbol of wealth",
-     "It represents good luck",
-     "It is a reward for kindness",
-     "It grants the holder access to the factory"
+     "She is shrunk",
+     "She is turned into a squirrel",
+     "She disappears",
+     "She turns into a giant blueberry"
     ],
     "a": 3
    },
    {
-    "q": "Why is Mike Teavee ultimately removed from the chocolate river?",
+    "q": "Which little workers help Willy Wonka?",
     "o": [
-     "He throws rocks into it",
-     "He is feeling unwell",
-     "He is too quiet",
-     "He is admiring the scenery"
+     "The Lilliputians",
+     "The Minions",
+     "The Wumpas",
+     "The Oompa-Loompas"
     ],
-    "a": 0
+    "a": 3
+   },
+   {
+    "q": "What does Willy Wonka give Charlie at the end?",
+    "o": [
+     "A golden egg",
+     "The whole factory",
+     "A year's supply of chocolate",
+     "A flying machine"
+    ],
+    "a": 1
    }
   ]
  },
@@ -803,54 +803,54 @@
   "author": "L Frank Baum",
   "questions": [
    {
-    "q": "What ultimately causes the Wicked Witch of the East to be destroyed?",
+    "q": "How does Dorothy get from Kansas to the Land of Oz?",
     "o": [
-     "Dorothy's house landing on her",
-     "A spell cast by Glinda",
-     "The Wizard's magic",
-     "A dragon's attack"
+     "A cyclone carries her house away",
+     "A flying carpet",
+     "A magic door in a tree",
+     "A hot air balloon"
     ],
     "a": 0
    },
    {
-    "q": "What does the Wizard of Oz primarily use to create the illusion of power?",
+    "q": "What does the Scarecrow want from the Wizard?",
     "o": [
-     "A hidden throne room",
-     "Magic spells",
-     "A large army",
-     "Mirrors and smoke"
-    ],
-    "a": 3
-   },
-   {
-    "q": "What is the primary purpose of the ruby slippers?",
-    "o": [
-     "To grant the wearer wishes",
-     "To control the weather",
-     "To protect the wearer from harm",
-     "To travel through time"
-    ],
-    "a": 0
-   },
-   {
-    "q": "What does Glinda the Good Witch initially offer Dorothy?",
-    "o": [
-     "A powerful spell",
-     "A talking animal companion",
-     "A pair of ruby slippers",
-     "A map to the Emerald City"
+     "A heart",
+     "A new home",
+     "A brain",
+     "Courage"
     ],
     "a": 2
    },
    {
-    "q": "What does Dorothy realize about herself at the end of her adventure?",
+    "q": "What does the Cowardly Lion want?",
     "o": [
-     "She needed the Wizard's help",
-     "She was a princess in disguise",
-     "She was destined to rule Oz",
-     "She always had the power to return home"
+     "Courage",
+     "A heart",
+     "A crown",
+     "A brain"
     ],
-    "a": 3
+    "a": 0
+   },
+   {
+    "q": "What melts the Wicked Witch of the West?",
+    "o": [
+     "Water",
+     "Sunlight",
+     "Fire",
+     "Snow"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Who is the Wizard really?",
+    "o": [
+     "A king",
+     "A magic scarecrow",
+     "An ordinary man who is a fake",
+     "A wicked witch"
+    ],
+    "a": 2
    }
   ]
  },
@@ -860,54 +860,54 @@
   "author": "L. Frank Baum",
   "questions": [
    {
-    "q": "What ultimately caused the Wicked Witch of the East to be destroyed?",
+    "q": "How does Dorothy get from Kansas to the Land of Oz?",
     "o": [
-     "A courageous act by the Scarecrow.",
-     "A flying house with Dorothy and her companions.",
-     "A sudden storm and flooding.",
-     "A spell cast by the Wicked Witch of the West."
-    ],
-    "a": 1
-   },
-   {
-    "q": "What was the primary goal of the Wizard of Oz?",
-    "o": [
-     "To eradicate all evil in Oz.",
-     "To help Dorothy return home immediately.",
-     "To maintain his illusion of power.",
-     "To establish a benevolent kingdom."
-    ],
-    "a": 2
-   },
-   {
-    "q": "What did Dorothy receive from the Good Witch of the North?",
-    "o": [
-     "A powerful sword to defeat the Wicked Witch.",
-     "A map leading to the Emerald City.",
-     "A magic potion to grant wishes.",
-     "A pair of silver shoes."
+     "A flying carpet",
+     "A hot air balloon",
+     "A magic door in a tree",
+     "A cyclone carries her house away"
     ],
     "a": 3
    },
    {
-    "q": "What was the Scarecrow's greatest desire?",
+    "q": "What does the Scarecrow want from the Wizard?",
     "o": [
-     "To have a handsome prince.",
-     "To have a heart.",
-     "To have courage.",
-     "To have a brain."
+     "A heart",
+     "A brain",
+     "Courage",
+     "A new home"
+    ],
+    "a": 1
+   },
+   {
+    "q": "What does the Cowardly Lion want?",
+    "o": [
+     "A crown",
+     "A brain",
+     "A heart",
+     "Courage"
     ],
     "a": 3
    },
    {
-    "q": "How did the Tin Woodman ultimately gain a heart?",
+    "q": "What melts the Wicked Witch of the West?",
     "o": [
-     "Through a sacrifice of his tin body.",
-     "Through Dorothy's kindness and compassion.",
-     "Through a potion given by the Good Witch.",
-     "Through a magical spell from the Wizard."
+     "Sunlight",
+     "Snow",
+     "Fire",
+     "Water"
     ],
-    "a": 1
+    "a": 3
+   },
+   {
+    "q": "Who is the Wizard really?",
+    "o": [
+     "An ordinary man who is a fake",
+     "A wicked witch",
+     "A magic scarecrow",
+     "A king"
+    ],
+    "a": 0
    }
   ]
  },
@@ -917,54 +917,54 @@
   "author": "Roald Dahl",
   "questions": [
    {
-    "q": "What is the primary reason the Twits are so unpleasant?",
+    "q": "What do Mr and Mrs Twit love doing to each other?",
     "o": [
-     "They are trying to be kind.",
-     "They are lonely and bored.",
-     "They are greedy and cruel.",
-     "They are simply misunderstood."
+     "Singing",
+     "Sharing food",
+     "Telling stories",
+     "Playing nasty tricks"
+    ],
+    "a": 3
+   },
+   {
+    "q": "What does Mr Twit have in his beard?",
+    "o": [
+     "Beads",
+     "Birds",
+     "Old bits of food",
+     "Bugs only"
     ],
     "a": 2
    },
    {
-    "q": "What does the boy, George, and the girl, Jane, plan to do with the Twits' money?",
+    "q": "What does Mr Twit put in Mrs Twit's bed?",
     "o": [
-     "Donate it to charity.",
-     "Invest in a new house.",
-     "Send it to the zoo.",
-     "Use it to buy themselves toys."
+     "A fish",
+     "A hedgehog",
+     "A bucket of water",
+     "A frog"
     ],
-    "a": 2
+    "a": 3
    },
    {
-    "q": "How do the Twits attempt to stop George and Jane from leaving?",
+    "q": "Who are the Muggle-Wumps?",
     "o": [
-     "They tie them up with rope.",
-     "They trap them in the attic.",
-     "They hide all the exits.",
-     "They force them to eat a special potion."
-    ],
-    "a": 1
-   },
-   {
-    "q": "What unusual method does the Twits use to try and make George and Jane behave?",
-    "o": [
-     "They put them in a washing machine.",
-     "They force them to do chores.",
-     "They give them a stern lecture.",
-     "They make them wear silly hats."
+     "A family of monkeys the Twits keep in a cage",
+     "The Twits' children",
+     "Garden gnomes",
+     "Two giants"
     ],
     "a": 0
    },
    {
-    "q": "What ultimately happens to the Twits?",
+    "q": "What do the monkeys and the Roly-Poly Bird use to trap the Twits?",
     "o": [
-     "They are arrested by the police.",
-     "They run away to a tropical island.",
-     "They are eaten by the monkeys.",
-     "They are covered in custard."
+     "A net",
+     "Glue",
+     "Rope",
+     "Snow"
     ],
-    "a": 3
+    "a": 1
    }
   ]
  },
@@ -974,54 +974,54 @@
   "author": "Joanne K. Rowling",
   "questions": [
    {
-    "q": "What is the primary reason for Harry's initial disqualification from the Triwizard Tournament?",
+    "q": "What is the name of the competition held at Hogwarts?",
     "o": [
-     "He was drawn by Voldemort.",
-     "He accidentally activated the protective charms.",
-     "He was deemed too dangerous by the Ministry.",
-     "He was deliberately sabotaged by Draco Malfoy."
+     "The House Cup",
+     "The Quidditch World Cup",
+     "The Triwizard Tournament",
+     "The Wizarding Games"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Whose name comes out of the Goblet of Fire as a surprise fourth champion?",
+    "o": [
+     "Neville Longbottom",
+     "Draco Malfoy",
+     "Harry Potter",
+     "Ron Weasley"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Which dragon does Harry face in the first task?",
+    "o": [
+     "The Hungarian Horntail",
+     "The Norwegian Ridgeback",
+     "The Chinese Fireball",
+     "The Welsh Green"
     ],
     "a": 0
    },
    {
-    "q": "What significant event occurs at the graveyard in Little Hangleton?",
+    "q": "Who is killed in the graveyard?",
     "o": [
-     "Hermione discovers a powerful magical artifact.",
-     "Voldemort returns to a corporeal form.",
-     "Harry defeats Voldemort in a duel.",
-     "Ron reveals a hidden prophecy."
+     "Barty Crouch Sr",
+     "Viktor Krum",
+     "Cedric Diggory",
+     "Fleur Delacour"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Who comes back to life at the end of the book?",
+    "o": [
+     "Sirius Black",
+     "Lord Voldemort",
+     "Albus Dumbledore",
+     "Cedric Diggory"
     ],
     "a": 1
-   },
-   {
-    "q": "Which creature does Harry face in the first task of the Triwizard Tournament?",
-    "o": [
-     "A Sphinx.",
-     "A griffin.",
-     "A giant squid.",
-     "A dragon."
-    ],
-    "a": 3
-   },
-   {
-    "q": "What is the significance of the graveyard scene's location?",
-    "o": [
-     "It's a place of ancient magical power.",
-     "It's where the Triwizard Tournament is held.",
-     "It's a secret meeting place for Hogwarts students.",
-     "It's the site of Voldemort's previous murder of Harry's parents."
-    ],
-    "a": 3
-   },
-   {
-    "q": "What ultimately happens to Cedric Diggory?",
-    "o": [
-     "He is killed during the final task.",
-     "He is appointed as a judge of the Triwizard Tournament.",
-     "He escapes with Harry to safety.",
-     "He becomes the new Head Boy."
-    ],
-    "a": 0
    }
   ]
  },
@@ -1031,54 +1031,54 @@
   "author": "Roald Dahl",
   "questions": [
    {
-    "q": "What is the BFG's primary job?",
+    "q": "What does 'BFG' stand for?",
     "o": [
-     "Collecting clouds",
-     "Selling stories",
+     "Beautiful Friendly Girl",
+     "Big Friendly Giant",
+     "Brave Fierce Giant",
+     "Big Funny Giant"
+    ],
+    "a": 1
+   },
+   {
+    "q": "What is the BFG's job?",
+    "o": [
+     "Catching clouds",
      "Building houses",
-     "Catching dreams"
+     "Blowing good dreams into children's bedrooms",
+     "Sailing ships"
+    ],
+    "a": 2
+   },
+   {
+    "q": "What is the name of the BFG's fizzy drink?",
+    "o": [
+     "Whizzpopper",
+     "Gobblefunk",
+     "Snozzcumber",
+     "Frobscottle"
     ],
     "a": 3
    },
    {
-    "q": "Why does Sophie initially fear the BFG?",
+    "q": "Who does Sophie ask for help against the bad giants?",
     "o": [
-     "He is a giant",
-     "He is unkind",
-     "He is strange",
-     "He is a liar"
+     "The Queen",
+     "A farmer",
+     "A teacher",
+     "The Prime Minister"
     ],
     "a": 0
    },
    {
-    "q": "What does the BFG use to make his dream-catching bottles?",
+    "q": "What does the BFG eat, because he won't eat human beans?",
     "o": [
-     "Glass",
-     "Metal",
-     "Stone",
-     "Silk"
+     "Bananas",
+     "Chocolate cake",
+     "Carrots",
+     "Snozzcumbers"
     ],
     "a": 3
-   },
-   {
-    "q": "What happens to the 'mean dreams' at the end of the book?",
-    "o": [
-     "They are given to children",
-     "They are kept by the BFG",
-     "They are sold to collectors",
-     "They are destroyed"
-    ],
-    "a": 3
-   },
-   {
-    "q": "What does the BFG call Sophie?",
-    "o": [
-     "A Dream",
-     "A Child",
-     "A Friend",
-     "A Monster"
-    ],
-    "a": 2
    }
   ]
  },
@@ -1088,54 +1088,54 @@
   "author": "Joanne K. Rowling",
   "questions": [
    {
-    "q": "What ultimately causes the attacks on the students at Hogwarts?",
+    "q": "Which house elf warns Harry not to go back to Hogwarts?",
     "o": [
-     "A group of rogue students",
-     "A basilisk",
-     "A vengeful ghost",
-     "A disgruntled professor"
+     "Kreacher",
+     "Dobby",
+     "Winky",
+     "Hokey"
     ],
     "a": 1
    },
    {
-    "q": "What object does Tom Riddle use to communicate with Ginny Weasley?",
+    "q": "What monster lives in the Chamber of Secrets?",
     "o": [
-     "A talking portrait",
-     "A magical mirror",
-     "The diary of Tom Riddle",
-     "A cursed necklace"
+     "A dragon",
+     "A troll",
+     "A basilisk",
+     "A werewolf"
     ],
     "a": 2
    },
    {
-    "q": "How does Harry finally defeat the basilisk?",
+    "q": "Whose diary does Ginny write in?",
     "o": [
-     "With the Sword of Gryffindor",
-     "By using a potion",
-     "By distracting it with a charm",
-     "With a powerful spell"
+     "Lockhart's",
+     "Hermione's",
+     "Tom Riddle's",
+     "Draco Malfoy's"
+    ],
+    "a": 2
+   },
+   {
+    "q": "What does Harry use to kill the basilisk?",
+    "o": [
+     "The Sword of Gryffindor",
+     "A Quidditch bat",
+     "A wand spell",
+     "A magic potion"
     ],
     "a": 0
    },
    {
-    "q": "What is Lucius Malfoy's primary motivation for opening the Chamber of Secrets?",
+    "q": "What language must Harry speak to open the Chamber?",
     "o": [
-     "To prove his magical superiority",
-     "To resurrect Tom Riddle",
-     "To punish Muggle-borns",
-     "To steal valuable artifacts"
+     "French",
+     "Parseltongue",
+     "Latin",
+     "Mermish"
     ],
     "a": 1
-   },
-   {
-    "q": "What happens to Ginny Weasley at the end of the book?",
-    "o": [
-     "She is saved from the basilisk's petrification",
-     "She is expelled from Hogwarts",
-     "She is permanently scarred",
-     "She becomes the new heir of Slytherin"
-    ],
-    "a": 0
    }
   ]
  },
@@ -1145,54 +1145,54 @@
   "author": "Robert McCloskey",
   "questions": [
    {
-    "q": "What is the primary reason the ducklings leave their nest?",
+    "q": "Which city is the story set in?",
     "o": [
-     "To explore the world",
-     "To join other ducks",
-     "To find food",
-     "To return home"
-    ],
-    "a": 0
-   },
-   {
-    "q": "What does Mr. and Mrs. Mallard do to help the ducklings?",
-    "o": [
-     "They build a boat",
-     "They build a fence",
-     "They build a nest",
-     "They build a bridge"
-    ],
-    "a": 0
-   },
-   {
-    "q": "What does Donald the duckling do that causes a problem?",
-    "o": [
-     "He wanders into the city",
-     "He falls asleep",
-     "He swims too far",
-     "He gets lost in the woods"
-    ],
-    "a": 0
-   },
-   {
-    "q": "What does the little duckling, Daisy, do that is particularly charming?",
-    "o": [
-     "She sings a song",
-     "She wears a hat",
-     "She chases butterflies",
-     "She builds a tower"
+     "London",
+     "Boston",
+     "Chicago",
+     "New York"
     ],
     "a": 1
    },
    {
-    "q": "Where do the Mallards ultimately find the ducklings?",
+    "q": "Which animals are looking for a safe place to live?",
     "o": [
-     "In a tree",
-     "In a field",
-     "In a pond",
-     "On a park bench"
+     "Mr and Mrs Mallard, who are ducks",
+     "Two geese",
+     "A pair of swans",
+     "A family of rabbits"
+    ],
+    "a": 0
+   },
+   {
+    "q": "How many ducklings do the Mallards have?",
+    "o": [
+     "Ten",
+     "Six",
+     "Four",
+     "Eight"
     ],
     "a": 3
+   },
+   {
+    "q": "Who helps the ducklings cross the road?",
+    "o": [
+     "A taxi driver",
+     "A swan boat captain",
+     "A friendly policeman called Michael",
+     "A shopkeeper"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Where do the Mallards finally settle?",
+    "o": [
+     "In a big pond at the zoo",
+     "On an island in the Charles River",
+     "In a park fountain",
+     "On the roof of a shop"
+    ],
+    "a": 1
    }
   ]
  },
@@ -1202,54 +1202,54 @@
   "author": "Roald Dahl",
   "questions": [
    {
-    "q": "What is the primary reason Miss Trunchbull becomes obsessed with Matilda Wormwood?",
+    "q": "What does Matilda love to do?",
     "o": [
-     "Her belief that Matilda is a demonic child.",
-     "Her desire to prove her authority to the headmaster.",
-     "Her jealousy of Matilda's intelligence and defiance",
-     "Her frustration with the Wormwoods' lack of respect."
+     "Watch television",
+     "Dance",
+     "Play football",
+     "Read books"
+    ],
+    "a": 3
+   },
+   {
+    "q": "Who is the cruel headmistress of Crunchem Hall?",
+    "o": [
+     "Mrs Wormwood",
+     "Mrs Phelps",
+     "Miss Trunchbull",
+     "Miss Honey"
     ],
     "a": 2
    },
    {
-    "q": "What does Matilda use to communicate with her father and mother?",
+    "q": "What is the name of Matilda's kind teacher?",
     "o": [
-     "A diary.",
-     "A television",
-     "A telephone.",
-     "A computer."
-    ],
-    "a": 1
-   },
-   {
-    "q": "What does Matilda ultimately do to Miss Trunchbull during the school performance?",
-    "o": [
-     "She locks Miss Trunchbull in a cupboard.",
-     "She uses her telekinesis to make Miss Trunchbull fall through the stage.",
-     "She forces Miss Trunchbull to apologize.",
-     "She gives Miss Trunchbull a severe beating."
-    ],
-    "a": 1
-   },
-   {
-    "q": "What happens to Mr. Wormwood's business after he is exposed?",
-    "o": [
-     "He is promoted to a higher position.",
-     "It is shut down by the police.",
-     "He is given a stern warning.",
-     "He receives a large financial reward."
-    ],
-    "a": 1
-   },
-   {
-    "q": "What does Matilda’s father ultimately do after Matilda is expelled?",
-    "o": [
-     "He attempts to enroll her in another school.",
-     "He abandons Matilda and her mother.",
-     "He moves the family to a new country.",
-     "He accepts responsibility for his actions."
+     "Miss Honey",
+     "Miss Spider",
+     "Miss Jenkins",
+     "Miss Trunchbull"
     ],
     "a": 0
+   },
+   {
+    "q": "What special power does Matilda discover?",
+    "o": [
+     "She can read thoughts",
+     "She can fly",
+     "She can move things with her mind",
+     "She can become invisible"
+    ],
+    "a": 2
+   },
+   {
+    "q": "What is the name of the school punishment cupboard?",
+    "o": [
+     "The Dungeon",
+     "The Chokey",
+     "The Tower",
+     "The Coal Hole"
+    ],
+    "a": 1
    }
   ]
  },
@@ -1259,42 +1259,42 @@
   "author": "J. K. Rowling",
   "questions": [
    {
-    "q": "What is the primary reason for Newt Scamander's journey to New York?",
+    "q": "Who is the author of the textbook 'Fantastic Beasts and Where to Find Them'?",
     "o": [
-     "To investigate a potential threat to the wizarding world.",
-     "To seek out a rare and valuable potion ingredient.",
-     "To escape a personal crisis and start a new life.",
-     "To study and document magical creatures."
-    ],
-    "a": 3
-   },
-   {
-    "q": "What is the significance of Tina Goldstein's initial expulsion from the wizarding school?",
-    "o": [
-     "She was a member of the Death Eater family.",
-     "She was falsely accused of using dark magic.",
-     "She was caught engaging in underage magic.",
-     "She failed her O.W.L. exams."
-    ],
-    "a": 1
-   },
-   {
-    "q": "What is the purpose of the Niffler's obsession with shiny objects?",
-    "o": [
-     "They are instinctively drawn to anything that glitters.",
-     "They are hoarding treasure for a secret master.",
-     "They are simply attracted to the light.",
-     "They are attempting to pay off a debt."
+     "Newt Scamander",
+     "Rubeus Hagrid",
+     "Gilderoy Lockhart",
+     "Albus Dumbledore"
     ],
     "a": 0
    },
    {
-    "q": "How does Jacob Kowalski ultimately help to resolve the conflict involving the Qilin?",
+    "q": "Which creature loves shiny things and digs for treasure?",
     "o": [
-     "He uses his ability to understand animals to calm the Qilin.",
-     "He uses his knowledge of Newt's methods to subdue the creature.",
-     "He successfully captures the Qilin and brings it back to the Ministry.",
-     "He convinces the Ministry to allow Newt to handle the situation."
+     "The Hippogriff",
+     "The Occamy",
+     "The Bowtruckle",
+     "The Niffler"
+    ],
+    "a": 3
+   },
+   {
+    "q": "What does the Ministry classification 'XXXXX' mean?",
+    "o": [
+     "Known wizard killer or impossible to train",
+     "Harmless",
+     "Dangerous but trainable",
+     "Can be domesticated"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Which tiny tree-guarding creature lives in wand-wood trees?",
+    "o": [
+     "The Bowtruckle",
+     "The Demiguise",
+     "The Pixie",
+     "The Niffler"
     ],
     "a": 0
    }
@@ -1306,52 +1306,52 @@
   "author": "Roald Dahl",
   "questions": [
    {
-    "q": "What is the primary reason Henry finds himself alone on the yacht?",
+    "q": "Which author wrote 'Going Solo'?",
     "o": [
-     "A planned adventure with his father",
-     "A mutiny by the crew",
-     "A sudden storm and the disappearance of his father",
-     "A disagreement with his mother"
+     "Roald Dahl",
+     "C. S. Lewis",
+     "Enid Blyton",
+     "J. K. Rowling"
     ],
-    "a": 2
+    "a": 0
    },
    {
-    "q": "What does Henry initially use to try and signal for help?",
+    "q": "Is 'Going Solo' a made-up story?",
     "o": [
-     "A large SOS signal in the sand",
-     "A mirror to reflect sunlight",
-     "A flare gun",
-     "A smoke signal made from driftwood"
+     "Yes, it is pure fantasy",
+     "It is a fairy tale",
+     "It is a book of poems",
+     "No, it is Roald Dahl's true story of his own life"
     ],
-    "a": 2
+    "a": 3
    },
    {
-    "q": "What does Henry eventually learn to do to survive?",
+    "q": "In which continent does Dahl start his first job abroad?",
     "o": [
-     "Growing his own food on the yacht",
-     "Learning to repair the yacht's engine",
-     "Fishing and sailing",
-     "Building a raft from salvaged wood"
+     "Africa",
+     "Asia",
+     "South America",
+     "Australia"
     ],
-    "a": 2
+    "a": 0
    },
    {
-    "q": "What is the significance of the 'Old Man' who appears on the yacht?",
+    "q": "What air force does Dahl train to fly for in the war?",
     "o": [
-     "He is a stowaway seeking refuge",
-     "He is a pirate searching for treasure",
-     "He is a seasoned sailor who teaches Henry valuable skills",
-     "He is a representative of a rescue organization"
+     "The Royal Air Force",
+     "The French Air Force",
+     "The US Air Force",
+     "The Luftwaffe"
     ],
-    "a": 2
+    "a": 0
    },
    {
-    "q": "How does Henry ultimately return to civilization?",
+    "q": "What happens to his plane in the desert?",
     "o": [
-     "He is rescued by a passing freighter",
-     "He sails back to England with the help of the Old Man",
-     "He is found by a local fishing boat",
-     "He builds a makeshift raft and drifts ashore"
+     "It is stolen",
+     "It crashes",
+     "It gets lost in a storm and lands safely",
+     "It runs out of paint"
     ],
     "a": 1
    }
@@ -1363,54 +1363,54 @@
   "author": "Roald Dahl",
   "questions": [
    {
-    "q": "What is George's primary motivation for creating the medicines?",
+    "q": "How old is George Kranky?",
     "o": [
-     "To impress his parents.",
-     "To make his Grandad tidy his room.",
-     "To make his naughty Grandad eat his vegetables.",
-     "To get revenge on his Grandad."
+     "Five",
+     "Eight",
+     "Eleven",
+     "Fourteen"
     ],
-    "a": 2
+    "a": 1
    },
    {
-    "q": "Which of the following best describes the final effect of the last medicine?",
+    "q": "Who does George want to cure?",
     "o": [
-     "Grandad shrinks to a tiny size.",
-     "Grandad becomes invisible.",
-     "Grandad turns into a flower.",
-     "Grandad grows to an enormous size and floats away."
+     "His dog",
+     "His teacher",
+     "His father",
+     "His grumpy Grandma"
     ],
     "a": 3
    },
    {
-    "q": "What does George use to deliver the final medicine to Grandad?",
+    "q": "What does George mix his medicine from?",
     "o": [
-     "A small, empty spoon.",
-     "A small, empty bottle.",
-     "A large, empty teapot.",
-     "A large, empty shoe."
-    ],
-    "a": 2
-   },
-   {
-    "q": "How does George initially react when he discovers Grandad has eaten all the vegetables?",
-    "o": [
-     "He is extremely angry and frustrated.",
-     "He is confused and worried.",
-     "He is relieved and happy.",
-     "He is indifferent and bored."
+     "Things he finds around the house",
+     "Potions bought online",
+     "Herbs from the forest",
+     "Things from a chemist's shop"
     ],
     "a": 0
    },
    {
-    "q": "What ultimately happens to the medicines after they have lost their effect?",
+    "q": "What happens to Grandma after she drinks the medicine?",
     "o": [
-     "They dissolve completely.",
-     "They are used to make a new potion.",
-     "They explode.",
-     "They are collected by the police."
+     "She disappears at once",
+     "She turns green",
+     "She shrinks to the size of a mouse",
+     "She grows so tall she bursts through the roof"
     ],
-    "a": 2
+    "a": 3
+   },
+   {
+    "q": "What does George's father want to do with the medicine?",
+    "o": [
+     "Throw it away",
+     "Sell it to a doctor",
+     "Give it to the king",
+     "Make a lot of money from it"
+    ],
+    "a": 3
    }
   ]
  },
@@ -1420,54 +1420,54 @@
   "author": "Doyle, Arthur Conan, Sir",
   "questions": [
    {
-    "q": "What is the primary motive behind the murder of Enoch Dorrell?",
+    "q": "Where do Holmes and Watson live?",
     "o": [
-     "Revenge for a past betrayal by the Stapletons",
-     "A personal vendetta against Dorrell himself",
-     "A gambling debt",
-     "A dispute over a valuable painting"
-    ],
-    "a": 0
-   },
-   {
-    "q": "What is the nature of the initial clue Sherlock Holmes focuses on?",
-    "o": [
-     "A missing jewel from the Stapleton family",
-     "A strange stain on the carpet",
-     "A peculiar scent in the room",
-     "A coded message in the victim's diary"
+     "10 Downing Street",
+     "221B Baker Street",
+     "1 Fleet Street",
+     "7 Park Lane"
     ],
     "a": 1
    },
    {
-    "q": "What is the significance of the 'Sign of Three'?",
+    "q": "Who tells the story?",
     "o": [
-     "It's a symbol of wealth and status",
-     "It's a secret meeting place for criminals",
-     "It represents a family curse and a connection to the Stapletons",
-     "It's a reference to a historical battle"
+     "Dr John Watson",
+     "Holmes himself",
+     "Inspector Lestrade",
+     "Mrs Hudson"
+    ],
+    "a": 0
+   },
+   {
+    "q": "What word is found written in blood on the wall?",
+    "o": [
+     "Rache",
+     "Baker",
+     "Murder",
+     "Scarlet"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Who turns out to be the murderer?",
+    "o": [
+     "Stangerson",
+     "Lestrade",
+     "Jefferson Hope",
+     "Drebber"
     ],
     "a": 2
    },
    {
-    "q": "What is the profession of Mr. Ronald Morstan?",
+    "q": "What is Jefferson Hope's job in London?",
     "o": [
-     "A sailor",
-     "A merchant",
-     "A doctor",
-     "A journalist"
+     "A soldier",
+     "A baker",
+     "A cab driver",
+     "A doctor"
     ],
-    "a": 0
-   },
-   {
-    "q": "What ultimately leads Holmes to reveal the true identity of the murderer?",
-    "o": [
-     "A confession made under duress",
-     "Evidence of his involvement with the Stapleton family's past",
-     "A discovery of a hidden weapon",
-     "A witness account of the crime"
-    ],
-    "a": 1
+    "a": 2
    }
   ]
  },
@@ -1477,54 +1477,54 @@
   "author": "J. K. Rowling",
   "questions": [
    {
-    "q": "What is the primary reason Harry receives his acceptance letter to Hogwarts?",
+    "q": "Where does Harry live with his aunt and uncle?",
     "o": [
-     "He was chosen by the Ministry of Magic",
-     "He is the son of a powerful wizard",
-     "He was orphaned by a tragic accident",
-     "He is a wizard"
+     "In a castle",
+     "At Hogwarts",
+     "In a cupboard under the stairs at number four, Privet Drive",
+     "In a hut on a rock"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Who delivers Harry's Hogwarts letter and takes him to Diagon Alley?",
+    "o": [
+     "Dumbledore",
+     "Ron",
+     "Snape",
+     "Hagrid"
     ],
     "a": 3
    },
    {
-    "q": "What is the purpose of the Sorcerer's Stone?",
+    "q": "Which house is Harry sorted into?",
     "o": [
-     "To allow anyone to become a wizard",
-     "To provide unlimited magic",
-     "To create a powerful weapon",
-     "To grant immortality"
-    ],
-    "a": 3
-   },
-   {
-    "q": "Who ultimately defeats Professor Quirrell in the chamber?",
-    "o": [
-     "Hermione Granger",
-     "Ron Weasley",
-     "Albus Dumbledore",
-     "Harry Potter"
-    ],
-    "a": 3
-   },
-   {
-    "q": "What is the significance of the Mirror of Erised?",
-    "o": [
-     "It allows one to travel through time",
-     "It shows the viewer's deepest desires",
-     "It displays magical spells",
-     "It reveals the future"
+     "Hufflepuff",
+     "Gryffindor",
+     "Ravenclaw",
+     "Slytherin"
     ],
     "a": 1
    },
    {
-    "q": "What does Harry discover about his parents' deaths?",
+    "q": "What does the Philosopher's (Sorcerer's) Stone make?",
     "o": [
-     "They willingly left him",
-     "They were murdered by Lord Voldemort",
-     "They were victims of a magical curse",
-     "They died in a tragic accident"
+     "Magic wands",
+     "Flying brooms",
+     "Invisible cloaks",
+     "The Elixir of Life, which makes you immortal"
     ],
-    "a": 1
+    "a": 3
+   },
+   {
+    "q": "Who is trying to steal the stone for Voldemort?",
+    "o": [
+     "Hagrid",
+     "Neville",
+     "Professor McGonagall",
+     "Professor Quirrell"
+    ],
+    "a": 3
    }
   ]
  },
@@ -1534,52 +1534,52 @@
   "author": "Roald Dahl",
   "questions": [
    {
-    "q": "What initially motivates Charlie to pursue the elevator?",
+    "q": "What does the Great Glass Elevator do at the start of the book?",
     "o": [
-     "To become a famous inventor",
-     "To impress Mr. Mint",
-     "To help his sick mother",
-     "The promise of a reward"
+     "It breaks down",
+     "It sails across the sea",
+     "It shoots up into space",
+     "It tunnels underground"
     ],
-    "a": 3
+    "a": 2
    },
    {
-    "q": "What is the primary method used by Augustus Beaufort Dillings to track Charlie?",
+    "q": "Which alien monsters attack the elevator?",
     "o": [
-     "A tracking device",
-     "A series of coded messages",
-     "A network of informants",
-     "A team of detectives"
+     "The Vermicious Knids",
+     "The Wumpas",
+     "The Martians",
+     "The Oompa-Loompas"
     ],
     "a": 0
    },
    {
-    "q": "What ultimately happens to Mr. Mint?",
+    "q": "Which country's President is called Lyndon B. Gilligrass in the story?",
     "o": [
-     "He escapes and disappears",
-     "He is pushed into the elevator",
-     "He dies of a heart attack",
-     "He is arrested for fraud"
+     "France",
+     "Australia",
+     "The United States",
+     "The United Kingdom"
     ],
-    "a": 1
+    "a": 2
    },
    {
-    "q": "What is the name of the inventor who initially designs the Great Glass Elevator?",
+    "q": "What is Wonka-Vite?",
     "o": [
-     "Professor Pendergast",
-     "Augustus Beaufort Dillings",
-     "Mr. Mint",
-     "Charlie Gordon"
+     "A rocket fuel",
+     "A kind of chocolate",
+     "A medicine that makes people younger",
+     "A magic paint"
     ],
-    "a": 1
+    "a": 2
    },
    {
-    "q": "How does Charlie ultimately achieve his goal of receiving the reward?",
+    "q": "How many grandparents does Charlie live with?",
     "o": [
-     "By manipulating the elevator's controls",
-     "By revealing Dillings's scheme to the police",
-     "By finding a hidden stash of money",
-     "By convincing Dillings to change his mind"
+     "Four",
+     "Six",
+     "One",
+     "Two"
     ],
     "a": 0
    }
@@ -1591,54 +1591,54 @@
   "author": "Roald Dahl",
   "questions": [
    {
-    "q": "What is the primary reason Glorious Wilhelmina wants to eradicate all children?",
+    "q": "Who is the boy's guardian after his parents die?",
     "o": [
-     "To establish a new world order based on her ideals.",
-     "To punish the children for their disobedience.",
-     "To eliminate competition for resources.",
-     "To create a world of adults who will appreciate her genius."
-    ],
-    "a": 3
-   },
-   {
-    "q": "What crucial item does Luke discover that allows him to defeat the witches?",
-    "o": [
-     "A lollipop",
-     "A magic wand",
-     "A spell book",
-     "A potion of invisibility"
+     "His Norwegian grandmother",
+     "His uncle",
+     "His aunt",
+     "A friend"
     ],
     "a": 0
    },
    {
-    "q": "What is the name of the boy who accompanies Luke on his adventure?",
+    "q": "What do witches hate most?",
     "o": [
-     "Charlie",
-     "Ben",
-     "George",
-     "Simon"
+     "Children",
+     "Mice",
+     "Dogs",
+     "Sunlight"
     ],
     "a": 0
    },
    {
-    "q": "Where does the story primarily take place?",
+    "q": "Who is the leader of all the witches?",
     "o": [
-     "A dark forest",
-     "A seaside hotel",
-     "A bustling city",
-     "A remote island"
+     "Miss Trunchbull",
+     "The White Witch",
+     "The Grand High Witch",
+     "Mrs Jenkins"
+    ],
+    "a": 2
+   },
+   {
+    "q": "What does the boy get turned into?",
+    "o": [
+     "A cat",
+     "A mouse",
+     "A rat",
+     "A frog"
     ],
     "a": 1
    },
    {
-    "q": "What ultimately happens to the Grand High Witch?",
+    "q": "What does the boy's plan do to the witches in the end?",
     "o": [
-     "She is imprisoned indefinitely",
-     "She is burned to ashes",
-     "She escapes to another dimension",
-     "She transforms into a harmless cat"
+     "Makes them harmless friends",
+     "Turns them to stone",
+     "Turns them all into mice",
+     "Makes them vanish"
     ],
-    "a": 1
+    "a": 2
    }
   ]
  },
@@ -1648,54 +1648,54 @@
   "author": "Joanne K. Rowling",
   "questions": [
    {
-    "q": "What is the primary reason for Dumbledore's decision to send Harry, Ron, and Hermione to the Department of Mysteries?",
+    "q": "Who gives Harry private lessons that show Voldemort's past?",
     "o": [
-     "To apprehend Draco Malfoy for his involvement in dark magic.",
-     "To uncover information about the origins of Horcruxes.",
-     "To investigate the mysterious deaths of the Unspeakables.",
-     "To retrieve the prophecy regarding Voldemort's downfall."
-    ],
-    "a": 2
-   },
-   {
-    "q": "What crucial piece of information does Harry learn from Dumbledore's memories regarding Voldemort's past?",
-    "o": [
-     "Voldemort's birth name was Tom Riddle.",
-     "Voldemort's mother was a powerful witch.",
-     "Voldemort's father was a Muggle businessman.",
-     "Voldemort was born in a small village in Scotland."
-    ],
-    "a": 0
-   },
-   {
-    "q": "What is the significance of the potion Snape teaches Harry in his Potions class?",
-    "o": [
-     "It is a Draught of Living Death.",
-     "It is a potion that allows the drinker to communicate with ghosts.",
-     "It is a potion that grants the drinker invisibility.",
-     "It is a potion that heals severe injuries instantly."
-    ],
-    "a": 0
-   },
-   {
-    "q": "How does Draco Malfoy ultimately die?",
-    "o": [
-     "He is killed by a rogue Horcrux.",
-     "He is killed by a Killing Curse cast by Dumbledore.",
-     "He is killed in a duel with Harry Potter.",
-     "He is killed during a battle at Hogwarts."
+     "Severus Snape",
+     "Albus Dumbledore",
+     "Professor Slughorn",
+     "Hagrid"
     ],
     "a": 1
    },
    {
-    "q": "What is the purpose of the final memory Dumbledore shows Harry?",
+    "q": "Who is the Half-Blood Prince?",
     "o": [
-     "It shows Harry's parents' wedding day.",
-     "It explains the origins of the Dark Arts.",
-     "It reveals the location of a hidden treasure.",
-     "It reveals Voldemort's true identity and the creation of his Horcruxes."
+     "Harry Potter",
+     "Severus Snape",
+     "Draco Malfoy",
+     "Sirius Black"
     ],
-    "a": 3
+    "a": 1
+   },
+   {
+    "q": "What are the objects Voldemort used to hide parts of his soul called?",
+    "o": [
+     "Portkeys",
+     "Horcruxes",
+     "Remembralls",
+     "Hallows"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Who kills Dumbledore?",
+    "o": [
+     "Fenrir Greyback",
+     "Severus Snape",
+     "Bellatrix Lestrange",
+     "Draco Malfoy"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Where does Dumbledore die?",
+    "o": [
+     "In the Forbidden Forest",
+     "At the top of the Astronomy Tower",
+     "In the Chamber of Secrets",
+     "At the Ministry of Magic"
+    ],
+    "a": 1
    }
   ]
  },
@@ -1705,54 +1705,54 @@
   "author": "J. K. Rowling",
   "questions": [
    {
-    "q": "What is the primary purpose of Harry's journey to Gringotts in 'Deathly Hallows'?",
+    "q": "What are the three Deathly Hallows?",
     "o": [
-     "To retrieve the lost Horcruxes",
-     "To seek refuge from Voldemort's forces.",
-     "To exchange a valuable family heirloom.",
-     "To collect rare magical ingredients."
+     "The Marauder's Map, the Wand and the Ring",
+     "The Goblet, the Diary and the Ring",
+     "The Sword, the Cup and the Locket",
+     "The Elder Wand, the Resurrection Stone and the Cloak of Invisibility"
+    ],
+    "a": 3
+   },
+   {
+    "q": "Who finally kills Nagini, Voldemort's snake?",
+    "o": [
+     "Neville Longbottom",
+     "Harry Potter",
+     "Ron Weasley",
+     "Hermione Granger"
     ],
     "a": 0
    },
    {
-    "q": "What is the significance of the Mirror of Erised?",
+    "q": "Which house-elf dies helping Harry escape from Malfoy Manor?",
     "o": [
-     "It protects against dark magic.",
-     "It allows one to travel through time.",
-     "It shows the viewer's deepest desires",
-     "It reveals the future."
-    ],
-    "a": 2
-   },
-   {
-    "q": "Which of the following best describes Dobby's ultimate sacrifice?",
-    "o": [
-     "He successfully destroys Voldemort.",
-     "He secures a powerful magical artifact.",
-     "He dies protecting Harry and his friends",
-     "He escapes from Azkaban prison."
-    ],
-    "a": 2
-   },
-   {
-    "q": "What is the function of the Resurrection Stone?",
-    "o": [
-     "It can conjure objects from thin air.",
-     "It allows the user to communicate with the dead",
-     "It can heal any injury.",
-     "It grants immortality."
+     "Kreacher",
+     "Dobby",
+     "Hokey",
+     "Winky"
     ],
     "a": 1
    },
    {
-    "q": "What is the final outcome of the Battle of Hogwarts?",
+    "q": "Who does Harry find out was protecting him all along?",
     "o": [
-     "A new magical institution is established.",
-     "The wizarding world enters a period of peace and prosperity.",
-     "Harry defeats Voldemort in a duel.",
-     "Voldemort is defeated and Harry is crowned Master of Wizards"
+     "Bellatrix Lestrange",
+     "Severus Snape",
+     "Lucius Malfoy",
+     "Draco Malfoy"
     ],
-    "a": 3
+    "a": 1
+   },
+   {
+    "q": "What is the name of the final battle where Voldemort is defeated?",
+    "o": [
+     "The Battle of Hogwarts",
+     "The Battle of Azkaban",
+     "The Battle of the Ministry",
+     "The Battle of Godric's Hollow"
+    ],
+    "a": 0
    }
   ]
  },
@@ -1762,52 +1762,3913 @@
   "author": "L. M. Montgomery",
   "questions": [
    {
-    "q": "What is the primary reason Matthew Cuthbert initially brings Anne Shirley to Green Gables?",
+    "q": "Where does Anne Shirley end up living?",
     "o": [
-     "To provide companionship for Diana",
-     "To fulfill his late brother's wishes",
-     "To escape his own loneliness",
-     "To help him manage the farm"
+     "An orphanage in Nova Scotia",
+     "Sunnybrook Farm in Kansas",
+     "A city in England",
+     "Green Gables, on Prince Edward Island"
     ],
     "a": 3
    },
    {
-    "q": "What significant event leads to Anne's initial feelings of isolation and sadness?",
+    "q": "Who did Matthew and Marilla Cuthbert want to adopt?",
     "o": [
-     "Her difficulties learning to read",
-     "Her disappointment at not being invited to the Kingston picnic",
-     "Her struggles with housework",
-     "Her argument with Gilbert Blythe"
+     "A pair of twins",
+     "A baby girl",
+     "A cook",
+     "A boy, to help on the farm"
+    ],
+    "a": 3
+   },
+   {
+    "q": "What colour is Anne's hair?",
+    "o": [
+     "Red",
+     "Black",
+     "Blonde",
+     "Brown"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Who does Anne break her slate over for calling her 'Carrots'?",
+    "o": [
+     "Matthew Cuthbert",
+     "Gilbert Blythe",
+     "Diana Barry",
+     "Mr Phillips"
     ],
     "a": 1
    },
    {
-    "q": "What does Anne create to earn money and gain recognition for her artistic talent?",
+    "q": "Who is Anne's best friend, her 'bosom friend'?",
     "o": [
-     "A collection of poems about nature",
-     "A series of intricate tapestries",
-     "A collection of watercolors depicting Green Gables and its surroundings",
-     "A detailed map of Avonlea"
+     "Josie Pye",
+     "Ruby Gillis",
+     "Jane Andrews",
+     "Diana Barry"
+    ],
+    "a": 3
+   }
+  ]
+ },
+ {
+  "isbn": "0007363664",
+  "title": "The Lion, the Witch and the Wardrobe (The Chronicles of Narnia)",
+  "author": "C S Lewis",
+  "questions": [
+   {
+    "q": "What do the four children find in the Professor's house?",
+    "o": [
+     "A magic mirror",
+     "A hidden staircase",
+     "A secret garden",
+     "A wardrobe that leads to Narnia"
+    ],
+    "a": 3
+   },
+   {
+    "q": "Which child is tempted by the White Witch's Turkish Delight?",
+    "o": [
+     "Lucy",
+     "Edmund",
+     "Susan",
+     "Peter"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Who is the first person Lucy meets in Narnia?",
+    "o": [
+     "The White Witch",
+     "A beaver",
+     "A faun called Mr Tumnus",
+     "Aslan"
     ],
     "a": 2
    },
    {
-    "q": "How does Anne ultimately resolve her rivalry with Gilbert Blythe?",
+    "q": "What is it always in Narnia under the White Witch?",
     "o": [
-     "She publicly humiliates him",
-     "They become friends and classmates",
-     "He transfers to another school",
-     "They continue to compete fiercely"
+     "Winter, but never Christmas",
+     "Spring",
+     "Autumn",
+     "Summer"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Who sacrifices himself at the Stone Table?",
+    "o": [
+     "Edmund",
+     "Aslan",
+     "Peter",
+     "Mr Tumnus"
+    ],
+    "a": 1
+   }
+  ]
+ },
+ {
+  "isbn": "0007363672",
+  "title": "Prince Caspian",
+  "author": "C.S. Lewis C. S. Lewis",
+  "questions": [
+   {
+    "q": "Who is the young prince the Pevensies help in this book?",
+    "o": [
+     "Tirian",
+     "Rilian",
+     "Cor",
+     "Caspian"
+    ],
+    "a": 3
+   },
+   {
+    "q": "Who is King Miraz to Caspian?",
+    "o": [
+     "His older brother",
+     "His uncle, who stole the throne",
+     "His father",
+     "His tutor"
     ],
     "a": 1
    },
    {
-    "q": "What is the significance of the 'secret' Anne discovers about her parents' past?",
+    "q": "Where are the Pevensies pulled into Narnia from this time?",
     "o": [
-     "That Matthew was a wealthy landowner",
-     "That Matthew's brother, John, was a successful businessman",
-     "That Matthew was a farmer before his brother's death",
-     "That Matthew was a soldier in the Crimean War"
+     "A wardrobe",
+     "A railway station",
+     "A museum",
+     "A school"
+    ],
+    "a": 1
+   },
+   {
+    "q": "What does Caspian blow to call for help?",
+    "o": [
+     "A conch shell",
+     "A magic horn",
+     "A silver whistle",
+     "A golden bell"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Which brave talking mouse fights on Caspian's side?",
+    "o": [
+     "Reepicheep",
+     "Mr Tumnus",
+     "Puddleglum",
+     "Trumpkin"
+    ],
+    "a": 0
+   }
+  ]
+ },
+ {
+  "isbn": "0007363788",
+  "title": "The Horse and His Boy (The Chronicles of Narnia)",
+  "author": "C S Lewis",
+  "questions": [
+   {
+    "q": "Which country does Shasta run away from?",
+    "o": [
+     "Calormen",
+     "Archenland",
+     "Telmar",
+     "Narnia"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Who is Bree?",
+    "o": [
+     "A lion",
+     "A talking horse",
+     "A dwarf",
+     "A king"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Why does Aravis run away?",
+    "o": [
+     "To visit Narnia",
+     "To find treasure",
+     "To join the army",
+     "To avoid being forced into a marriage"
+    ],
+    "a": 3
+   },
+   {
+    "q": "Who does Shasta turn out to be?",
+    "o": [
+     "King Lune's servant",
+     "Prince Cor of Archenland",
+     "A prince of Calormen",
+     "Aslan's cousin"
+    ],
+    "a": 1
+   },
+   {
+    "q": "What does Aslan turn Prince Rabadash into?",
+    "o": [
+     "A lion",
+     "A donkey",
+     "A statue",
+     "A frog"
+    ],
+    "a": 1
+   }
+  ]
+ },
+ {
+  "isbn": "0007363796",
+  "title": "The Magician's Nephew",
+  "author": "C. S. Lewis",
+  "questions": [
+   {
+    "q": "Which two children are the main characters?",
+    "o": [
+     "Edmund and Lucy",
+     "Peter and Susan",
+     "Eustace and Jill",
+     "Digory and Polly"
+    ],
+    "a": 3
+   },
+   {
+    "q": "What do Uncle Andrew's magic rings do?",
+    "o": [
+     "Send people to other worlds",
+     "Make people invisible",
+     "Turn people to stone",
+     "Grant wishes"
+    ],
+    "a": 0
+   },
+   {
+    "q": "What is the name of the dead world where they wake the Witch?",
+    "o": [
+     "Telmar",
+     "Charn",
+     "Archenland",
+     "Calormen"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Who sings Narnia into being?",
+    "o": [
+     "Aslan",
+     "Jadis",
+     "Uncle Andrew",
+     "Frank the cabbie"
+    ],
+    "a": 0
+   },
+   {
+    "q": "What is the wardrobe in the first book made from?",
+    "o": [
+     "Silver from the Wood between the Worlds",
+     "Timber from a ship",
+     "The wood of a tree grown from a Narnian apple",
+     "Oak from Charn"
+    ],
+    "a": 2
+   }
+  ]
+ },
+ {
+  "isbn": "000736377X",
+  "title": "The Silver Chair (The Chronicles of Narnia) [Paperback] [Jan 01, 2007] C S Lewis",
+  "author": "C S Lewis",
+  "questions": [
+   {
+    "q": "Which two children go on this adventure?",
+    "o": [
+     "Digory and Polly",
+     "Edmund and Lucy",
+     "Eustace Scrubb and Jill Pole",
+     "Peter and Susan"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Who are they sent to rescue?",
+    "o": [
+     "Aslan",
+     "King Caspian",
+     "Prince Cor",
+     "Prince Rilian"
+    ],
+    "a": 3
+   },
+   {
+    "q": "What is the name of the Marsh-wiggle who guides them?",
+    "o": [
+     "Tumnus",
+     "Reepicheep",
+     "Puddleglum",
+     "Trumpkin"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Who holds Rilian captive?",
+    "o": [
+     "The Lady of the Green Kirtle",
+     "Tash",
+     "The White Witch",
+     "Miraz"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Where is Rilian found?",
+    "o": [
+     "In Calormen",
+     "On Dragon Island",
+     "In the underground land of Underland",
+     "On a lonely island"
+    ],
+    "a": 2
+   }
+  ]
+ },
+ {
+  "isbn": "000736380X",
+  "title": "CHRONICLES OF NARNIA THE LAST BATTLE",
+  "author": "C. S. Lewis",
+  "questions": [
+   {
+    "q": "What kind of animal is Shift, who tricks the Narnians?",
+    "o": [
+     "An ape",
+     "A fox",
+     "A donkey",
+     "A lion"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Who does Shift dress in a lion skin to pretend he is Aslan?",
+    "o": [
+     "Puzzle the donkey",
+     "A badger",
+     "King Tirian",
+     "A dwarf"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Who is the last King of Narnia?",
+    "o": [
+     "Peter",
+     "Rilian",
+     "Tirian",
+     "Caspian"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Which Calormene god is mixed up with Aslan by the Narnians?",
+    "o": [
+     "Thor",
+     "Tash",
+     "Zeus",
+     "Odin"
+    ],
+    "a": 1
+   },
+   {
+    "q": "What do the heroes find at the very end?",
+    "o": [
+     "A return to England",
+     "An empty Narnia",
+     "A new war",
+     "A newer, truer Narnia beyond the old one"
+    ],
+    "a": 3
+   }
+  ]
+ },
+ {
+  "isbn": "0007363680",
+  "title": "CHRONICLES OF NARNIA THE VOYAGE OF THE DAWN TREADER",
+  "author": "C. S. Lewis",
+  "questions": [
+   {
+    "q": "What does Eustace get turned into?",
+    "o": [
+     "A dragon",
+     "A donkey",
+     "A star",
+     "A mouse"
+    ],
+    "a": 0
+   },
+   {
+    "q": "What is the name of King Caspian's ship?",
+    "o": [
+     "The Black Pearl",
+     "The Dawn Treader",
+     "The Silver Swan",
+     "The Narnia Queen"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Who are the seven lost lords Caspian sails to find?",
+    "o": [
+     "Magicians",
+     "Narnian lords who were sent away by Miraz",
+     "Seven kings of Calormen",
+     "Pirates"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Which brave mouse hopes to reach Aslan's country?",
+    "o": [
+     "Puddleglum",
+     "Reepicheep",
+     "Trufflehunter",
+     "Trumpkin"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Which odd, one-footed creatures are invisible until Lucy reads a spell?",
+    "o": [
+     "The Marsh-wiggles",
+     "The Telmarines",
+     "The Dufflepuds",
+     "The Centaurs"
+    ],
+    "a": 2
+   }
+  ]
+ },
+ {
+  "isbn": "0007440847",
+  "title": "The Hobbit: Pocket Hardback: The Classic Bestselling Fantasy Novel",
+  "author": "J. R. R. Tolkien",
+  "questions": [
+   {
+    "q": "Who asks Bilbo to join the adventure?",
+    "o": [
+     "Saruman",
+     "Thorin",
+     "Elrond",
+     "Gandalf"
+    ],
+    "a": 3
+   },
+   {
+    "q": "Who leads the thirteen dwarves?",
+    "o": [
+     "Thorin Oakenshield",
+     "Balin",
+     "Dwalin",
+     "Gimli"
+    ],
+    "a": 0
+   },
+   {
+    "q": "What does Bilbo find in Gollum's cave?",
+    "o": [
+     "A sword",
+     "A map",
+     "A golden cup",
+     "A magic ring"
+    ],
+    "a": 3
+   },
+   {
+    "q": "What is the name of the dragon?",
+    "o": [
+     "Glaurung",
+     "Smaug",
+     "Draco",
+     "Ancalagon"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Who kills the dragon with a black arrow?",
+    "o": [
+     "Thorin",
+     "Gandalf",
+     "Bard",
+     "Bilbo"
+    ],
+    "a": 2
+   }
+  ]
+ },
+ {
+  "isbn": "0008537720",
+  "title": "THE FELLOWSHIP OF THE RING (Book 1)",
+  "author": "J.R.R. Tolkien",
+  "questions": [
+   {
+    "q": "Who does Bilbo give the Ring to?",
+    "o": [
+     "Pippin",
+     "Frodo",
+     "Sam",
+     "Gandalf"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Where is the Council that decides to destroy the Ring held?",
+    "o": [
+     "Rivendell",
+     "Minas Tirith",
+     "Lothlórien",
+     "Bree"
+    ],
+    "a": 0
+   },
+   {
+    "q": "How many members are in the Fellowship?",
+    "o": [
+     "Nine",
+     "Seven",
+     "Twelve",
+     "Five"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Which creature drags Gandalf into the depths of Moria?",
+    "o": [
+     "Smaug",
+     "A troll",
+     "The Balrog",
+     "Shelob"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Which member of the Fellowship is killed trying to protect Merry and Pippin?",
+    "o": [
+     "Boromir",
+     "Legolas",
+     "Gimli",
+     "Aragorn"
+    ],
+    "a": 0
+   }
+  ]
+ },
+ {
+  "isbn": "0008537739",
+  "title": "The Two Towers: Discover Middle-earth in the Bestselling Classic Fantasy Novels before you watch 2022's Epic New Rings of Power Series: Book 2",
+  "author": "J. R. R. Tolkien",
+  "questions": [
+   {
+    "q": "What colour is Gandalf after he returns?",
+    "o": [
+     "Brown",
+     "Grey",
+     "White",
+     "Black"
+    ],
+    "a": 2
+   },
+   {
+    "q": "What is the name of Saruman's tower?",
+    "o": [
+     "Minas Tirith",
+     "Cirith Ungol",
+     "Orthanc",
+     "Barad-dûr"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Who is the king of Rohan?",
+    "o": [
+     "Aragorn",
+     "Elrond",
+     "Théoden",
+     "Denethor"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Which tree-like beings help Merry and Pippin?",
+    "o": [
+     "Ents",
+     "Orcs",
+     "Elves",
+     "Dwarves"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Who guides Frodo and Sam towards Mordor?",
+    "o": [
+     "Aragorn",
+     "Treebeard",
+     "Faramir",
+     "Gollum"
+    ],
+    "a": 3
+   }
+  ]
+ },
+ {
+  "isbn": "0008537747",
+  "title": "The Return of the King: Discover Middle-earth in the Bestselling Classic Fantasy Novels before you watch 2022's Epic New Rings of Power Series: Book 3",
+  "author": "J. R. R. Tolkien",
+  "questions": [
+   {
+    "q": "What is the great city of Gondor called?",
+    "o": [
+     "Isengard",
+     "Minas Tirith",
+     "Edoras",
+     "Rivendell"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Who becomes King of Gondor?",
+    "o": [
+     "Faramir",
+     "Aragorn",
+     "Théoden",
+     "Boromir"
+    ],
+    "a": 1
+   },
+   {
+    "q": "What finally destroys the Ring?",
+    "o": [
+     "Frodo throws it into the sea",
+     "Gandalf melts it",
+     "It falls into the fire of Mount Doom",
+     "Sam crushes it"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Who, with Merry, defeats the Witch-king?",
+    "o": [
+     "Galadriel",
+     "Legolas",
+     "Arwen",
+     "Éowyn"
+    ],
+    "a": 3
+   },
+   {
+    "q": "Where does Frodo sail to at the end?",
+    "o": [
+     "The Undying Lands, from the Grey Havens",
+     "Mordor",
+     "Rohan",
+     "The Shire"
+    ],
+    "a": 0
+   }
+  ]
+ },
+ {
+  "isbn": "0440414806",
+  "title": "Holes",
+  "author": "Louis Sachar",
+  "questions": [
+   {
+    "q": "What is the name of the camp where Stanley is sent?",
+    "o": [
+     "Camp Green Lake",
+     "Camp Greenleaf",
+     "Camp Crystal Lake",
+     "Camp Blue Water"
+    ],
+    "a": 0
+   },
+   {
+    "q": "What does Stanley have to do every day?",
+    "o": [
+     "Clean the lake",
+     "Plant trees",
+     "Dig a hole five feet deep and wide",
+     "Mop floors"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Why is Stanley sent to the camp?",
+    "o": [
+     "He ran away from school",
+     "He robbed a shop",
+     "He broke a window",
+     "He is wrongly accused of stealing a pair of shoes"
+    ],
+    "a": 3
+   },
+   {
+    "q": "Who becomes Stanley's best friend at the camp?",
+    "o": [
+     "Zero",
+     "Armpit",
+     "X-Ray",
+     "Mr Sir"
+    ],
+    "a": 0
+   },
+   {
+    "q": "What dangerous creatures live at Camp Green Lake?",
+    "o": [
+     "Rats",
+     "Scorpions",
+     "Yellow-spotted lizards",
+     "Snakes"
+    ],
+    "a": 2
+   }
+  ]
+ },
+ {
+  "isbn": "0552565970",
+  "title": "Wonder",
+  "author": "R. J. Palacio",
+  "questions": [
+   {
+    "q": "What is the name of the boy who has a different-looking face?",
+    "o": [
+     "Julian",
+     "Auggie Pullman",
+     "Jack Will",
+     "Henry"
+    ],
+    "a": 1
+   },
+   {
+    "q": "What does Auggie do for the first time in the book?",
+    "o": [
+     "Goes to space",
+     "Starts going to school",
+     "Joins a team",
+     "Gets a dog"
+    ],
+    "a": 1
+   },
+   {
+    "q": "What is the name of Auggie's older sister?",
+    "o": [
+     "Via",
+     "Daisy",
+     "Summer",
+     "Miranda"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Who is Auggie's first friend at school?",
+    "o": [
+     "Mr Tushman",
+     "Jack Will",
+     "Julian",
+     "Henry"
+    ],
+    "a": 1
+   },
+   {
+    "q": "What is the name of the school principal?",
+    "o": [
+     "Mr Traverse",
+     "Mr Pullman",
+     "Mr Browne",
+     "Mr Tushman"
+    ],
+    "a": 3
+   }
+  ]
+ },
+ {
+  "isbn": "817599357X",
+  "title": "The Little Prince",
+  "author": "Antoine De Saint-Expury",
+  "questions": [
+   {
+    "q": "Where does the pilot crash his plane?",
+    "o": [
+     "In the Pacific Ocean",
+     "In the Sahara desert",
+     "In the Amazon",
+     "In the Alps"
+    ],
+    "a": 1
+   },
+   {
+    "q": "What does the little prince ask the pilot to draw?",
+    "o": [
+     "A star",
+     "A sheep",
+     "A rose",
+     "A house"
+    ],
+    "a": 1
+   },
+   {
+    "q": "What is the name of the little prince's home?",
+    "o": [
+     "Asteroid B-612",
+     "The Moon",
+     "Venus",
+     "Mars"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Which flower does the little prince love?",
+    "o": [
+     "A rose",
+     "A lily",
+     "A tulip",
+     "A daisy"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Who teaches the prince about taming?",
+    "o": [
+     "The pilot",
+     "The king",
+     "The fox",
+     "The snake"
+    ],
+    "a": 2
+   }
+  ]
+ },
+ {
+  "isbn": "1862305277",
+  "title": "The Boy in the Striped Pyjamas",
+  "author": "John Boyne",
+  "questions": [
+   {
+    "q": "How old is Bruno?",
+    "o": [
+     "Nine",
+     "Fifteen",
+     "Twelve",
+     "Five"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Who does Bruno befriend by the fence?",
+    "o": [
+     "A boy called Shmuel",
+     "A cook called Maria",
+     "A guard called Kurt",
+     "A girl called Gretel"
+    ],
+    "a": 0
+   },
+   {
+    "q": "What does Bruno call the camp, mishearing the name?",
+    "o": [
+     "Out-With",
+     "Out-Wall",
+     "Work-With",
+     "Over-There"
+    ],
+    "a": 0
+   },
+   {
+    "q": "What is Bruno's father's job at the camp?",
+    "o": [
+     "He is a prisoner",
+     "He is a doctor",
+     "He is a teacher",
+     "He is the Commandant"
+    ],
+    "a": 3
+   },
+   {
+    "q": "What is Bruno's sister's name?",
+    "o": [
+     "Greta",
+     "Eva",
+     "Gretel",
+     "Hannah"
+    ],
+    "a": 2
+   }
+  ]
+ },
+ {
+  "isbn": "067182449X",
+  "title": "The Diary of a Young Girl",
+  "author": "Anne Frank",
+  "questions": [
+   {
+    "q": "Where do Anne Frank and her family hide?",
+    "o": [
+     "In a farm in France",
+     "In a Secret Annex in Amsterdam",
+     "In a cellar in London",
+     "In an attic in Berlin"
+    ],
+    "a": 1
+   },
+   {
+    "q": "What present does Anne get for her thirteenth birthday?",
+    "o": [
+     "A radio",
+     "A camera",
+     "A bicycle",
+     "A diary"
+    ],
+    "a": 3
+   },
+   {
+    "q": "What does Anne call her diary?",
+    "o": [
+     "Miep",
+     "Margot",
+     "Kitty",
+     "Peter"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Who helps the family by bringing them food?",
+    "o": [
+     "Otto Frank",
+     "Mr Dussel",
+     "Miep Gies",
+     "Hanneli"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Who is the only member of the family who survives the war?",
+    "o": [
+     "Edith",
+     "Margot",
+     "Anne",
+     "Otto, Anne's father"
+    ],
+    "a": 3
+   }
+  ]
+ },
+ {
+  "isbn": "8172345194",
+  "title": "The Diary of a Young Girl",
+  "author": "Anne Frank",
+  "questions": [
+   {
+    "q": "Where do Anne Frank and her family hide?",
+    "o": [
+     "In a farm in France",
+     "In a cellar in London",
+     "In a Secret Annex in Amsterdam",
+     "In an attic in Berlin"
+    ],
+    "a": 2
+   },
+   {
+    "q": "What present does Anne get for her thirteenth birthday?",
+    "o": [
+     "A diary",
+     "A camera",
+     "A radio",
+     "A bicycle"
+    ],
+    "a": 0
+   },
+   {
+    "q": "What does Anne call her diary?",
+    "o": [
+     "Margot",
+     "Peter",
+     "Kitty",
+     "Miep"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Who helps the family by bringing them food?",
+    "o": [
+     "Miep Gies",
+     "Hanneli",
+     "Mr Dussel",
+     "Otto Frank"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Who is the only member of the family who survives the war?",
+    "o": [
+     "Margot",
+     "Otto, Anne's father",
+     "Anne",
+     "Edith"
+    ],
+    "a": 1
+   }
+  ]
+ },
+ {
+  "isbn": "9389432456",
+  "title": "The Wind In The Willows",
+  "author": "Kenneth Grahame",
+  "questions": [
+   {
+    "q": "Which animal loves boats and the river?",
+    "o": [
+     "Ratty, the Water Rat",
+     "Toad",
+     "Badger",
+     "Mole"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Which animal is obsessed with motor cars?",
+    "o": [
+     "Badger",
+     "Otter",
+     "Mole",
+     "Mr Toad"
+    ],
+    "a": 3
+   },
+   {
+    "q": "What is the name of Toad's grand home?",
+    "o": [
+     "Toad Hall",
+     "Mole End",
+     "Badger's Sett",
+     "River House"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Which animals take over Toad Hall?",
+    "o": [
+     "Crows",
+     "Weasels and stoats",
+     "Rats",
+     "Foxes"
+    ],
+    "a": 1
+   },
+   {
+    "q": "How does Toad escape from prison?",
+    "o": [
+     "He flies away",
+     "He tunnels out",
+     "He disguises himself as a washerwoman",
+     "He bribes a guard"
+    ],
+    "a": 2
+   }
+  ]
+ },
+ {
+  "isbn": "0812504690",
+  "title": "The Jungle Book",
+  "author": "Rudyard Kipling",
+  "questions": [
+   {
+    "q": "Who is raised by wolves in the jungle?",
+    "o": [
+     "Baloo",
+     "Kaa",
+     "Akela",
+     "Mowgli"
+    ],
+    "a": 3
+   },
+   {
+    "q": "Which animal is Bagheera?",
+    "o": [
+     "A bear",
+     "A black panther",
+     "A python",
+     "A tiger"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Who teaches Mowgli the Law of the Jungle?",
+    "o": [
+     "Tabaqui",
+     "Kaa",
+     "Shere Khan",
+     "Baloo the bear"
+    ],
+    "a": 3
+   },
+   {
+    "q": "Which tiger hunts Mowgli?",
+    "o": [
+     "Hathi",
+     "Bagheera",
+     "Shere Khan",
+     "Akela"
+    ],
+    "a": 2
+   },
+   {
+    "q": "What kind of snake is Kaa?",
+    "o": [
+     "A python",
+     "A cobra",
+     "A viper",
+     "A rattlesnake"
+    ],
+    "a": 0
+   }
+  ]
+ },
+ {
+  "isbn": "8809018168",
+  "title": "The Adventures of Pinocchio",
+  "author": "Carlo Collodi",
+  "questions": [
+   {
+    "q": "Who carves Pinocchio?",
+    "o": [
+     "The Blue Fairy",
+     "Geppetto",
+     "The Fox",
+     "Mangiafuoco"
+    ],
+    "a": 1
+   },
+   {
+    "q": "What happens to Pinocchio's nose when he lies?",
+    "o": [
+     "It turns blue",
+     "It grows longer",
+     "It falls off",
+     "It glows"
+    ],
+    "a": 1
+   },
+   {
+    "q": "What is Pinocchio made of?",
+    "o": [
+     "Clay",
+     "Iron",
+     "Wood",
+     "Straw"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Who helps Pinocchio become a real boy in the end?",
+    "o": [
+     "The Blue Fairy",
+     "The Fox",
+     "Mangiafuoco",
+     "The Cat"
+    ],
+    "a": 0
+   },
+   {
+    "q": "What do the Fox and the Cat try to do to Pinocchio?",
+    "o": [
+     "Teach him to read",
+     "Trick him out of his gold coins",
+     "Take him to school",
+     "Carry him home"
+    ],
+    "a": 1
+   }
+  ]
+ },
+ {
+  "isbn": "9386538377",
+  "title": "Image de l'editeur PETER PAN [Mar 01, 2017] Barrie, Sir J. M.",
+  "author": "J. M. Barrie",
+  "questions": [
+   {
+    "q": "What is the name of the place where Peter Pan lives?",
+    "o": [
+     "Wonderland",
+     "Oz",
+     "Neverland",
+     "Narnia"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Who are Wendy's brothers?",
+    "o": [
+     "Tom and Jerry",
+     "Jack and Jim",
+     "Peter and Paul",
+     "John and Michael"
+    ],
+    "a": 3
+   },
+   {
+    "q": "What is the name of the fairy?",
+    "o": [
+     "Fairy Joy",
+     "Pixie",
+     "Silvermist",
+     "Tinker Bell"
+    ],
+    "a": 3
+   },
+   {
+    "q": "Who is Peter Pan's enemy?",
+    "o": [
+     "Nana",
+     "Captain Hook",
+     "Mr Smee",
+     "Tiger Lily"
+    ],
+    "a": 1
+   },
+   {
+    "q": "What ate Captain Hook's hand?",
+    "o": [
+     "A crocodile",
+     "A lion",
+     "A bear",
+     "A shark"
+    ],
+    "a": 0
+   }
+  ]
+ },
+ {
+  "isbn": "0749800585",
+  "title": "Adventures of Tom Sawyer (Classic Library)",
+  "author": "Mark Twain",
+  "questions": [
+   {
+    "q": "How does Tom get his friends to whitewash the fence for him?",
+    "o": [
+     "He threatens them",
+     "He tells them Aunt Polly has already approved",
+     "He makes the job look fun",
+     "He pays them"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Who is Tom's best friend?",
+    "o": [
+     "Becky Thatcher",
+     "Huckleberry Finn",
+     "Joe Harper",
+     "Sid"
+    ],
+    "a": 1
+   },
+   {
+    "q": "What is the name of the girl Tom likes?",
+    "o": [
+     "Mary Finn",
+     "Becky Thatcher",
+     "Amy Lawrence",
+     "Polly Sawyer"
+    ],
+    "a": 1
+   },
+   {
+    "q": "What crime do Tom and Huck see in the graveyard?",
+    "o": [
+     "A murder",
+     "A fire",
+     "A kidnapping",
+     "A robbery"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Who is the villain who is found in the cave?",
+    "o": [
+     "Sid",
+     "Muff Potter",
+     "Judge Thatcher",
+     "Injun Joe"
+    ],
+    "a": 3
+   }
+  ]
+ },
+ {
+  "isbn": "1853260088",
+  "title": "Moby Dick (Wordsworth Classics)",
+  "author": "Herman Melville",
+  "questions": [
+   {
+    "q": "What is the name of the narrator?",
+    "o": [
+     "Starbuck",
+     "Ishmael",
+     "Queequeg",
+     "Ahab"
+    ],
+    "a": 1
+   },
+   {
+    "q": "What is the name of the captain?",
+    "o": [
+     "Ahab",
+     "Stubb",
+     "Starbuck",
+     "Ishmael"
+    ],
+    "a": 0
+   },
+   {
+    "q": "What is the name of the ship?",
+    "o": [
+     "The Hispaniola",
+     "The Beagle",
+     "The Pequod",
+     "The Nautilus"
+    ],
+    "a": 2
+   },
+   {
+    "q": "What does Captain Ahab chase?",
+    "o": [
+     "A sea serpent",
+     "A white whale",
+     "A pirate ship",
+     "A giant squid"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Who is the harpooner from the South Seas who becomes Ishmael's friend?",
+    "o": [
+     "Fedallah",
+     "Tashtego",
+     "Queequeg",
+     "Daggoo"
+    ],
+    "a": 2
+   }
+  ]
+ },
+ {
+  "isbn": "0099908409",
+  "title": "The Old Man and the Sea",
+  "author": "Ernest Hemingway",
+  "questions": [
+   {
+    "q": "Who is the old man?",
+    "o": [
+     "Santiago",
+     "Manolin",
+     "Joe DiMaggio",
+     "Pedrico"
+    ],
+    "a": 0
+   },
+   {
+    "q": "What does he catch?",
+    "o": [
+     "A sea turtle",
+     "A giant marlin",
+     "A whale",
+     "A shark"
+    ],
+    "a": 1
+   },
+   {
+    "q": "How many days has he gone without a fish at the start?",
+    "o": [
+     "A hundred",
+     "Twelve",
+     "Eighty-four",
+     "Thirty"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Who is the young boy who looks after him?",
+    "o": [
+     "Antonio",
+     "Joe",
+     "Pedro",
+     "Manolin"
+    ],
+    "a": 3
+   },
+   {
+    "q": "What happens to the fish on the way home?",
+    "o": [
+     "It is eaten by gulls",
+     "Sharks eat it",
+     "It is stolen by pirates",
+     "It escapes"
+    ],
+    "a": 1
+   }
+  ]
+ },
+ {
+  "isbn": "0722534124",
+  "title": "The Alchemist : A Fable About Following Your Dream",
+  "author": "Paulo Coelho",
+  "questions": [
+   {
+    "q": "What is Santiago's job at the start?",
+    "o": [
+     "A sailor",
+     "A baker",
+     "A soldier",
+     "A shepherd"
+    ],
+    "a": 3
+   },
+   {
+    "q": "Where does he dream there is a treasure?",
+    "o": [
+     "In Spain",
+     "In the Himalayas",
+     "In Greece",
+     "By the Pyramids in Egypt"
+    ],
+    "a": 3
+   },
+   {
+    "q": "What does the king Melchizedek help Santiago with?",
+    "o": [
+     "Understanding his Personal Legend",
+     "Learning to fight",
+     "Finding his sheep",
+     "Speaking Arabic"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Who does Santiago fall in love with in the desert?",
+    "o": [
+     "Zora",
+     "Fatima",
+     "Esther",
+     "Layla"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Where is the treasure actually found?",
+    "o": [
+     "In the oasis",
+     "At the Pyramids",
+     "Back in Spain, near the church",
+     "Under the desert sand"
+    ],
+    "a": 2
+   }
+  ]
+ },
+ {
+  "isbn": "0062387243",
+  "title": "Divergent (Divergent Series)",
+  "author": "Veronica Roth",
+  "questions": [
+   {
+    "q": "What is Beatrice's nickname?",
+    "o": [
+     "Bea",
+     "Bee",
+     "Trixie",
+     "Tris"
+    ],
+    "a": 3
+   },
+   {
+    "q": "Which faction does Tris choose?",
+    "o": [
+     "Candor",
+     "Erudite",
+     "Dauntless",
+     "Amity"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Which faction was Tris born into?",
+    "o": [
+     "Erudite",
+     "Candor",
+     "Abnegation",
+     "Dauntless"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Who is Tris's instructor?",
+    "o": [
+     "Max",
+     "Eric",
+     "Four",
+     "Peter"
+    ],
+    "a": 2
+   },
+   {
+    "q": "What does 'Divergent' mean in the book?",
+    "o": [
+     "A leader",
+     "Someone with no faction",
+     "Someone who is Dauntless",
+     "Someone who fits more than one faction"
+    ],
+    "a": 3
+   }
+  ]
+ },
+ {
+  "isbn": "0062024051",
+  "title": "Insurgent (Divergent Series)",
+  "author": "Veronica Roth",
+  "questions": [
+   {
+    "q": "Which faction does Tris first go to for safety?",
+    "o": [
+     "Erudite",
+     "Abnegation",
+     "Dauntless",
+     "Amity"
+    ],
+    "a": 3
+   },
+   {
+    "q": "Which faction uses truth serum?",
+    "o": [
+     "Abnegation",
+     "Amity",
+     "Candor",
+     "Dauntless"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Who is the leader of Erudite?",
+    "o": [
+     "Max",
+     "Jeanine Matthews",
+     "Eric",
+     "Marcus"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Which faction does Tris's brother Caleb join?",
+    "o": [
+     "Candor",
+     "Erudite",
+     "Amity",
+     "Dauntless"
+    ],
+    "a": 1
+   }
+  ]
+ },
+ {
+  "isbn": "0062024078",
+  "title": "Allegiant (Divergent Series)",
+  "author": "Veronica Roth",
+  "questions": [
+   {
+    "q": "What do Tris and her friends find beyond the fence?",
+    "o": [
+     "The Bureau of Genetic Welfare",
+     "A new faction",
+     "A big river",
+     "An empty city"
+    ],
+    "a": 0
+   },
+   {
+    "q": "In the outside world, what are people like Tris called?",
+    "o": [
+     "Genetically Damaged",
+     "Genetically Pure",
+     "Factionless",
+     "Divergent"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Who is Tris's brother?",
+    "o": [
+     "Caleb",
+     "Peter",
+     "Tobias",
+     "Uriah"
+    ],
+    "a": 0
+   },
+   {
+    "q": "What happens to Tris at the end?",
+    "o": [
+     "She forgets her past",
+     "She goes to a new city",
+     "She becomes a leader",
+     "She dies saving her brother"
+    ],
+    "a": 3
+   }
+  ]
+ },
+ {
+  "isbn": "1910002496",
+  "title": "The Maze Runner (Maze Runner Series)",
+  "author": "James Dashner",
+  "questions": [
+   {
+    "q": "What is the name of the place Thomas arrives in?",
+    "o": [
+     "The Glade",
+     "The Maze",
+     "The Cliff",
+     "The Scorch"
+    ],
+    "a": 0
+   },
+   {
+    "q": "What do the Runners do?",
+    "o": [
+     "Guard the walls",
+     "Explore the Maze",
+     "Farm the land",
+     "Cook the food"
+    ],
+    "a": 1
+   },
+   {
+    "q": "What dangerous creatures live in the Maze?",
+    "o": [
+     "Dragons",
+     "Wolves",
+     "Grievers",
+     "Spiders"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Who is the girl who arrives at the Glade?",
+    "o": [
+     "Brenda",
+     "Sonya",
+     "Harriet",
+     "Teresa"
+    ],
+    "a": 3
+   },
+   {
+    "q": "What is the name of the organization behind the Maze?",
+    "o": [
+     "RUNNERS",
+     "WICKED",
+     "GLADERS",
+     "MAZE"
+    ],
+    "a": 1
+   }
+  ]
+ },
+ {
+  "isbn": "9388369084",
+  "title": "A Little Princess",
+  "author": "Frances Hodgson Burnett",
+  "questions": [
+   {
+    "q": "What is the name of the girl who starts at Miss Minchin's school?",
+    "o": [
+     "Ermengarde",
+     "Lottie",
+     "Sara Crewe",
+     "Becky"
+    ],
+    "a": 2
+   },
+   {
+    "q": "What happens to Sara's father?",
+    "o": [
+     "He dies and loses his fortune",
+     "He moves abroad",
+     "He marries Miss Minchin",
+     "He becomes a servant"
+    ],
+    "a": 0
+   },
+   {
+    "q": "What job does Sara have after he dies?",
+    "o": [
+     "A cook",
+     "A teacher",
+     "A nurse",
+     "A servant at the school"
+    ],
+    "a": 3
+   },
+   {
+    "q": "Who is Sara's friend, the scullery maid?",
+    "o": [
+     "Becky",
+     "Jessie",
+     "Lottie",
+     "Ermengarde"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Who helps Sara in the end?",
+    "o": [
+     "The Indian Gentleman, Mr Carrisford",
+     "Miss Minchin",
+     "A magician",
+     "Captain Crewe"
+    ],
+    "a": 0
+   }
+  ]
+ },
+ {
+  "isbn": "0064407667",
+  "title": "The Bad Beginning (A Series of Unfortunate Events #1)",
+  "author": "Lemony Snicket",
+  "questions": [
+   {
+    "q": "What are the three Baudelaire orphans' names?",
+    "o": [
+     "Vera, Klaus and Sally",
+     "Violet, Klaus and Sylvia",
+     "Violet, Karl and Sunny",
+     "Violet, Klaus and Sunny"
+    ],
+    "a": 3
+   },
+   {
+    "q": "What is Violet good at?",
+    "o": [
+     "Inventing things",
+     "Biting things",
+     "Reading",
+     "Cooking"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Who is the villain?",
+    "o": [
+     "Count Olaf",
+     "Aunt Josephine",
+     "Uncle Monty",
+     "Mr Poe"
+    ],
+    "a": 0
+   },
+   {
+    "q": "What happens to the Baudelaires' parents?",
+    "o": [
+     "They die in a fire",
+     "They are kidnapped",
+     "They sail away",
+     "They move abroad"
+    ],
+    "a": 0
+   },
+   {
+    "q": "What is Count Olaf's plan?",
+    "o": [
+     "To steal the children's fortune",
+     "To adopt them",
+     "To send them to school",
+     "To make them famous"
+    ],
+    "a": 0
+   }
+  ]
+ },
+ {
+  "isbn": "0061757144",
+  "title": "A Series of Unfortunate Events #2: The Reptile Room",
+  "author": "Lemony Snicket",
+  "questions": [
+   {
+    "q": "Which uncle do the Baudelaires go to live with?",
+    "o": [
+     "Uncle Monty",
+     "Uncle Bob",
+     "Uncle Jacques",
+     "Uncle Josephine"
+    ],
+    "a": 0
+   },
+   {
+    "q": "What does Uncle Monty study?",
+    "o": [
+     "Snakes",
+     "Fish",
+     "Birds",
+     "Spiders"
+    ],
+    "a": 0
+   },
+   {
+    "q": "What is the name of the deadly snake?",
+    "o": [
+     "The Black Mamba",
+     "The Anaconda",
+     "The Rattlesnake",
+     "The Incredibly Deadly Viper"
+    ],
+    "a": 3
+   },
+   {
+    "q": "What disguise does Count Olaf use?",
+    "o": [
+     "Stephano",
+     "Dr Brown",
+     "Mr Poe",
+     "Captain Sham"
+    ],
+    "a": 0
+   },
+   {
+    "q": "What happens to Uncle Monty?",
+    "o": [
+     "He is killed",
+     "He is arrested",
+     "He becomes a pirate",
+     "He moves away"
+    ],
+    "a": 0
+   }
+  ]
+ },
+ {
+  "isbn": "9780061757150",
+  "title": "The wide window A Series of Unfortunate Events, Book 3",
+  "author": "Lemony Snicket",
+  "questions": [
+   {
+    "q": "Which aunt do the Baudelaires live with?",
+    "o": [
+     "Aunt Lucy",
+     "Aunt Josephine",
+     "Aunt Anwhistle",
+     "Aunt Monty"
+    ],
+    "a": 1
+   },
+   {
+    "q": "What is Aunt Josephine obsessed with?",
+    "o": [
+     "Grammar",
+     "Fishing",
+     "Chemistry",
+     "Music"
+    ],
+    "a": 0
+   },
+   {
+    "q": "What is she afraid of?",
+    "o": [
+     "Only water",
+     "Only snakes",
+     "Almost everything",
+     "Only the dark"
+    ],
+    "a": 2
+   },
+   {
+    "q": "What disguise does Count Olaf use?",
+    "o": [
+     "Mr Smith",
+     "Uncle Max",
+     "Captain Sham",
+     "Dr Brown"
+    ],
+    "a": 2
+   },
+   {
+    "q": "What animals attack Aunt Josephine?",
+    "o": [
+     "Wolves",
+     "Crocodiles",
+     "Leeches",
+     "Sharks"
+    ],
+    "a": 2
+   }
+  ]
+ },
+ {
+  "isbn": "1509886516",
+  "title": "The Ultimate Hitchhiker's Guide to the Galaxy: The Complete Trilogy in Five Parts",
+  "author": "Douglas Adams",
+  "questions": [
+   {
+    "q": "What is Arthur Dent's planet destroyed to make?",
+    "o": [
+     "A new sun",
+     "A parking lot",
+     "A hyperspace bypass",
+     "A school"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Who is Ford Prefect?",
+    "o": [
+     "A scientist",
+     "A spaceship pilot",
+     "A farmer",
+     "An alien who works on the Guide"
+    ],
+    "a": 3
+   },
+   {
+    "q": "What is the Answer to the Ultimate Question of Life, the Universe and Everything?",
+    "o": [
+     "100",
+     "7",
+     "Zero",
+     "42"
+    ],
+    "a": 3
+   },
+   {
+    "q": "What should every hitchhiker carry?",
+    "o": [
+     "A map",
+     "A sandwich",
+     "A towel",
+     "A flag"
+    ],
+    "a": 2
+   },
+   {
+    "q": "What is the name of the ship?",
+    "o": [
+     "Discovery",
+     "Enterprise",
+     "The Millennium Falcon",
+     "The Heart of Gold"
+    ],
+    "a": 3
+   }
+  ]
+ },
+ {
+  "isbn": "9780451191144",
+  "title": "Atlas Shrugged",
+  "author": "Ayn Rand",
+  "questions": [
+   {
+    "q": "What famous question is asked throughout the book?",
+    "o": [
+     "Where is Atlas?",
+     "Who is John Galt?",
+     "Why do we work?",
+     "What is money?"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Who is the railway executive?",
+    "o": [
+     "Ellis Wyatt",
+     "Lillian Rearden",
+     "Dagny Galt",
+     "Dagny Taggart"
+    ],
+    "a": 3
+   },
+   {
+    "q": "What new metal does Hank Rearden create?",
+    "o": [
+     "Rearden Metal",
+     "Galt Steel",
+     "Atlas Alloy",
+     "Taggart Iron"
+    ],
+    "a": 0
+   },
+   {
+    "q": "What is the hidden valley called?",
+    "o": [
+     "Atlantis",
+     "Taggart Town",
+     "Rearden Valley",
+     "Galt's Gulch"
+    ],
+    "a": 3
+   },
+   {
+    "q": "What do the best minds in the book decide to do?",
+    "o": [
+     "Go on strike",
+     "Retire to Europe",
+     "Move to space",
+     "Run for office"
+    ],
+    "a": 0
+   }
+  ]
+ },
+ {
+  "isbn": "1605200492",
+  "title": "The Sign of Four",
+  "author": "Sir Arthur Conan Doyle",
+  "questions": [
+   {
+    "q": "Who is Mary Morstan?",
+    "o": [
+     "A thief",
+     "A young woman who asks Holmes for help",
+     "Holmes's sister",
+     "A police inspector"
+    ],
+    "a": 1
+   },
+   {
+    "q": "What does the title 'The Sign of Four' refer to?",
+    "o": [
+     "Four detectives",
+     "A secret society of four",
+     "Four stolen jewels",
+     "A mark from four men who made a pact"
+    ],
+    "a": 3
+   },
+   {
+    "q": "Who is Jonathan Small?",
+    "o": [
+     "Mary's father",
+     "A criminal who wants the treasure",
+     "A doctor",
+     "A police officer"
+    ],
+    "a": 1
+   },
+   {
+    "q": "What is the Agra treasure?",
+    "o": [
+     "A box of jewels",
+     "A painting",
+     "A crown",
+     "A map"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Who ends up marrying Mary Morstan?",
+    "o": [
+     "Jonathan Small",
+     "Thaddeus Sholto",
+     "Sherlock Holmes",
+     "Dr Watson"
+    ],
+    "a": 3
+   }
+  ]
+ },
+ {
+  "isbn": "",
+  "title": "The phantom toll booth",
+  "author": "Arnold Black",
+  "questions": [
+   {
+    "q": "What is Milo's problem at the start?",
+    "o": [
+     "He is lost",
+     "He is bored with everything",
+     "He is afraid",
+     "He is sick"
+    ],
+    "a": 1
+   },
+   {
+    "q": "What does Milo find in his room?",
+    "o": [
+     "A talking dog",
+     "A mysterious tollbooth",
+     "A map",
+     "A magic book"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Which dog has a clock in his body?",
+    "o": [
+     "Spot",
+     "Tock",
+     "Tick",
+     "Rufus"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Which two cities does Milo visit?",
+    "o": [
+     "Rhymetown and Mathville",
+     "Dictionopolis and Digitopolis",
+     "Wordville and Numberland",
+     "Alphabetia and Mathtown"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Who does Milo rescue?",
+    "o": [
+     "The Princesses Rhyme and Reason",
+     "The Mathemagician",
+     "The King of Wisdom",
+     "The Whether Man"
+    ],
+    "a": 0
+   }
+  ]
+ },
+ {
+  "isbn": "1405206241",
+  "title": "The Seven Crystal Balls (The Adventures of Tintin)",
+  "author": "Hergé",
+  "questions": [
+   {
+    "q": "Who is kidnapped in this story?",
+    "o": [
+     "Snowy",
+     "Captain Haddock",
+     "Tintin",
+     "Professor Calculus"
+    ],
+    "a": 3
+   },
+   {
+    "q": "Which ancient people's mummy is linked to the curse?",
+    "o": [
+     "The Incas",
+     "The Romans",
+     "The Aztecs",
+     "The Egyptians"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Who is Tintin's dog?",
+    "o": [
+     "Rex",
+     "Snowy",
+     "Milou the cat",
+     "Scamper"
+    ],
+    "a": 1
+   },
+   {
+    "q": "What happens to the explorers who opened the mummy's tomb?",
+    "o": [
+     "They fall into a deep sleep",
+     "They forget everything",
+     "They turn to stone",
+     "They disappear"
+    ],
+    "a": 0
+   }
+  ]
+ },
+ {
+  "isbn": "1780226586",
+  "title": "I Am Malala: The Girl Who Stood Up for Education and was Shot by the Taliban",
+  "author": "Yousafzai, Malala; Lamb, Christina",
+  "questions": [
+   {
+    "q": "Where does Malala grow up?",
+    "o": [
+     "In Afghanistan",
+     "In India",
+     "In the Swat Valley, Pakistan",
+     "In Egypt"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Who shot Malala?",
+    "o": [
+     "A neighbour",
+     "Soldiers from the army",
+     "The Taliban",
+     "A teacher"
+    ],
+    "a": 2
+   },
+   {
+    "q": "What is Malala's father's name?",
+    "o": [
+     "Ziauddin",
+     "Tariq",
+     "Sultan",
+     "Ali"
+    ],
+    "a": 0
+   },
+   {
+    "q": "What did Malala win in 2014?",
+    "o": [
+     "The Nobel Peace Prize",
+     "A gold medal",
+     "An Oscar",
+     "The Pulitzer Prize"
+    ],
+    "a": 0
+   },
+   {
+    "q": "In which country was Malala treated after she was shot?",
+    "o": [
+     "Germany",
+     "India",
+     "The United States",
+     "The United Kingdom"
+    ],
+    "a": 3
+   }
+  ]
+ },
+ {
+  "isbn": "0399588191",
+  "title": "Born a Crime: Stories from a South African Childhood (One World Essentials)",
+  "author": "Trevor Noah",
+  "questions": [
+   {
+    "q": "Who is the author of 'Born a Crime'?",
+    "o": [
+     "Roald Dahl",
+     "Nelson Mandela",
+     "Barack Obama",
+     "Trevor Noah"
+    ],
+    "a": 3
+   },
+   {
+    "q": "In which country did he grow up?",
+    "o": [
+     "Kenya",
+     "South Africa",
+     "Nigeria",
+     "The United States"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Why was his birth 'a crime'?",
+    "o": [
+     "He was born in secret",
+     "His mother had no money",
+     "His parents were of different races, which was illegal under apartheid",
+     "His father was a spy"
+    ],
+    "a": 2
+   },
+   {
+    "q": "What is his mother's name?",
+    "o": [
+     "Nomvula",
+     "Thandi",
+     "Patricia",
+     "Sarah"
+    ],
+    "a": 2
+   },
+   {
+    "q": "What was the system of racial segregation called?",
+    "o": [
+     "Apartheid",
+     "Colonialism",
+     "Jim Crow",
+     "Segregation"
+    ],
+    "a": 0
+   }
+  ]
+ },
+ {
+  "isbn": "0141347414",
+  "title": "Salt to the Sea",
+  "author": "Ruta Sepetys",
+  "questions": [
+   {
+    "q": "Which ship is sunk in the book?",
+    "o": [
+     "The Titanic",
+     "The Wilhelm Gustloff",
+     "The Bismarck",
+     "The Lusitania"
+    ],
+    "a": 1
+   },
+   {
+    "q": "In which war is the book set?",
+    "o": [
+     "The Vietnam War",
+     "The Korean War",
+     "The Second World War",
+     "The First World War"
+    ],
+    "a": 2
+   },
+   {
+    "q": "In what year does the ship sink?",
+    "o": [
+     "1912",
+     "1939",
+     "1945",
+     "1960"
+    ],
+    "a": 2
+   },
+   {
+    "q": "What is the name of the young Lithuanian nurse?",
+    "o": [
+     "Joana",
+     "Emilia",
+     "Anna",
+     "Hannah"
+    ],
+    "a": 0
+   },
+   {
+    "q": "How many narrators tell the story?",
+    "o": [
+     "Two",
+     "Four",
+     "Six",
+     "One"
+    ],
+    "a": 1
+   }
+  ]
+ },
+ {
+  "isbn": "0141371463",
+  "title": "The Magic Finger",
+  "author": "Roald Dahl",
+  "questions": [
+   {
+    "q": "What can the girl do with her Magic Finger?",
+    "o": [
+     "Make strange things happen to people she is angry with",
+     "Predict the future",
+     "Fly",
+     "Turn invisible"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Who lives next door to the girl?",
+    "o": [
+     "The Kranky family",
+     "The Wormwoods",
+     "The Twits",
+     "The Gregg family"
+    ],
+    "a": 3
+   },
+   {
+    "q": "What does the Gregg family like doing?",
+    "o": [
+     "Singing",
+     "Fishing",
+     "Gardening",
+     "Hunting animals"
+    ],
+    "a": 3
+   },
+   {
+    "q": "What do the Greggs become after the girl points her finger?",
+    "o": [
+     "Birds, with wings instead of arms",
+     "Cats",
+     "Ducks only",
+     "Mice"
+    ],
+    "a": 0
+   }
+  ]
+ },
+ {
+  "isbn": "0141371390",
+  "title": "Esio Trot",
+  "author": "Roald Dahl",
+  "questions": [
+   {
+    "q": "What does Mr Hoppy love?",
+    "o": [
+     "Football",
+     "His job",
+     "Cooking",
+     "Mrs Silver, who lives below him"
+    ],
+    "a": 3
+   },
+   {
+    "q": "What is the name of Mrs Silver's pet?",
+    "o": [
+     "Bob, a parrot",
+     "Tom, a cat",
+     "Peter, a rabbit",
+     "Alfie, a tortoise"
+    ],
+    "a": 3
+   },
+   {
+    "q": "What does 'Esio Trot' mean?",
+    "o": [
+     "Hello",
+     "Abracadabra",
+     "'Tortoise' spelled backwards",
+     "Goodbye"
+    ],
+    "a": 2
+   },
+   {
+    "q": "What does Mr Hoppy swap Alfie for?",
+    "o": [
+     "A rabbit",
+     "A larger and a smaller tortoise",
+     "A goldfish",
+     "A kitten"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Where does Mr Hoppy live?",
+    "o": [
+     "In a house on a hill",
+     "In a flat above Mrs Silver's balcony",
+     "On a boat",
+     "In the countryside"
+    ],
+    "a": 1
+   }
+  ]
+ },
+ {
+  "isbn": "014137134X",
+  "title": "Boy",
+  "author": "Roald Dahl",
+  "questions": [
+   {
+    "q": "What kind of book is 'Boy'?",
+    "o": [
+     "Roald Dahl's true story of his childhood",
+     "A poem",
+     "A made-up adventure",
+     "A science book"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Which sweet shop does he play a trick on?",
+    "o": [
+     "Mrs Pratt's",
+     "Bogtrotter's",
+     "Mrs Twit's",
+     "Mr Wonka's"
+    ],
+    "a": 0
+   },
+   {
+    "q": "What does he put in the sweet jar?",
+    "o": [
+     "A worm",
+     "A bug",
+     "A dead mouse",
+     "A frog"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Which chocolate company sends him samples to test?",
+    "o": [
+     "Cadbury",
+     "Nestlé",
+     "Hershey",
+     "Mars"
+    ],
+    "a": 0
+   }
+  ]
+ },
+ {
+  "isbn": "1338732870",
+  "title": "The Ickabog",
+  "author": "J. K. Rowling",
+  "questions": [
+   {
+    "q": "What is the name of the kingdom?",
+    "o": [
+     "Cornucopia",
+     "Ickabog",
+     "Narnia",
+     "Oz"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Who is the king?",
+    "o": [
+     "King Fred the Fearless",
+     "King Frederick the Fierce",
+     "King Fred the Brave",
+     "King Arthur"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Who is Lord Spittleworth?",
+    "o": [
+     "A farmer",
+     "A cunning noble who plans against the king",
+     "A soldier",
+     "The king's friend"
+    ],
+    "a": 1
+   },
+   {
+    "q": "What is the Ickabog?",
+    "o": [
+     "A giant bird",
+     "A monster that people say lives in the north",
+     "A king",
+     "A mountain"
+    ],
+    "a": 1
+   }
+  ]
+ },
+ {
+  "isbn": "0141373342",
+  "title": "The Christmasaurus",
+  "author": "Tom Fletcher",
+  "questions": [
+   {
+    "q": "What is the name of the boy who loves dinosaurs?",
+    "o": [
+     "William Trundle",
+     "Jack Trundle",
+     "Will Solvit",
+     "William Hunter"
+    ],
+    "a": 0
+   },
+   {
+    "q": "What is the Christmasaurus?",
+    "o": [
+     "A dinosaur who lives at the North Pole",
+     "A reindeer",
+     "A snowman",
+     "A dragon"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Who is the nasty girl in the story?",
+    "o": [
+     "Santa",
+     "Brenda Payne",
+     "Mrs Claus",
+     "Brenda Trundle"
+    ],
+    "a": 1
+   },
+   {
+    "q": "What does William hope for at Christmas?",
+    "o": [
+     "A bike",
+     "A real dinosaur",
+     "A pet",
+     "A new house"
+    ],
+    "a": 1
+   }
+  ]
+ },
+ {
+  "isbn": "1510105018",
+  "title": "Boy At The Back Of The Class",
+  "author": "Onjali Q. Raúf",
+  "questions": [
+   {
+    "q": "Where does Ahmet come from?",
+    "o": [
+     "Afghanistan",
+     "Iraq",
+     "Syria",
+     "Pakistan"
+    ],
+    "a": 2
+   },
+   {
+    "q": "What does Ahmet's class do to help him?",
+    "o": [
+     "They become his friends and try to reunite his family",
+     "They send him to another school",
+     "They ignore him",
+     "They give him money"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Who do the children try to meet to help Ahmet?",
+    "o": [
+     "The President",
+     "The Prime Minister",
+     "A famous footballer",
+     "The Queen"
+    ],
+    "a": 3
+   },
+   {
+    "q": "Where is the story set?",
+    "o": [
+     "In Germany",
+     "In a school in England",
+     "In America",
+     "In Syria"
+    ],
+    "a": 1
+   }
+  ]
+ },
+ {
+  "isbn": "0147510481",
+  "title": "The War That Saved My Life",
+  "author": "Kimberly Brubaker Bradley",
+  "questions": [
+   {
+    "q": "What is Ada's problem at the start?",
+    "o": [
+     "She has a clubfoot",
+     "She cannot see",
+     "She cannot speak",
+     "She is an orphan"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Why do Ada and her brother Jamie leave London?",
+    "o": [
+     "They are evacuated because of the war",
+     "They move for school",
+     "They run away",
+     "They go on holiday"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Who takes them in?",
+    "o": [
+     "Susan Smith",
+     "Mrs Jones",
+     "Aunt Jean",
+     "Miss Smith"
+    ],
+    "a": 0
+   },
+   {
+    "q": "What does Ada learn to do?",
+    "o": [
+     "Speak French",
+     "Swim",
+     "Ride a pony",
+     "Play the piano"
+    ],
+    "a": 2
+   }
+  ]
+ },
+ {
+  "isbn": "0763649422",
+  "title": "The Miraculous Journey of Edward Tulane",
+  "author": "Kate DiCamillo",
+  "questions": [
+   {
+    "q": "What is Edward Tulane?",
+    "o": [
+     "A real rabbit",
+     "A doll",
+     "A teddy bear",
+     "A china rabbit"
+    ],
+    "a": 3
+   },
+   {
+    "q": "Who loves Edward at the start of the story?",
+    "o": [
+     "A woman named Nellie",
+     "A girl named Abilene",
+     "A girl named Sarah Ruth",
+     "A boy named Bryce"
+    ],
+    "a": 1
+   },
+   {
+    "q": "What happens to Edward on a ship?",
+    "o": [
+     "He is stolen",
+     "He is repaired",
+     "He falls overboard into the sea",
+     "He is sold"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Who finds him in a fishing net?",
+    "o": [
+     "A doll mender",
+     "A hobo named Bull",
+     "A fisherman named Lawrence",
+     "A girl called Abilene"
+    ],
+    "a": 2
+   }
+  ]
+ },
+ {
+  "isbn": "9781780622279",
+  "title": "Six of crows",
+  "author": "Leigh Bardugo",
+  "questions": [
+   {
+    "q": "Who leads the crew?",
+    "o": [
+     "Matthias",
+     "Kaz Brekker",
+     "Inej",
+     "Jesper"
+    ],
+    "a": 1
+   },
+   {
+    "q": "In which city does the story start?",
+    "o": [
+     "Ketterdam",
+     "Novyi Zem",
+     "Ravka",
+     "Fjerda"
+    ],
+    "a": 0
+   },
+   {
+    "q": "What is the crew's mission?",
+    "o": [
+     "To rescue a prince",
+     "To break into the Ice Court",
+     "To rob a bank",
+     "To steal a ship"
+    ],
+    "a": 1
+   },
+   {
+    "q": "What is Inej known as?",
+    "o": [
+     "The Shadow",
+     "The Wraith",
+     "The Knife",
+     "The Ghost"
+    ],
+    "a": 1
+   }
+  ]
+ },
+ {
+  "isbn": "9781780622309",
+  "title": "Crooked kingdom",
+  "author": "Leigh Bardugo",
+  "questions": [
+   {
+    "q": "Who is the main character?",
+    "o": [
+     "Jesper",
+     "Kaz Brekker",
+     "Wylan",
+     "Inej"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Who is the rival of Kaz in this book?",
+    "o": [
+     "Nina",
+     "Matthias",
+     "Jan Van Eck",
+     "Pekka Rollins"
+    ],
+    "a": 3
+   },
+   {
+    "q": "Which boy's father is Jan Van Eck?",
+    "o": [
+     "Matthias",
+     "Jesper",
+     "Wylan",
+     "Kaz"
+    ],
+    "a": 2
+   },
+   {
+    "q": "What is the Barrel?",
+    "o": [
+     "A criminal district of Ketterdam",
+     "A ship",
+     "A weapon",
+     "A bank"
+    ],
+    "a": 0
+   }
+  ]
+ },
+ {
+  "isbn": "1546171460",
+  "title": "Sunrise on the Reaping (the Hunger Games)",
+  "author": "Suzanne Collins",
+  "questions": [
+   {
+    "q": "Which character does the book follow?",
+    "o": [
+     "Katniss Everdeen",
+     "Peeta Mellark",
+     "Haymitch Abernathy",
+     "Finnick Odair"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Which Hunger Games is it?",
+    "o": [
+     "The 75th",
+     "The 50th, the Second Quarter Quell",
+     "The 10th",
+     "The 74th"
+    ],
+    "a": 1
+   },
+   {
+    "q": "What is special about the Second Quarter Quell?",
+    "o": [
+     "Twice as many tributes are chosen",
+     "Only adults are chosen",
+     "It is held in District 12",
+     "No weapons are allowed"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Which district is Haymitch from?",
+    "o": [
+     "District 11",
+     "District 4",
+     "District 12",
+     "District 2"
+    ],
+    "a": 2
+   }
+  ]
+ },
+ {
+  "isbn": "1616207469",
+  "title": "The Girl Who Drank the Moon (Winner of the 2017 Newbery Medal)",
+  "author": "Kelly Barnhill",
+  "questions": [
+   {
+    "q": "Who raises the baby Luna?",
+    "o": [
+     "The Sister",
+     "Glerk",
+     "Xan, a good witch",
+     "A bear"
+    ],
+    "a": 2
+   },
+   {
+    "q": "What does Xan feed Luna by accident?",
+    "o": [
+     "Sunlight",
+     "Moonlight",
+     "Rain",
+     "Starlight"
+    ],
+    "a": 1
+   },
+   {
+    "q": "What is Glerk?",
+    "o": [
+     "A swamp monster",
+     "A wolf",
+     "A bird",
+     "A dragon"
+    ],
+    "a": 0
+   },
+   {
+    "q": "What is the name of the tiny dragon?",
+    "o": [
+     "Glerk",
+     "Perganos",
+     "Smaug",
+     "Fyrian"
+    ],
+    "a": 3
+   }
+  ]
+ },
+ {
+  "isbn": "0545284147",
+  "title": "The False Prince (The Ascendance Series, Book 1)",
+  "author": "Jennifer A. Nielsen",
+  "questions": [
+   {
+    "q": "Where is the story set?",
+    "o": [
+     "Camelot",
+     "The kingdom of Carthya",
+     "Oz",
+     "Narnia"
+    ],
+    "a": 1
+   },
+   {
+    "q": "What is the name of the orphan with a strong will?",
+    "o": [
+     "Roden",
+     "Sage",
+     "Tobias",
+     "Conner"
+    ],
+    "a": 1
+   },
+   {
+    "q": "What does Conner want to do?",
+    "o": [
+     "Train an orphan to pretend to be the lost prince",
+     "Find a treasure",
+     "Start a school",
+     "Rob a bank"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Who is the real lost prince?",
+    "o": [
+     "Roden",
+     "Conner",
+     "Sage, who is Jaron",
+     "Tobias"
+    ],
+    "a": 2
+   }
+  ]
+ },
+ {
+  "isbn": "0759555400",
+  "title": "The Inheritance Games",
+  "author": "Jennifer Lynn Barnes",
+  "questions": [
+   {
+    "q": "Who inherits the fortune?",
+    "o": [
+     "Grayson Hawthorne",
+     "Alisa Ortega",
+     "Avery Grambs",
+     "Jameson Hawthorne"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Who is the billionaire who leaves it to her?",
+    "o": [
+     "Tobias Hawthorne",
+     "Jameson Hawthorne",
+     "Grayson Hawthorne",
+     "Nash Hawthorne"
+    ],
+    "a": 0
+   },
+   {
+    "q": "What is the name of the house?",
+    "o": [
+     "Hawthorne Castle",
+     "Hawthorne House",
+     "Grambs Manor",
+     "Ortega House"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Which are the Hawthorne brothers?",
+    "o": [
+     "Jameson, Eli and Max",
+     "Grayson, Jack and Oliver",
+     "Grayson, Jameson, Nash and Xander",
+     "Jack, Nash and Liam"
+    ],
+    "a": 2
+   }
+  ]
+ },
+ {
+  "isbn": "1338262181",
+  "title": "The Tales of Beedle the Bard: The Illustrated Edition (Harry Potter)",
+  "author": "J.K. Rowling",
+  "questions": [
+   {
+    "q": "Who translated the tales from runes?",
+    "o": [
+     "Hermione Granger",
+     "Ron",
+     "McGonagall",
+     "Dumbledore"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Which tale is about a pot that hops?",
+    "o": [
+     "The Wizard and the Hopping Pot",
+     "The Fountain of Fair Fortune",
+     "The Warlock's Hairy Heart",
+     "The Tale of the Three Brothers"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Which tale features the Deathly Hallows?",
+    "o": [
+     "The Fountain of Fair Fortune",
+     "The Tale of the Three Brothers",
+     "The Wizard and the Hopping Pot",
+     "Babbitty Rabbitty and Her Cackling Stump"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Who adds notes to the book?",
+    "o": [
+     "Sirius",
+     "Snape",
+     "Albus Dumbledore",
+     "Hagrid"
+    ],
+    "a": 2
+   }
+  ]
+ },
+ {
+  "isbn": "1338125745",
+  "title": "Quidditch Through the Ages (Harry Potter)",
+  "author": "Kennilworthy Whisp",
+  "questions": [
+   {
+    "q": "Who wrote 'Quidditch Through the Ages'?",
+    "o": [
+     "Newt Scamander",
+     "Kennilworthy Whisp",
+     "Gilderoy Lockhart",
+     "Albus Dumbledore"
+    ],
+    "a": 1
+   },
+   {
+    "q": "How many balls are used in Quidditch?",
+    "o": [
+     "Two",
+     "Three",
+     "Four",
+     "Five"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Which ball is the Seeker's target?",
+    "o": [
+     "The Bell",
+     "The Quaffle",
+     "The Golden Snitch",
+     "A Bludger"
+    ],
+    "a": 2
+   },
+   {
+    "q": "How many players are on a team?",
+    "o": [
+     "Eleven",
+     "Six",
+     "Nine",
+     "Seven"
+    ],
+    "a": 3
+   }
+  ]
+ },
+ {
+  "isbn": "0545349230",
+  "title": "Wings of Fire Book One: The Dragonet Prophecy",
+  "author": "Tui T. Sutherland",
+  "questions": [
+   {
+    "q": "How many dragonets are in the prophecy?",
+    "o": [
+     "Seven",
+     "Three",
+     "Four",
+     "Five"
+    ],
+    "a": 3
+   },
+   {
+    "q": "Which tribe is Clay from?",
+    "o": [
+     "RainWing",
+     "MudWing",
+     "SandWing",
+     "SeaWing"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Which tribe is Glory from?",
+    "o": [
+     "SeaWing",
+     "NightWing",
+     "SkyWing",
+     "RainWing"
+    ],
+    "a": 3
+   },
+   {
+    "q": "Which tribe is Starflight from?",
+    "o": [
+     "MudWing",
+     "SeaWing",
+     "NightWing",
+     "SandWing"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Which tribe is Sunny from?",
+    "o": [
+     "SandWing",
+     "MudWing",
+     "RainWing",
+     "SkyWing"
+    ],
+    "a": 0
+   }
+  ]
+ },
+ {
+  "isbn": "0552552119",
+  "title": "Eldest",
+  "author": "Christopher Paolini",
+  "questions": [
+   {
+    "q": "Where does Eragon go to train as a Dragon Rider?",
+    "o": [
+     "Carvahall",
+     "Surda",
+     "Gil'ead",
+     "Ellesméra"
+    ],
+    "a": 3
+   },
+   {
+    "q": "Who trains Eragon?",
+    "o": [
+     "Brom",
+     "Oromis",
+     "Arya",
+     "Orik"
+    ],
+    "a": 1
+   },
+   {
+    "q": "What is Oromis's dragon called?",
+    "o": [
+     "Fírnen",
+     "Thorn",
+     "Glaedr",
+     "Saphira"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Who leads the villagers of Carvahall away from the Empire?",
+    "o": [
+     "Orik",
+     "Garrow",
+     "Roran",
+     "Murtagh"
+    ],
+    "a": 2
+   }
+  ]
+ },
+ {
+  "isbn": "0802132219",
+  "title": "Train to Pakistan",
+  "author": "Khushwant Singh",
+  "questions": [
+   {
+    "q": "In what year is the story set?",
+    "o": [
+     "1965",
+     "1947",
+     "1914",
+     "1857"
+    ],
+    "a": 1
+   },
+   {
+    "q": "What event is the book about?",
+    "o": [
+     "The Quit India movement",
+     "The Indian rebellion",
+     "The First World War",
+     "The Partition of India"
+    ],
+    "a": 3
+   },
+   {
+    "q": "What is the name of the village?",
+    "o": [
+     "Kashmir",
+     "Lahore",
+     "Mano Majra",
+     "Amritsar"
+    ],
+    "a": 2
+   },
+   {
+    "q": "What arrives at the station in the village?",
+    "o": [
+     "A circus",
+     "A train full of dead bodies",
+     "A shipment of food",
+     "A king"
+    ],
+    "a": 1
+   }
+  ]
+ },
+ {
+  "isbn": "147679331X",
+  "title": "Jonathan Livingston Seagull: The Complete Edition",
+  "author": "Richard Bach",
+  "questions": [
+   {
+    "q": "What is Jonathan Livingston Seagull obsessed with?",
+    "o": [
+     "Flying",
+     "Fishing",
+     "Swimming",
+     "Eating"
+    ],
+    "a": 0
+   },
+   {
+    "q": "What does the Flock do to Jonathan?",
+    "o": [
+     "It ignores him",
+     "It gives him a prize",
+     "It makes him leader",
+     "It exiles him"
+    ],
+    "a": 3
+   },
+   {
+    "q": "Who is his teacher?",
+    "o": [
+     "Chiang",
+     "Sullivan",
+     "Anthony",
+     "Fletcher"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Who is Jonathan's student?",
+    "o": [
+     "Sullivan",
+     "Anthony",
+     "Chiang",
+     "Fletcher Lynd"
+    ],
+    "a": 3
+   }
+  ]
+ },
+ {
+  "isbn": "9781476793313",
+  "title": "Jonathan Livingston Seagull : the complete edition",
+  "author": "Richard Bach",
+  "questions": [
+   {
+    "q": "What is Jonathan Livingston Seagull obsessed with?",
+    "o": [
+     "Eating",
+     "Swimming",
+     "Flying",
+     "Fishing"
+    ],
+    "a": 2
+   },
+   {
+    "q": "What does the Flock do to Jonathan?",
+    "o": [
+     "It makes him leader",
+     "It ignores him",
+     "It exiles him",
+     "It gives him a prize"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Who is his teacher?",
+    "o": [
+     "Chiang",
+     "Sullivan",
+     "Fletcher",
+     "Anthony"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Who is Jonathan's student?",
+    "o": [
+     "Anthony",
+     "Chiang",
+     "Sullivan",
+     "Fletcher Lynd"
+    ],
+    "a": 3
+   }
+  ]
+ },
+ {
+  "isbn": "8173711461",
+  "title": "Wings of Fire: An Autobiography of APJ Abdul Kalam",
+  "author": "A. P. J. Abdul Kalam",
+  "questions": [
+   {
+    "q": "Where was A. P. J. Abdul Kalam born?",
+    "o": [
+     "Chennai",
+     "Delhi",
+     "Mumbai",
+     "Rameswaram"
+    ],
+    "a": 3
+   },
+   {
+    "q": "What was he known as?",
+    "o": [
+     "The Rocket Man",
+     "The Missile Man of India",
+     "The Space Man",
+     "The Iron Man"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Which launch vehicle was he project director for?",
+    "o": [
+     "SLV-III",
+     "PSLV",
+     "LVM3",
+     "GSLV"
+    ],
+    "a": 0
+   },
+   {
+    "q": "What was he elected as in 2002?",
+    "o": [
+     "Prime Minister",
+     "President of India",
+     "Chief Scientist",
+     "Chief Minister"
+    ],
+    "a": 1
+   }
+  ]
+ },
+ {
+  "isbn": "0771038518",
+  "title": "Sapiens: A Brief History of Humankind",
+  "author": "Yuval Noah Harari",
+  "questions": [
+   {
+    "q": "What does 'Sapiens' tell the story of?",
+    "o": [
+     "A single person",
+     "A war",
+     "The Roman Empire",
+     "The history of humankind"
+    ],
+    "a": 3
+   },
+   {
+    "q": "Who wrote 'Sapiens'?",
+    "o": [
+     "Stephen Hawking",
+     "Jared Diamond",
+     "Yuval Noah Harari",
+     "David Attenborough"
+    ],
+    "a": 2
+   },
+   {
+    "q": "What was the Cognitive Revolution?",
+    "o": [
+     "The discovery of fire",
+     "When humans developed language and imagination",
+     "The first war",
+     "A scientific discovery"
+    ],
+    "a": 1
+   },
+   {
+    "q": "What was the Agricultural Revolution?",
+    "o": [
+     "When humans began writing",
+     "When humans began farming",
+     "When humans began travelling",
+     "When humans began hunting"
+    ],
+    "a": 1
+   }
+  ]
+ },
+ {
+  "isbn": "9781407109428",
+  "title": "His dark materials : Northern lights, The subtle knife, The amber spyglass",
+  "author": "Philip Pullman",
+  "questions": [
+   {
+    "q": "Who is the girl at the heart of the story?",
+    "o": [
+     "Serafina Pekkala",
+     "Mary Malone",
+     "Lyra Belacqua",
+     "Lyra Silvertongue"
+    ],
+    "a": 2
+   },
+   {
+    "q": "What is Lyra's daemon called?",
+    "o": [
+     "Hester",
+     "Pantalaimon",
+     "Iorek",
+     "Kirjava"
+    ],
+    "a": 1
+   },
+   {
+    "q": "What instrument tells the truth when asked questions?",
+    "o": [
+     "The subtle knife",
+     "The alethiometer",
+     "The amber spyglass",
+     "The compass"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Who is the armoured bear Lyra befriends?",
+    "o": [
+     "Lee Scoresby",
+     "Lord Asriel",
+     "Iorek Byrnison",
+     "Ragnar Sturlusson"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Who is the boy from our world who joins Lyra?",
+    "o": [
+     "Roger Parslow",
+     "Tony Makarios",
+     "John Parry",
+     "Will Parry"
+    ],
+    "a": 3
+   }
+  ]
+ },
+ {
+  "isbn": "0140057102",
+  "title": "The Valley of Fear",
+  "author": "Arthur Conan Doyle",
+  "questions": [
+   {
+    "q": "Where is the story set?",
+    "o": [
+     "Paris",
+     "Baker Street only",
+     "Birlstone",
+     "New York"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Who is Holmes's great enemy?",
+    "o": [
+     "Irene Adler",
+     "Jefferson Hope",
+     "Professor Moriarty",
+     "Colonel Moran"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Which group of men from America is in the book?",
+    "o": [
+     "The Pinkertons",
+     "The Scowrers",
+     "The Baker Street Irregulars",
+     "The Mormons"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Who is Watson?",
+    "o": [
+     "A police chief",
+     "Holmes's brother",
+     "A criminal",
+     "Holmes's friend and a doctor"
+    ],
+    "a": 3
+   }
+  ]
+ },
+ {
+  "isbn": "0140007857",
+  "title": "The Memoirs of Sherlock Holmes",
+  "author": "Arthur Conan Doyle",
+  "questions": [
+   {
+    "q": "Which famous story includes Holmes's fight at the Reichenbach Falls?",
+    "o": [
+     "The Greek Interpreter",
+     "The Final Problem",
+     "The Yellow Face",
+     "Silver Blaze"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Who does Holmes fight at the Falls?",
+    "o": [
+     "Colonel Moran",
+     "Professor Moriarty",
+     "Charles Augustus Milverton",
+     "Irene Adler"
+    ],
+    "a": 1
+   },
+   {
+    "q": "What is Holmes's brother's name?",
+    "o": [
+     "Mycroft",
+     "Sherlock",
+     "Lestrade",
+     "Gregson"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Who tells the stories?",
+    "o": [
+     "Dr Watson",
+     "Sherlock Holmes",
+     "Inspector Lestrade",
+     "Mrs Hudson"
+    ],
+    "a": 0
+   }
+  ]
+ },
+ {
+  "isbn": "1521093377",
+  "title": "The Return of Sherlock Holmes: By Arthur Conan Doyle - Illustrated",
+  "author": "Arthur Conan Doyle",
+  "questions": [
+   {
+    "q": "In which story does Holmes return after being thought dead?",
+    "o": [
+     "The Empty House",
+     "The Six Napoleons",
+     "The Solitary Cyclist",
+     "The Dancing Men"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Where was Holmes thought to have died?",
+    "o": [
+     "In London",
+     "On a ship",
+     "In Paris",
+     "At the Reichenbach Falls"
+    ],
+    "a": 3
+   },
+   {
+    "q": "Who is the dangerous man Holmes catches in The Empty House?",
+    "o": [
+     "Professor Moriarty",
+     "Charles Milverton",
+     "Colonel Sebastian Moran",
+     "Jonathan Small"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Who is Holmes's friend?",
+    "o": [
+     "Inspector Gregson",
+     "Mr Hudson",
+     "Mr Smee",
+     "Dr Watson"
+    ],
+    "a": 3
+   }
+  ]
+ },
+ {
+  "isbn": "1524734500",
+  "title": "Alexander Hamilton",
+  "author": "Ron Chernow",
+  "questions": [
+   {
+    "q": "Where was Alexander Hamilton born?",
+    "o": [
+     "London",
+     "New York",
+     "On the island of Nevis in the Caribbean",
+     "Boston"
+    ],
+    "a": 2
+   },
+   {
+    "q": "What was Hamilton's job under President Washington?",
+    "o": [
+     "Secretary of the Treasury",
+     "Vice President",
+     "Chief Justice",
+     "Secretary of State"
+    ],
+    "a": 0
+   },
+   {
+    "q": "How did Hamilton die?",
+    "o": [
+     "In a duel with Aaron Burr",
+     "Of an illness",
+     "In a shipwreck",
+     "In a battle"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Which set of essays did he help write?",
+    "o": [
+     "The Declaration",
+     "The Constitution",
+     "The Federalist Papers",
+     "The Bill of Rights"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Who was his wife?",
+    "o": [
+     "Abigail Adams",
+     "Dolley Madison",
+     "Eliza Schuyler",
+     "Martha Washington"
+    ],
+    "a": 2
+   }
+  ]
+ },
+ {
+  "isbn": "0345350685",
+  "title": "The Autobiography of Malcolm X: As Told to Alex Haley",
+  "author": "Malcolm X",
+  "questions": [
+   {
+    "q": "Who helped Malcolm X write his autobiography?",
+    "o": [
+     "James Baldwin",
+     "Alex Haley",
+     "Martin Luther King Jr",
+     "Ralph Ellison"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Which religion did Malcolm X join in prison?",
+    "o": [
+     "Buddhism",
+     "Hinduism",
+     "The Nation of Islam",
+     "Catholicism"
+    ],
+    "a": 2
+   },
+   {
+    "q": "What city did Malcolm X make a famous pilgrimage to?",
+    "o": [
+     "Jerusalem",
+     "Mecca",
+     "Rome",
+     "Cairo"
+    ],
+    "a": 1
+   },
+   {
+    "q": "In which year was he assassinated?",
+    "o": [
+     "1955",
+     "1945",
+     "1975",
+     "1965"
+    ],
+    "a": 3
+   }
+  ]
+ },
+ {
+  "isbn": "1954839499",
+  "title": "The Richest Man in Babylon - The Original 1926 Classic (Reader's Library Classics)",
+  "author": "George S. Clason",
+  "questions": [
+   {
+    "q": "Who is the richest man in Babylon?",
+    "o": [
+     "Dabasir",
+     "Kobbi",
+     "Bansir",
+     "Arkad"
+    ],
+    "a": 3
+   },
+   {
+    "q": "What is the key saving rule?",
+    "o": [
+     "Spend it quickly",
+     "Give it all away",
+     "Borrow more",
+     "Pay yourself first by keeping a part of everything you earn"
+    ],
+    "a": 3
+   },
+   {
+    "q": "What is the book's main subject?",
+    "o": [
+     "How to save and build wealth",
+     "Cooking",
+     "Ancient wars",
+     "Travel"
+    ],
+    "a": 0
+   },
+   {
+    "q": "What are the stories set in?",
+    "o": [
+     "Ancient Rome",
+     "Ancient Greece",
+     "Ancient Egypt",
+     "Ancient Babylon"
+    ],
+    "a": 3
+   }
+  ]
+ },
+ {
+  "isbn": "0399184414",
+  "title": "Seven Brief Lessons on Physics",
+  "author": "Carlo Rovelli",
+  "questions": [
+   {
+    "q": "Who wrote 'Seven Brief Lessons on Physics'?",
+    "o": [
+     "Stephen Hawking",
+     "Richard Feynman",
+     "Neil deGrasse Tyson",
+     "Carlo Rovelli"
+    ],
+    "a": 3
+   },
+   {
+    "q": "Whose theory of general relativity is the first lesson about?",
+    "o": [
+     "Niels Bohr",
+     "Galileo",
+     "Albert Einstein",
+     "Isaac Newton"
+    ],
+    "a": 2
+   },
+   {
+    "q": "What is the second lesson about?",
+    "o": [
+     "Atoms",
+     "Black holes",
+     "Quantum mechanics",
+     "Time travel"
+    ],
+    "a": 2
+   },
+   {
+    "q": "How many lessons are in the book?",
+    "o": [
+     "Twelve",
+     "Five",
+     "Ten",
+     "Seven"
+    ],
+    "a": 3
+   }
+  ]
+ },
+ {
+  "isbn": "8125931864",
+  "title": "Freedom at Midnight",
+  "author": "Dominique Lapierre",
+  "questions": [
+   {
+    "q": "In which year did India become independent?",
+    "o": [
+     "1965",
+     "1947",
+     "1935",
+     "1950"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Who was the last Viceroy of India?",
+    "o": [
+     "Lord Linlithgow",
+     "Lord Curzon",
+     "Lord Mountbatten",
+     "Lord Wavell"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Who led the non-violent independence movement?",
+    "o": [
+     "Subhas Chandra Bose",
+     "Jawaharlal Nehru",
+     "Sardar Patel",
+     "Mahatma Gandhi"
+    ],
+    "a": 3
+   },
+   {
+    "q": "Who was the first Prime Minister of India?",
+    "o": [
+     "Jawaharlal Nehru",
+     "Rajendra Prasad",
+     "Mahatma Gandhi",
+     "Sardar Patel"
+    ],
+    "a": 0
+   },
+   {
+    "q": "What happened to the country in 1947?",
+    "o": [
+     "It joined the UN",
+     "It was partitioned into India and Pakistan",
+     "It was invaded",
+     "It became a republic"
     ],
     "a": 1
    }

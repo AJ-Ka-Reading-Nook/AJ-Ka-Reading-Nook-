@@ -577,7 +577,6 @@ function route() {
   else if (view === 'author') viewList(app, '✍️ ' + p[1], BOOKS.filter(function (b) { return b.author === p[1]; }), 'author');
   else if (view === 'series') viewSeries(app, p[1]);
   else if (view === 'new') viewNew(app);
-  else if (view === 'map') viewMap(app);
   else if (view === 'borrowers' || view === 'overdue' || view === 'reports' || view === 'gaps' || view === 'plans') adminView(app, view, p[1]);
   else { app.innerHTML = '<div class="empty-note">Page not found. <a href="#/">Back to the catalog</a></div>'; }
   window.scrollTo(0, 0);
@@ -589,7 +588,7 @@ function viewCatalog(app) {
   app.innerHTML =
     '<div class="hero"><input id="q" class="bigsearch" type="search" placeholder="🔍 Search title, author, series, tag or ISBN…" autocomplete="off" value="' + esc(S.q) + '"></div>' +
     '<div class="quick"><a href="#/?age=little&age=middle" id="kidsbtn" style="font-weight:600;border-color:var(--teal)">👧👦 Books for kids</a>' +
-    '<a href="#/?age=little">🧸 Little readers</a><a href="#/?age=middle">📘 Middle grade</a><a href="#/?age=ya">🧑 Young adult</a><a href="#/new">🆕 New arrivals</a><a href="#/map">🗺 Shelf map</a></div>' +
+    '<a href="#/?age=little">🧸 Little readers</a><a href="#/?age=middle">📘 Middle grade</a><a href="#/?age=ya">🧑 Young adult</a><a href="#/new">🆕 New arrivals</a></div>' +
     popularHtml() +
     '<button id="filter-toggle">⚙️ Filters</button>' +
     '<div class="layout"><aside id="filters"></aside><section><div class="chips" id="chips"></div>' +
@@ -731,7 +730,7 @@ function viewBook(app, id) {
   html += '<div class="panel" id="quizbox" hidden></div>';
   if (shelfName(b)) {
     var mates = booksOnShelf(shelfName(b)), at = mates.indexOf(b);
-    if (mates.length > 1 && at >= 0) html += '<div class="panel"><h2>📍 On the shelf <a href="#/map" style="font-size:12px;font-weight:400">🗺 Shelf map</a></h2>' +
+    if (mates.length > 1 && at >= 0) html += '<div class="panel"><h2>📍 On the shelf</h2>' +
       shelfHtml(mates.slice(Math.max(0, at - 4), at + 5), b._id) + '</div>';
   }
   if (series.length > 1) html += '<div class="panel"><h2>📚 More in ' + esc(SERIES_LABEL[b._skey] || b._series) + '</h2>' + shelfHtml(series, b._id, true) + '</div>';
@@ -846,7 +845,7 @@ function bindSeriesAdmin(key, label, books) {
   $('#settotal').onclick = function () { setSeriesTotal(key, label); };
   $('#shelfall').onclick = function () { bulkShelf(books.map(function (b) { return b._id; }), label); };
 }
-// ---------------------------------------------------------------- 🗺 shelf map
+// ---------------------------------------------------------------- shelf helpers (the map itself lives only in the scanner)
 function shelfName(b) { return String(b.shelf || '').trim(); }
 function shelfOrder(a, b) {          // by slot (left to right); books with no slot number go to the end
   var x = parseInt(a.slot, 10), y = parseInt(b.slot, 10);
@@ -854,56 +853,6 @@ function shelfOrder(a, b) {          // by slot (left to right); books with no s
   return x - y || a._titleN.localeCompare(b._titleN);
 }
 function booksOnShelf(name) { return BOOKS.filter(function (o) { return shelfName(o) === name; }).sort(shelfOrder); }
-function mapRowHtml(name, label, items) {
-  return '<div class="maprow"><h3><a href="#/?shelf=' + encodeURIComponent(name) + '">📍 ' + esc(label) + '</a> <span>· ' + items.length + ' book' + (items.length === 1 ? '' : 's') + '</span></h3>' +
-    '<div class="shelf">' + items.map(function (o) {
-      var n = parseInt(o.slot, 10);
-      return '<a href="' + bookLink(o) + '" data-find="' + esc(o._titleN + ' ' + (o.author || '').toLowerCase()) + '"><div class="book-cover">' + coverHtml(o) + '</div>' +
-        (n ? '<div class="num">' + n + '</div>' : '') + esc(o.title.replace(/\s*\(.*$/, '')) + '</a>';
-    }).join('') + '</div></div>';
-}
-function viewMap(app) {
-  document.title = 'Shelf map · AJ Ka Reading Nook';
-  var names = {}, loose = [];
-  BOOKS.forEach(function (b) { var n = shelfName(b); if (n) names[n] = 1; else loose.push(b); });
-  var cases = {}, order = [];       // "Shelf A, row 2" belongs to the case "Shelf A"
-  Object.keys(names).forEach(function (n) {
-    var m = n.match(/^(.*?)[,\-–]\s*(?:row|section)\s*(\d+)\s*$/i), c = m ? m[1].trim() : n, row = m ? parseInt(m[2], 10) : 0;
-    if (!cases[c]) { cases[c] = []; order.push(c); }
-    cases[c].push({ name: n, row: row, label: m ? 'Row ' + m[2] : n });
-  });
-  order.sort(function (a, b) { return a.localeCompare(b, undefined, { numeric: true }); });
-  var html = '<p class="crumb"><a href="#/">← Back to the catalog</a></p><h1 style="margin-bottom:0.3rem">🗺 Shelf map</h1>' +
-    '<p class="muted">Every shelf, with the books in the order they stand. Type a title to find where a book lives.</p>' +
-    '<input id="mapfind" class="mapfind" type="search" placeholder="🔍 Find a book on the shelves…" autocomplete="off"><div id="mapnote" class="muted"></div>';
-  if (!order.length) html += '<div class="empty-note">No shelves are set yet. In the scanner, use “📍 Label a shelf with AI”, or set a shelf on a book’s page.</div>';
-  order.forEach(function (c) {
-    var rows = cases[c].sort(function (a, b) { return a.row - b.row || a.name.localeCompare(b.name); });
-    html += '<div class="mapcase panel"><h2>🗄️ ' + esc(c) + '</h2>' + rows.map(function (r) {
-      return mapRowHtml(r.name, rows.length === 1 && !r.row ? r.name : r.label, booksOnShelf(r.name));
-    }).join('') + '</div>';
-  });
-  if (loose.length && order.length) {
-    loose.sort(function (a, b) { return a._titleN.localeCompare(b._titleN); });
-    html += '<div class="mapcase panel"><h2>📦 Not on a shelf yet</h2><div class="maprow"><div class="muted">' + loose.length + ' book' + (loose.length === 1 ? '' : 's') + ' have no shelf.</div>' +
-      '<div class="shelf" id="looseshelf">' + loose.slice(0, 30).map(function (o) { return '<a href="' + bookLink(o) + '" data-find="' + esc(o._titleN + ' ' + (o.author || '').toLowerCase()) + '"><div class="book-cover">' + coverHtml(o) + '</div>' + esc(o.title.replace(/\s*\(.*$/, '')) + '</a>'; }).join('') + '</div>' +
-      (loose.length > 30 ? '<button class="more" id="looseall">Show all ' + loose.length + '</button>' : '') + '</div></div>';
-  }
-  app.innerHTML = html;
-  var all = $('#looseall');
-  if (all) all.onclick = function () {
-    $('#looseshelf').innerHTML = loose.map(function (o) { return '<a href="' + bookLink(o) + '" data-find="' + esc(o._titleN + ' ' + (o.author || '').toLowerCase()) + '"><div class="book-cover">' + coverHtml(o) + '</div>' + esc(o.title.replace(/\s*\(.*$/, '')) + '</a>'; }).join('');
-    all.hidden = true;
-  };
-  $('#mapfind').addEventListener('input', function () {
-    var q = this.value.trim().toLowerCase(), hits = [];
-    app.querySelectorAll('[data-find]').forEach(function (a) {
-      var on = !!q && a.dataset.find.indexOf(q) >= 0; a.classList.toggle('here', on); if (on) hits.push(a);
-    });
-    $('#mapnote').textContent = q ? (hits.length ? hits.length + ' found' : 'No book like that.') : '';
-    if (hits.length) hits[0].scrollIntoView({ block: 'center', inline: 'center', behavior: 'smooth' });
-  });
-}
 
 function viewNew(app) {
   document.title = 'New arrivals · AJ Ka Reading Nook';

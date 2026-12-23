@@ -360,19 +360,17 @@ class SiteTest(unittest.TestCase):
         self.assertTrue(page.evaluate("LEND === null && A === null"))
         self.assertFalse(page.evaluate("document.getElementById('adminbar').classList.contains('show')"))
 
-    # ---------------------------------------------------------------- the shelf map (AC-30 to AC-32, AC-42)
-    @ac("AC-30", "AC-32", "AC-42#2")
-    def test_ac30_map_groups_by_bookcase_and_row_in_shelf_order(self):
-        page = self.new_page(); self.open(page, "#/map")
-        cases = page.evaluate("Array.from(document.querySelectorAll('.mapcase h2')).map(h => h.textContent)")
-        self.assertIn("🗄️ Den", cases)
-        self.assertEqual([c for c in cases if "Hall" in c], ["🗄️ Hall"])                         # "Hall, row 1" and "Hall, section 2" are one bookcase
-        rows = page.evaluate("Array.from(document.querySelectorAll('.maprow h3')).map(h => h.textContent.split(' ·')[0])")
-        self.assertEqual([r for r in rows if "Row" in r], ["📍 Row 1", "📍 Row 2"])
-        titles = page.evaluate("Array.from(document.querySelectorAll('.mapcase')).filter(c => c.querySelector('h2').textContent.includes('Hall'))[0].querySelector('.maprow').querySelectorAll('a[data-find]').length && Array.from(Array.from(document.querySelectorAll('.mapcase')).filter(c => c.querySelector('h2').textContent.includes('Hall'))[0].querySelector('.maprow').querySelectorAll('a[data-find]')).map(a => a.textContent.trim().replace(/^\\d+/, ''))")
-        self.assertTrue(titles[0].startswith("Dragon Tide Returns") and titles[1].startswith("Dragon Tide"), titles)   # slot 1 then slot 2
-        page.reload(); page.wait_for_selector(".maprow")                                      # still the same after a refresh
-        self.assertEqual(page.locator(".maprow").count() >= 3, True)
+    # ---------------------------------------------------------------- no public shelf map (AC-57); the map lives in the scanner (AC-30, AC-32)
+    @ac("AC-57")
+    def test_ac57_the_public_website_has_no_shelf_map(self):
+        page = self.new_page(); self.open(page)
+        self.assertNotIn("Shelf map", page.inner_text("#app"))                      # no link on the home page
+        self.assertEqual(page.locator("a[href='#/map']").count(), 0)
+        self.go(page, "#/map")                                                       # typing the old address shows no map
+        self.assertEqual(page.locator(".mapcase, .maprow, #mapfind").count(), 0)
+        self.go(page, "#/book/9780000000011")                                        # a book on a shelf: the panel has no map link
+        self.assertEqual(page.locator("a[href='#/map']").count(), 0)
+        self.assertNotIn("Shelf map", page.inner_text("#app"))
 
     @ac("AC-31")
     def test_ac31_on_the_shelf_panel(self):

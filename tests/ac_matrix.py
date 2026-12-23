@@ -166,7 +166,7 @@ def build(args):
         elif status == "Not covered":
             last = "NOT COVERED"
         really = []                       # only what the tests that PASSED really used
-        for t in counted:
+        for t in sorted(mine):
             if outcome_of(t) == "pass":
                 really += [u for u in USED_BY.get(t, []) if u not in really]
         if done_by_hand and "Human inspection" not in really:
@@ -201,6 +201,8 @@ def build(args):
         fully = bool(needed) and all(v.startswith("Yes") for v in needed) and not any(v == "FAIL" for v in layers.values())
         if status == "Automated" and last == "NOT RUN":
             status = "Automated (not yet run)"      # a script exists, but nobody has executed it, so nothing is verified
+        if fully and last.startswith("PASS (automated part only"):
+            last = "PASS (every layer it needs)"
         if status == "Automated" and not fully and last == "PASS":
             last = "PASS (synthetic only)"            # synthetic tests passed; a real-hardware or human layer is still outstanding
         counts[status] = counts.get(status, 0) + 1

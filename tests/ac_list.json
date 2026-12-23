@@ -238,8 +238,8 @@
  {
   "id": "AC-30",
   "ref": "FR-19",
-  "area": "website",
-  "summary": "Given books have shelves, then #/map lists them grouped by bookcase and by row or section, in shelf order.",
+  "area": "scanner",
+  "summary": "Given books have shelves, then the scanner’s Shelf map (the Scan tab, admin only) lists them grouped by bookcase and by row or section, in shelf order.",
   "parts": 1
  },
  {
@@ -252,7 +252,7 @@
  {
   "id": "AC-32",
   "ref": "FR-21",
-  "area": "website",
+  "area": "scanner",
   "summary": "Given shelves named “Hall, row 2” and “Hall, section 2”, then both are grouped under “Hall”.",
   "parts": 1
  },
@@ -329,7 +329,7 @@
   "id": "AC-42",
   "ref": "FR-31",
   "area": "scanner",
-  "summary": "Given a plan is applied, then each book’s shelf and slot are in books.js after a push, and the shelf map shows them after a refresh.",
+  "summary": "Given a plan is applied, then each book’s shelf and slot are in books.js after a push, and the scanner’s shelf map shows them after a refresh.",
   "parts": 2
  },
  {
@@ -459,6 +459,13 @@
   "ref": "NFR-10",
   "area": "scanner",
   "summary": "Given the test suite is run with no internet, then all 42 tests pass.",
+  "parts": 1
+ },
+ {
+  "id": "AC-57",
+  "ref": "FR-19",
+  "area": "website",
+  "summary": "Given a visitor opens the public website, then there is no shelf map: no link to it anywhere, and the old #/map address shows no map. Given a book is on a shelf, then its page shows no map link.",
   "parts": 1
  }
 ]
