@@ -14,7 +14,7 @@ import ac_matrix  # noqa: E402
 ap = argparse.ArgumentParser()
 ap.add_argument("--out", default=str(HERE / "site_results.json"))
 args = ap.parse_args()
-ok, rows = run_modules(["test_site", "test_lending"], args.out, verbose=False, stream=sys.stderr)
+ok, rows = run_modules(["test_site", "test_lending", "test_lending_extra"], args.out, verbose=False, stream=sys.stderr)
 ac_matrix.main(["--tests", str(HERE), "--results", args.out, "--areas", "website", "--out", str(HERE.parent / "COVERAGE-site.md")])
 for r in rows:
     if r["outcome"] == "fail":
