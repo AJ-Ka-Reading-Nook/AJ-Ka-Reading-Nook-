@@ -960,13 +960,12 @@ async function changeBooks(change, message) {
 }
 
 // ---------------------------------------------------------------- lending (private) + loans.json (public)
-var PLANS = { Gold: 1, Platinum: 3, Diamond: 5, Ultimate: 0 };       // books per month; 0 = unlimited
-function planLabel(p) { return p + (PLANS[p] ? ' (' + PLANS[p] + ' book' + (PLANS[p] === 1 ? '' : 's') + ' a month)' : ' (unlimited)'); }
+var PLANS = { Gold: 1, Platinum: 3, Diamond: 5, Ultimate: 0 };       // books out at one time; 0 = unlimited
+function planLabel(p) { return p + (PLANS[p] ? ' (' + PLANS[p] + ' book' + (PLANS[p] === 1 ? '' : 's') + ' at a time)' : ' (unlimited)'); }
 function planChoices() { return Object.keys(PLANS).map(function (p) { return { value: p, label: planLabel(p) }; }); }
-function monthCount(d, name) {         // books this borrower took out in the current calendar month (still out or already returned)
-  var k = String(name || '').toLowerCase().trim(), m = today().slice(0, 7), n = 0;
-  Object.keys(d.loans).forEach(function (id) { var l = d.loans[id]; if (l.borrower.toLowerCase().trim() === k && (l.out || '').slice(0, 7) === m) n++; });
-  d.history.forEach(function (h) { if (h.borrower.toLowerCase().trim() === k && (h.out || '').slice(0, 7) === m) n++; });
+function booksOut(d, name) {           // how many books this borrower has out right now (returned books no longer count)
+  var k = String(name || '').toLowerCase().trim(), n = 0;
+  Object.keys(d.loans).forEach(function (id) { if (d.loans[id].borrower.toLowerCase().trim() === k) n++; });
   return n;
 }
 function emptyLending() { return { loans: {}, holds: {}, history: [], popularBase: {}, popularReset: '', phones: {}, notes: {}, plans: {} }; }
@@ -1178,8 +1177,8 @@ async function runAction(act, b, btn) {
         if (!pv) return null;
         plan = pv.plan;
       }
-      var limit = PLANS[plan] || 0, used = monthCount(LEND, v.who);
-      if (limit && used >= limit && !(await confirmBox('⚠️ Over the plan limit', '<b>' + esc(v.who) + '</b> is on <b>' + esc(plan) + '</b> (' + limit + ' book' + (limit === 1 ? '' : 's') + ' a month) and has already taken out <b>' + used + '</b> this month.<br>Check out anyway?', 'Check out anyway'))) return null;
+      var limit = PLANS[plan] || 0, used = booksOut(LEND, v.who);
+      if (limit && used >= limit && !(await confirmBox('⚠️ Over the plan limit', '<b>' + esc(v.who) + '</b> is on <b>' + esc(plan) + '</b> (' + limit + ' book' + (limit === 1 ? '' : 's') + ' at a time) and already has <b>' + used + '</b> out.<br>Check out anyway?', 'Check out anyway'))) return null;
       await changeLending(function (d) {
         d.plans = d.plans || {}; d.plans[wk] = plan;
         if (d.loans[id]) throw new Error('It is already checked out to ' + d.loans[id].borrower + '.');
@@ -1283,13 +1282,12 @@ function adminView(app, view, arg) {
     LEND.history.forEach(function (x) { names[x.borrower.trim()] = 1; });
     Object.keys(LEND.plans || {}).forEach(function (k) { if (!Object.keys(names).some(function (n) { return n.toLowerCase() === k; })) names[k] = 1; });
     var rowsP = Object.keys(names).map(function (n) {
-      var pl = (LEND.plans || {})[n.toLowerCase().trim()] || '', lim = PLANS[pl] || 0, used = monthCount(LEND, n);
-      var now = Object.keys(LEND.loans).filter(function (id) { return LEND.loans[id].borrower.toLowerCase().trim() === n.toLowerCase().trim(); }).length;
-      return { n: n, pl: pl, lim: lim, used: used, now: now, over: !!(lim && used >= lim) };
+      var pl = (LEND.plans || {})[n.toLowerCase().trim()] || '', lim = PLANS[pl] || 0, now = booksOut(LEND, n);
+      return { n: n, pl: pl, lim: lim, now: now, over: !!(lim && now >= lim) };
     }).sort(function (x, y) { return (y.over - x.over) || x.n.localeCompare(y.n); });
-    app.innerHTML = back + '<h1>🏅 Plans</h1><p class="muted" style="margin-bottom:0.7rem">Who is on which plan, and how many books they have taken this month.</p>' +
-      (rowsP.length ? '<div class="panel"><table class="list"><tr><th>Borrower</th><th>Plan</th><th>This month</th><th>Out now</th><th></th></tr>' + rowsP.map(function (r) {
-        return '<tr><td>' + esc(r.n) + '</td><td>' + (r.pl ? esc(r.pl) : '<span class="muted">none yet</span>') + '</td><td>' + r.used + (r.lim ? ' of ' + r.lim : (r.pl ? ' (unlimited)' : '')) + (r.over ? ' <b class="late">at the limit</b>' : '') + '</td><td>' + r.now + '</td>' +
+    app.innerHTML = back + '<h1>🏅 Plans</h1><p class="muted" style="margin-bottom:0.7rem">Who is on which plan, and how many books they have out now (the limit is books out at one time).</p>' +
+      (rowsP.length ? '<div class="panel"><table class="list"><tr><th>Borrower</th><th>Plan</th><th>Out now</th><th></th></tr>' + rowsP.map(function (r) {
+        return '<tr><td>' + esc(r.n) + '</td><td>' + (r.pl ? esc(r.pl) : '<span class="muted">none yet</span>') + '</td><td>' + r.now + (r.lim ? ' of ' + r.lim : (r.pl ? ' (unlimited)' : '')) + (r.over ? ' <b class="late">at the limit</b>' : '') + '</td>' +
           '<td><button class="btn small grey" data-plan="' + esc(r.n) + '">Change plan</button></td></tr>';
       }).join('') + '</table></div>' : '<div class="empty-note">No borrowers yet.</div>');
     app.querySelectorAll('[data-plan]').forEach(function (btn) { btn.onclick = function () { editPlan(btn.dataset.plan); }; });
@@ -1317,7 +1315,7 @@ function adminView(app, view, arg) {
         '<div class="admin-actions" style="margin-bottom:0.6rem">' + (phone ? '<span style="font-size:13px">📞 +' + esc(phone) + '</span> ' : '<span class="muted" style="font-size:12.5px">No phone saved</span> ') +
         '<button class="btn small grey" data-phone="' + esc(p.name) + '">' + (phone ? '✏️ Change' : '📞 Add phone') + '</button> ' +
         '<a class="btn small" target="_blank" rel="noopener" href="' + waLink(p.name, 'Hi ' + p.name + '! 📚') + '">💬 WhatsApp</a> <button class="btn small grey" data-print="' + esc(p.name) + '">🖨 Print card</button></div>' +
-        '<div class="notebox"><span style="font-size:13px">🏅 ' + (((LEND.plans || {})[key(p.name)]) ? esc(planLabel(LEND.plans[key(p.name)])) + ' · <b>' + monthCount(LEND, p.name) + '</b> this month' : '<span class="muted">No plan yet (asked at the next checkout)</span>') + '</span> <button class="btn small grey" data-plan="' + esc(p.name) + '">Change plan</button></div>' +
+        '<div class="notebox"><span style="font-size:13px">🏅 ' + (((LEND.plans || {})[key(p.name)]) ? esc(planLabel(LEND.plans[key(p.name)])) + ' · <b>' + booksOut(LEND, p.name) + '</b> out now' : '<span class="muted">No plan yet (asked at the next checkout)</span>') + '</span> <button class="btn small grey" data-plan="' + esc(p.name) + '">Change plan</button></div>' +
         '<div class="notebox"><span style="font-size:13px">📝 ' + ((LEND.notes || {})[key(p.name)] ? esc(LEND.notes[key(p.name)]).replace(/\n/g, '<br>') : '<span class="muted">No notes</span>') + '</span> ' +
         '<button class="btn small grey" data-note="' + esc(p.name) + '">' + ((LEND.notes || {})[key(p.name)] ? '✏️ Edit note' : '📝 Add note') + '</button></div>' +
         (p.out.length ? '<table class="list"><tr><th>Out now</th><th>Due</th></tr>' + p.out.map(function (l) { return '<tr><td>' + bookTitle(l.id, l.title) + '</td><td class="' + (isOverdue(l.due) ? 'late' : '') + '">' + fmtDate(l.due) + '</td></tr>'; }).join('') + '</table>' : '') +

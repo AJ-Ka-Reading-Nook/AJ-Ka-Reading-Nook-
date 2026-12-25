@@ -298,8 +298,11 @@ class SiteTest(unittest.TestCase):
         page = self.new_page(); self.open(page)
         self.sign_in(page)
         self.assertEqual(page.evaluate("PLANS"), {"Gold": 1, "Platinum": 3, "Diamond": 5, "Ultimate": 0})
+        # The limit is books out AT ONE TIME. Cara Test (Gold, limit 1) has returned her only book, so give her one that is out now.
+        page.evaluate("() => { LEND.loans['x7'] = {borrower: 'Cara Test', title: 'Made up', out: today(), due: today(), renewals: 0}; }")
         self.go(page, "#/plans")
         row = page.locator("#app tr", has_text="Cara Test").inner_text()
+        self.assertIn("1 of 1", row)
         self.assertIn("at the limit", row)
         self.go(page, "#/book/9780000000073")                                  # "Late Book" is out; use a free one
         self.go(page, "#/book/" + page.evaluate("BOOKS.filter(b => b.title === 'Little Moon')[0]._id"))

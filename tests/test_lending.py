@@ -79,7 +79,8 @@ class LendingTest(BASE):
         self.assertIn("checkin", acts); self.assertIn("renew", acts); self.assertNotIn("checkout", acts)
 
     def test_checkout_over_the_limit_can_be_confirmed_anyway(self):
-        page = self.admin_page("Gold Book One")                       # Cara Test is on Gold and has already taken 1 this month
+        page = self.admin_page("Gold Book One")                       # Cara Test is on Gold (limit 1 book at a time); give her one that is out now
+        page.evaluate("() => { LEND.loans['x8'] = {borrower: 'Cara Test', title: 'Made up', out: today(), due: today(), renewals: 0}; }")
         page.click("[data-act=checkout]"); page.fill("#m-who", "Cara Test"); page.click("#m-ok")
         page.wait_for_selector("#c-yes", timeout=10000)
         self.assertIn("Over the plan limit", page.inner_text("#modal-box"))
@@ -88,12 +89,14 @@ class LendingTest(BASE):
         self.assertEqual(self.lend(page)["loans"][lend_id("Gold Book One")]["borrower"], "Cara Test")
 
     def test_a_plan_change_takes_effect_for_the_next_checkout(self):
-        page = self.new_page(); self.open(page); self.sign_in(page); self.go(page, "#/plans")
+        page = self.new_page(); self.open(page); self.sign_in(page)
+        page.evaluate("() => { LEND.loans['x8'] = {borrower: 'Cara Test', title: 'Made up', out: today(), due: today(), renewals: 0}; }")   # Gold, limit 1, 1 out: at the limit
+        self.go(page, "#/plans")
         page.click('[data-plan="Cara Test"]'); page.select_option("#m-plan", "Platinum"); page.click("#m-ok")
         page.wait_for_function("LEND.plans['cara test'] === 'Platinum'", timeout=15000)
         self.go(page, "#/book/" + lend_id("Gold Book One"))
         page.click("[data-act=checkout]"); page.fill("#m-who", "Cara Test"); page.click("#m-ok")
-        page.wait_for_function("LEND.loans['%s']" % lend_id("Gold Book One"), timeout=15000)      # no warning: 1 of 3 used
+        page.wait_for_function("LEND.loans['%s']" % lend_id("Gold Book One"), timeout=15000)      # no warning: 1 of 3 out
         self.assertEqual(self.lend(page)["loans"][lend_id("Gold Book One")]["borrower"], "Cara Test")
 
     def test_checkout_to_the_person_with_the_hold_clears_the_hold(self):
