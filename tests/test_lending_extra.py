@@ -164,13 +164,22 @@ class LendingExtraTest(BASE):
         self.assertNotIn("lending.lock.json", self.puts)
 
     # ---- Members' Sign in button (the Jetson service is not switched on for the public site yet)
-    def test_the_public_site_has_a_sign_in_button_that_says_it_opens_soon(self):
+    def test_a_copy_away_from_the_real_address_has_sign_in_switched_off(self):
         page = self.new_page(); self.open(page)
         self.assertEqual(page.inner_text("#member-btn").strip(), "Sign in")
-        self.assertEqual(page.evaluate("MEMBERS_API"), "")                      # nothing reaches the Jetson from the public site yet
+        self.assertEqual(page.evaluate("MEMBERS_API"), "")                      # a test copy never reaches the real Jetson
         page.click("#member-btn")
         page.wait_for_function("document.querySelector('#toast').textContent.indexOf('opens soon') >= 0")
         self.assertEqual(page.evaluate("document.querySelectorAll('#m-user').length"), 0)
+
+    def test_only_the_real_site_and_home_copies_talk_to_the_jetson(self):
+        page = self.new_page(); self.open(page)
+        f = lambda h, p: page.evaluate("([h, p]) => membersApiFor(h, p)", [h, p])
+        self.assertEqual(f("aj-ka-reading-nook.github.io", "https:"), "https://localhost-0.tail957bcb.ts.net")
+        self.assertEqual(f("192.168.0.122", "http:"), "http://192.168.0.122:5002")
+        self.assertEqual(f("127.0.0.1", "http:"), "")
+        self.assertEqual(f("evil.example", "https:"), "")
+        self.assertEqual(f("192.168.0.122", "https:"), "")
 
     def test_book_pages_show_no_member_buttons_until_sign_in_is_switched_on(self):
         page = self.new_page(); self.open(page)
@@ -234,6 +243,10 @@ class LendingExtraTest(BASE):
         page = self.new_page(); self.open(page); self.sign_in(page); self.go(page, "#/plans")
         page.click('[data-plan="Asha Test"]'); page.select_option("#m-plan", "Gold"); page.click("#m-ok")
         page.wait_for_function("LEND.plans['asha test'] === 'Gold'", timeout=15000)
+        page.wait_for_selector("#modal.show", state="hidden")
+        n = -1
+        while n != len(self.puts):                                  # the plan change saves twice (lock file, then public list): wait until quiet
+            n = len(self.puts); page.wait_for_timeout(700)
         saves_before = len(self.puts)
         self._checkout_to(page, "Gold Book One", "Asha Test")
         page.wait_for_selector("#c-yes", timeout=10000); page.click("#c-no")

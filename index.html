@@ -492,9 +492,15 @@ function similarBooks(b) {          // every book gets some: tags, author, readi
 
 // ====================================================================== members (customers)
 // Members sign in to the Jetson lending service; it checks passwords and keeps the loans. This page never sees other
-// members' data. MEMBERS_API is empty until the service is switched on for the public; a copy of this site opened on the
-// home network (http://192.168.x.x) uses the Jetson directly, for testing.
-var MEMBERS_API = (location.protocol === 'http:' && /^(localhost|192\.168\.|10\.)/.test(location.hostname)) ? 'http://' + location.hostname + ':5002' : '';
+// members' data. The public site talks to the Jetson through Tailscale Funnel; a copy opened on the home network
+// (http://192.168.x.x) talks to it directly, for testing.
+var MEMBERS_PUBLIC = 'https://localhost-0.tail957bcb.ts.net';   // the members' program on the Jetson, through Tailscale Funnel (nothing else is shared)
+function membersApiFor(host, protocol) {
+  if (host === 'aj-ka-reading-nook.github.io') return MEMBERS_PUBLIC;                                   // the real public site
+  if (protocol === 'http:' && /^(localhost|192\.168\.|10\.)/.test(host)) return 'http://' + host + ':5002';    // a home copy, for testing
+  return '';                                                                                           // anywhere else (test copies): switched off
+}
+var MEMBERS_API = membersApiFor(location.hostname, location.protocol);
 var LENDING_ON_JETSON = !!MEMBERS_API;          // once members borrow on the Jetson, the old lending buttons here step aside
 function memberToken() { try { return sessionStorage.getItem('aj_member') || ''; } catch (e) { return ''; } }
 function setMemberToken(t) { try { if (t) sessionStorage.setItem('aj_member', t); else sessionStorage.removeItem('aj_member'); } catch (e) {} showMemberButton(); }
