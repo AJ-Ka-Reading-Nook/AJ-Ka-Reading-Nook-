@@ -127,7 +127,7 @@ class LendingExtraTest(BASE):
         self.go(page, "#/book/" + tl.lend_id("Late Book"))                                              # a book that is out
         page.click("[data-act=hold]"); page.fill("#m-who", "Cara Test"); page.click("#m-ok")
         page.wait_for_function("LEND.holds['%s']" % tl.lend_id("Late Book"), timeout=15000)
-        self.assertEqual(self.lend(page)["holds"][tl.lend_id("Late Book")]["name"], "Cara Test")
+        self.assertEqual(self.lend(page)["holds"][tl.lend_id("Late Book")][0]["name"], "Cara Test")
         # The save reloads the saved data, which drops the made-up loan above, so Cara now has 0 out and a hold. The hold must not use her only slot.
         self.assertEqual(page.evaluate("booksOut(LEND, 'Cara Test')"), 0)
         self._checkout_to(page, "Gold Book One", "Cara Test")
@@ -141,15 +141,98 @@ class LendingExtraTest(BASE):
             page.click("[data-act=hold]"); page.fill("#m-who", "Cara Test"); page.click("#m-ok")
             page.wait_for_function("LEND.holds['%s']" % tl.lend_id(title), timeout=15000)
         holds = self.lend(page)["holds"]
-        self.assertEqual((holds[tl.lend_id("Late Book")]["name"], holds[tl.lend_id("Soon Book")]["name"]), ("Cara Test", "Cara Test"))
+        self.assertEqual((holds[tl.lend_id("Late Book")][0]["name"], holds[tl.lend_id("Soon Book")][0]["name"]), ("Cara Test", "Cara Test"))
 
-    @unittest.expectedFailure
-    def test_planned_not_built_a_hold_on_a_book_that_is_on_the_shelf_is_refused(self):
-        # Arjun: holds only go on books that are out. Gold Book One is on the shelf. Today the site accepts the hold.
+    def test_a_hold_on_a_shelf_book_with_no_waitlist_checks_it_out_ready_to_ship(self):
+        # Arjun, 25 Dec: if nobody is waiting, a hold checks the book out straight away.
         page = self.new_page(); self.open(page); self.sign_in(page)
         self.go(page, "#/book/" + tl.lend_id("Gold Book One"))
-        acts = page.evaluate("Array.from(document.querySelectorAll('.admin-actions [data-act]')).map(b => b.dataset.act)")
-        self.assertNotIn("hold", acts)                                    # no Hold button on an on-shelf book (the final design may refuse it another way)
+        page.click("[data-act=hold]"); page.fill("#m-who", "Cara Test"); page.click("#m-ok")
+        page.wait_for_function("LEND.loans['%s']" % tl.lend_id("Gold Book One"), timeout=15000)
+        loan = self.lend(page)["loans"][tl.lend_id("Gold Book One")]
+        self.assertEqual((loan["borrower"], loan["ship"]), ("Cara Test", "requested"))
+        self.assertNotIn(tl.lend_id("Gold Book One"), self.lend(page)["holds"])
+
+    def test_a_hold_on_a_shelf_book_at_the_limit_warns_and_cancelling_saves_nothing(self):
+        page = self.new_page(); self.open(page); self.sign_in(page)
+        page.evaluate("() => { LEND.loans['x7'] = {borrower: 'Cara Test', title: 'Made up', out: today(), due: today(), renewals: 0}; }")   # Gold, at the limit
+        self.go(page, "#/book/" + tl.lend_id("Gold Book One"))
+        page.click("[data-act=hold]"); page.fill("#m-who", "Cara Test"); page.click("#m-ok")
+        page.wait_for_selector("#c-no", timeout=10000)
+        self.assertIn("Over the plan limit", page.inner_text("#modal-box")); page.click("#c-no")
+        page.wait_for_timeout(400)
+        self.assertNotIn("lending.lock.json", self.puts)
+
+    # ---- The limit at its exact edges, with real saves (nothing is made up except the borrower's starting loans)
+    def test_each_plan_warns_at_exactly_its_limit_and_not_one_before(self):
+        cases = [("Gold", 0, False), ("Gold", 1, True), ("Platinum", 2, False), ("Platinum", 3, True),
+                 ("Diamond", 4, False), ("Diamond", 5, True), ("Ultimate", 9, False)]
+        for plan, out, expect_warning in cases:
+            with self.subTest(plan=plan, out=out):
+                page = self.new_page(); self.open(page); self.sign_in(page)
+                page.evaluate("""(a) => { LEND.plans['zoe test'] = a.plan;
+                    for (var i = 0; i < a.out; i++) LEND.loans['z' + i] = {borrower: 'Zoe Test', title: 'Made up ' + i, out: today(), due: today(), renewals: 0}; }""",
+                              {"plan": plan, "out": out})
+                self.assertEqual(page.evaluate("booksOut(LEND, 'Zoe Test')"), out)                    # set-up: exactly this many out
+                self._checkout_to(page, "Gold Book One", "Zoe Test")
+                warned, loaned = self._result_of_checkout(page, "Gold Book One")
+                self.assertEqual(warned, expect_warning)
+                self.assertEqual(loaned, not expect_warning)                                        # a warning means no loan yet
+
+    def test_a_full_borrower_is_blocked_then_freed_by_a_return_and_can_borrow_again(self):
+        # Asha Test is on Platinum (limit 3) with Late Book and Zed Book out. Real saves all the way.
+        page = self.new_page(); self.open(page); self.sign_in(page)
+        self._checkout_to(page, "Gold Book One", "Asha Test")                                       # her 3rd book: allowed
+        warned, loaned = self._result_of_checkout(page, "Gold Book One")
+        self.assertFalse(warned); self.assertTrue(loaned)
+        self.assertEqual(page.evaluate("booksOut(LEND, 'Asha Test')"), 3)                           # now exactly at the limit
+        self._checkout_to(page, "Dragon Tide", "Asha Test")                                         # a 4th: warned, then cancelled
+        page.wait_for_selector("#c-yes", timeout=10000); page.click("#c-no")
+        self.assertFalse(page.evaluate("(id) => !!LEND.loans[id]", tl.lend_id("Dragon Tide")))
+        self.go(page, "#/book/" + tl.lend_id("Late Book"))                                          # she returns one
+        page.click("[data-act=checkin]")
+        page.wait_for_function("!LEND.loans['%s']" % tl.lend_id("Late Book"), timeout=15000)
+        self.assertEqual(page.evaluate("booksOut(LEND, 'Asha Test')"), 2)                           # the slot is free at once
+        self._checkout_to(page, "Dragon Tide", "Asha Test")
+        warned, loaned = self._result_of_checkout(page, "Dragon Tide")
+        self.assertFalse(warned); self.assertTrue(loaned)
+
+    def test_the_borrower_name_is_matched_ignoring_capitals_and_spaces_at_the_ends(self):
+        page = self.new_page(); self.open(page); self.sign_in(page); self.go(page, "#/plans")
+        page.click('[data-plan="Asha Test"]'); page.select_option("#m-plan", "Gold"); page.click("#m-ok")      # Asha: Gold, limit 1, two out
+        page.wait_for_function("LEND.plans['asha test'] === 'Gold'", timeout=15000)
+        self._checkout_to(page, "Gold Book One", "  ASHA test ")
+        warned, loaned = self._result_of_checkout(page, "Gold Book One")
+        self.assertTrue(warned); self.assertFalse(loaned)
+
+    @unittest.expectedFailure
+    def test_known_gap_a_doubled_space_inside_a_name_is_still_the_same_person(self):
+        # Today only spaces at the start and end are ignored, so "Asha  Test" (two spaces) is treated as a different person with no plan yet.
+        # Customer IDs will replace name matching; until then this shows how easily one person can become two.
+        page = self.new_page(); self.open(page); self.sign_in(page); self.go(page, "#/plans")
+        page.click('[data-plan="Asha Test"]'); page.select_option("#m-plan", "Gold"); page.click("#m-ok")
+        page.wait_for_function("LEND.plans['asha test'] === 'Gold'", timeout=15000)
+        self._checkout_to(page, "Gold Book One", "Asha  Test")
+        page.wait_for_function("(id) => !!document.querySelector('#c-yes') || !!document.querySelector('#m-plan') || !!LEND.loans[id]", arg=tl.lend_id("Gold Book One"), timeout=15000)
+        self.assertTrue(page.evaluate("!!document.querySelector('#c-yes')"))                  # expected: the over-limit warning for the same person
+
+    def test_cancelling_the_over_limit_warning_saves_nothing(self):
+        page = self.new_page(); self.open(page); self.sign_in(page); self.go(page, "#/plans")
+        page.click('[data-plan="Asha Test"]'); page.select_option("#m-plan", "Gold"); page.click("#m-ok")
+        page.wait_for_function("LEND.plans['asha test'] === 'Gold'", timeout=15000)
+        saves_before = len(self.puts)
+        self._checkout_to(page, "Gold Book One", "Asha Test")
+        page.wait_for_selector("#c-yes", timeout=10000); page.click("#c-no")
+        page.wait_for_timeout(500)
+        self.assertEqual(len(self.puts), saves_before)                                              # no write of any kind
+        self.assertFalse(page.evaluate("(id) => !!LEND.loans[id]", tl.lend_id("Gold Book One")))
+
+    def test_renewing_a_book_does_not_change_the_count(self):
+        page = self.admin_page("Soon Book")
+        before = page.evaluate("booksOut(LEND, 'Ben Test')")
+        page.click("[data-act=renew]"); page.click("#m-ok")
+        page.wait_for_function("LEND.loans['%s'].renewals === 1" % tl.lend_id("Soon Book"), timeout=15000)
+        self.assertEqual(page.evaluate("booksOut(LEND, 'Ben Test')"), before)
 
     # ---- Whole-folder scan for private files (PR-2 / PR-3 target, known gap)
     def test_the_private_file_scan_really_flags_lock_and_env_files(self):

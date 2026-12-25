@@ -99,16 +99,6 @@ class LendingTest(BASE):
         page.wait_for_function("LEND.loans['%s']" % lend_id("Gold Book One"), timeout=15000)      # no warning: 1 of 3 out
         self.assertEqual(self.lend(page)["loans"][lend_id("Gold Book One")]["borrower"], "Cara Test")
 
-    def test_checkout_to_the_person_with_the_hold_clears_the_hold(self):
-        page = self.admin_page("Gold Book One")
-        page.click("[data-act=hold]"); page.fill("#m-who", "Ben Test"); page.click("#m-ok")
-        page.wait_for_function("LEND.holds['%s']" % lend_id("Gold Book One"), timeout=15000)
-        page.click("[data-act=checkout]")
-        self.assertEqual(page.input_value("#m-who"), "Ben Test")        # the form already names the person it is held for
-        page.click("#m-ok")
-        page.wait_for_function("LEND.loans['%s']" % lend_id("Gold Book One"), timeout=15000)
-        self.assertNotIn(lend_id("Gold Book One"), self.lend(page)["holds"])
-
     # ------------------------------------------------------------ Check in
     def test_checkin_moves_the_loan_to_history(self):
         page = self.admin_page("Late Book"); before = len(self.lend(page)["history"])
@@ -117,16 +107,6 @@ class LendingTest(BASE):
         d = self.lend(page); last = d["history"][-1]
         self.assertEqual(len(d["history"]), before + 1)
         self.assertEqual((last["title"], last["borrower"], last["returned"]), ("Late Book", "Asha Test", ts.day(0)))
-
-    def test_checkin_keeps_the_hold_so_the_book_becomes_reserved(self):
-        page = self.admin_page("Soon Book")
-        page.click("[data-act=hold]"); page.fill("#m-who", "Cara Test"); page.click("#m-ok")
-        page.wait_for_function("LEND.holds['%s']" % lend_id("Soon Book"), timeout=15000)
-        page.click("[data-act=checkin]")
-        page.wait_for_function("!LEND.loans['%s']" % lend_id("Soon Book"), timeout=15000)
-        d = self.lend(page)
-        self.assertEqual(d["holds"][lend_id("Soon Book")]["name"], "Cara Test")
-        self.assertEqual(page.evaluate("statusOf(BY_ID['%s'])" % lend_id("Soon Book")), "held")
 
     # ------------------------------------------------------------ Renew
     def test_renew_before_the_due_date_adds_14_days_to_the_due_date(self):
@@ -150,46 +130,143 @@ class LendingTest(BASE):
         self.assertEqual(self.lend(page)["loans"][lend_id("Late Book")]["renewals"], 0)
         self.assertEqual(self.saved_lending(), [])
 
-    # ------------------------------------------------------------ Hold and Release hold
+    # ------------------------------------------------------------ Waitlist (holds), phase 2
+    # Fixtures: Asha Test (Platinum, 2 out), Ben Test (Diamond, has Soon Book), Cara Test (Gold, 0 out).
+    def wait_list(self, page, title, who):
+        page.click("[data-act=hold]"); page.fill("#m-who", who); page.click("#m-ok")
+        page.wait_for_function("(a) => (LEND.holds[a.id] || []).some(h => h.name === a.who)", arg={"id": lend_id(title), "who": who}, timeout=15000)
+        page.wait_for_selector("#modal.show", state="hidden"); page.wait_for_timeout(300)
+
+    def names_waiting(self, page, title):
+        return [h["name"] for h in self.lend(page)["holds"].get(lend_id(title), [])]
+
+    def check_in(self, page, title):
+        page.click("[data-act=checkin]")
+        page.wait_for_function("(id) => LEND.history.some(h => h.id === id && h.returned === today())", arg=lend_id(title), timeout=15000)
+        page.wait_for_selector("#modal.show", state="hidden"); page.wait_for_timeout(300)
+
+    def put_cara_at_her_limit(self, page):
+        """Cara (Gold, limit 1) borrows Gold Book One with a real save, so she is at her limit."""
+        self.go(page, "#/book/" + lend_id("Gold Book One"))
+        page.click("[data-act=checkout]"); page.fill("#m-who", "Cara Test"); page.click("#m-ok")
+        page.wait_for_function("LEND.loans['%s']" % lend_id("Gold Book One"), timeout=15000)
+        page.wait_for_selector("#modal.show", state="hidden"); page.wait_for_timeout(300)
+
+    def test_holds_form_a_waitlist_in_the_order_placed(self):
+        page = self.admin_page("Soon Book")
+        self.wait_list(page, "Soon Book", "Cara Test"); self.wait_list(page, "Soon Book", "Asha Test")
+        self.assertEqual(self.names_waiting(page, "Soon Book"), ["Cara Test", "Asha Test"])
+        self.assertIn("1. Cara Test, 2. Asha Test", page.inner_text(".admin-actions"))
+
+    def test_the_same_person_cannot_join_a_waitlist_twice_or_wait_for_their_own_book(self):
+        page = self.admin_page("Soon Book")
+        self.wait_list(page, "Soon Book", "Cara Test")
+        page.click("[data-act=hold]"); page.fill("#m-who", "cara test "); page.click("#m-ok")
+        page.wait_for_timeout(500); self.assertIn("already on the waitlist", page.inner_text("#modal-box")); page.click("#m-cancel")
+        page.click("[data-act=hold]"); page.fill("#m-who", "Ben Test"); page.click("#m-ok")
+        page.wait_for_timeout(500); self.assertIn("already has this book", page.inner_text("#modal-box")); page.click("#m-cancel")
+        self.assertEqual(self.names_waiting(page, "Soon Book"), ["Cara Test"])
+
     def test_hold_shows_reserved_to_visitors_without_the_name(self):
-        page = self.admin_page("Gold Book One")
-        page.click("[data-act=hold]"); page.fill("#m-who", "Ben Test"); page.click("#m-ok")
-        page.wait_for_function("LEND.holds['%s']" % lend_id("Gold Book One"), timeout=15000)
-        public = self.public_json(page, lambda d: d.get("holds", {}).get(lend_id("Gold Book One")) is True)
-        self.assertNotIn("Ben", json.dumps(public))
+        page = self.admin_page("Soon Book")
+        self.wait_list(page, "Soon Book", "Cara Test")
+        public = self.public_json(page, lambda d: d.get("holds", {}).get(lend_id("Soon Book")) is True)
+        self.assertNotIn("Cara", json.dumps(public))
 
-    def test_release_hold_removes_it(self):
-        page = self.admin_page("Gold Book One")
-        page.click("[data-act=hold]"); page.fill("#m-who", "Ben Test"); page.click("#m-ok")
-        page.wait_for_function("LEND.holds['%s']" % lend_id("Gold Book One"), timeout=15000)
-        page.click("[data-act=release]")
-        page.wait_for_function("!LEND.holds['%s']" % lend_id("Gold Book One"), timeout=15000)
-        self.public_json(page, lambda d: lend_id("Gold Book One") not in d.get("holds", {}) and "updated" in d)
+    def test_removing_someone_from_the_waitlist_keeps_the_others_in_order(self):
+        page = self.admin_page("Soon Book")
+        self.wait_list(page, "Soon Book", "Cara Test"); self.wait_list(page, "Soon Book", "Asha Test")
+        page.click("[data-act=release]"); page.select_option("#m-who", "Cara Test"); page.click("#m-ok")
+        page.wait_for_function("LEND.holds['%s'].length === 1" % lend_id("Soon Book"), timeout=15000)
+        self.assertEqual(self.names_waiting(page, "Soon Book"), ["Asha Test"])
 
-    def test_today_a_second_hold_on_the_same_book_replaces_the_first(self):
-        # This records how the site behaves now (one hold per book). It is not the policy Arjun wants: see the next test.
-        page = self.admin_page("Gold Book One")
-        page.click("[data-act=hold]"); page.fill("#m-who", "Ben Test"); page.click("#m-ok")
-        page.wait_for_function("LEND.holds['%s']" % lend_id("Gold Book One"), timeout=15000)
-        page.wait_for_selector("#modal.show", state="hidden"); page.wait_for_timeout(300)
-        page.evaluate("() => { runAction('hold', BY_ID['%s']); }" % lend_id("Gold Book One"))      # not awaited: the pop-up waits for us
-        page.wait_for_selector("#m-who"); page.fill("#m-who", "Cara Test"); page.click("#m-ok")
-        page.wait_for_function("LEND.holds['%s'].name === 'Cara Test'" % lend_id("Gold Book One"), timeout=15000)
-        self.assertEqual(self.lend(page)["holds"][lend_id("Gold Book One")]["name"], "Cara Test")
+    def test_removing_the_last_person_clears_the_reserved_mark(self):
+        page = self.admin_page("Soon Book")
+        self.wait_list(page, "Soon Book", "Cara Test")
+        page.click("[data-act=release]"); page.click("#m-ok")
+        page.wait_for_function("!LEND.holds['%s']" % lend_id("Soon Book"), timeout=15000)
+        self.public_json(page, lambda d: lend_id("Soon Book") not in d.get("holds", {}) and "updated" in d)
 
-    @unittest.expectedFailure
-    def test_planned_not_built_holds_form_a_waitlist_in_the_order_placed(self):
-        # Arjun's policy: one hold per person, any number of holds per book, served in the order they were placed.
+    def test_a_returned_book_goes_to_the_first_in_line_ready_to_ship(self):
+        page = self.admin_page("Soon Book")
+        self.wait_list(page, "Soon Book", "Cara Test"); self.wait_list(page, "Soon Book", "Asha Test")
+        self.check_in(page, "Soon Book")
+        loan = self.lend(page)["loans"][lend_id("Soon Book")]
+        self.assertEqual((loan["borrower"], loan["ship"], loan["out"], loan["due"]), ("Cara Test", "requested", ts.day(0), ts.day(14)))
+        self.assertTrue(loan["fromWaitlist"])
+        self.assertEqual(self.names_waiting(page, "Soon Book"), ["Asha Test"])          # Asha moves up to first
+        self.assertEqual(self.lend(page)["history"][-1]["borrower"], "Ben Test")         # Ben's loan is archived as usual
+
+    def test_someone_at_their_limit_is_skipped_but_keeps_their_place(self):
+        page = self.new_page(); self.open(page); self.sign_in(page)
+        self.put_cara_at_her_limit(page)
+        self.go(page, "#/book/" + lend_id("Soon Book")); page.wait_for_selector(".admin-actions [data-act]")
+        self.wait_list(page, "Soon Book", "Cara Test"); self.wait_list(page, "Soon Book", "Asha Test")
+        self.check_in(page, "Soon Book")
+        self.assertEqual(self.lend(page)["loans"][lend_id("Soon Book")]["borrower"], "Asha Test")
+        self.assertEqual(self.names_waiting(page, "Soon Book"), ["Cara Test"])
+
+    def test_if_everyone_waiting_is_at_the_limit_the_book_stays_reserved_and_checkout_clears_the_hold(self):
+        page = self.new_page(); self.open(page); self.sign_in(page)
+        self.put_cara_at_her_limit(page)
+        self.go(page, "#/book/" + lend_id("Soon Book")); page.wait_for_selector(".admin-actions [data-act]")
+        self.wait_list(page, "Soon Book", "Cara Test")
+        self.check_in(page, "Soon Book")
+        self.assertNotIn(lend_id("Soon Book"), self.lend(page)["loans"])
+        self.assertEqual(page.evaluate("statusOf(BY_ID['%s'])" % lend_id("Soon Book")), "held")
+        page.click("[data-act=checkout]")
+        self.assertEqual(page.input_value("#m-who"), "Cara Test")                       # the form names the first in line
+        page.click("#m-ok"); page.wait_for_selector("#c-yes", timeout=10000)              # Cara is at her limit: the manager may override
+        self.assertIn("Over the plan limit", page.inner_text("#modal-box")); page.click("#c-yes")
+        page.wait_for_function("LEND.loans['%s']" % lend_id("Soon Book"), timeout=15000)
+        self.assertNotIn(lend_id("Soon Book"), self.lend(page)["holds"])
+
+    def test_giving_a_waitlisted_book_to_someone_else_asks_first(self):
+        page = self.new_page(); self.open(page); self.sign_in(page)
+        self.put_cara_at_her_limit(page)
+        self.go(page, "#/book/" + lend_id("Soon Book")); page.wait_for_selector(".admin-actions [data-act]")
+        self.wait_list(page, "Soon Book", "Cara Test"); self.check_in(page, "Soon Book")
+        page.click("[data-act=checkout]"); page.fill("#m-who", "Asha Test"); page.click("#m-ok")
+        page.wait_for_selector("#c-no", timeout=10000)
+        self.assertIn("first on the waitlist", page.inner_text("#modal-box")); page.click("#c-no")
+        page.wait_for_timeout(400)
+        self.assertNotIn(lend_id("Soon Book"), self.lend(page)["loans"])
+        self.assertEqual(self.names_waiting(page, "Soon Book"), ["Cara Test"])
+
+    def test_an_old_single_hold_is_read_as_a_waitlist_of_one(self):
+        page = self.new_page(); self.open(page)
+        out = page.evaluate("tidyLending({holds: {a: {name: 'Old Style', date: '2026-01-01'}, b: [], c: [{name: 'X', date: 'd'}]}})")
+        self.assertEqual(out["holds"], {"a": [{"name": "Old Style", "date": "2026-01-01"}], "c": [{"name": "X", "date": "d"}]})
+
+    # ------------------------------------------------------------ Shipping
+    def test_a_shipped_checkout_moves_through_shipped_and_delivered_and_the_14_days_start_on_delivery(self):
         page = self.admin_page("Gold Book One")
-        page.click("[data-act=hold]"); page.fill("#m-who", "Ben Test"); page.click("#m-ok")
-        page.wait_for_function("LEND.holds['%s']" % lend_id("Gold Book One"), timeout=15000)
-        page.wait_for_selector("#modal.show", state="hidden"); page.wait_for_timeout(300)
-        page.evaluate("() => { runAction('hold', BY_ID['%s']); }" % lend_id("Gold Book One"))      # not awaited: the pop-up waits for us
-        page.wait_for_selector("#m-who"); page.fill("#m-who", "Cara Test"); page.click("#m-ok")
-        page.wait_for_timeout(1500)
-        holds = self.lend(page)["holds"][lend_id("Gold Book One")]
-        names = [h["name"] for h in holds] if isinstance(holds, list) else [holds["name"]]
-        self.assertEqual(names, ["Ben Test", "Cara Test"])
+        page.click("[data-act=checkout]"); page.fill("#m-who", "Ben Test"); page.fill("#m-due", ts.day(3)); page.click("#m-ok")
+        page.wait_for_function("LEND.loans['%s']" % lend_id("Gold Book One"), timeout=15000)
+        self.assertEqual(self.lend(page)["loans"][lend_id("Gold Book One")]["ship"], "requested")
+        page.wait_for_selector("[data-act=shipped]"); page.click("[data-act=shipped]")
+        page.wait_for_function("LEND.loans['%s'].ship === 'shipped'" % lend_id("Gold Book One"), timeout=15000)
+        page.wait_for_selector("[data-act=delivered]"); page.click("[data-act=delivered]")
+        page.wait_for_function("LEND.loans['%s'].ship === 'delivered'" % lend_id("Gold Book One"), timeout=15000)
+        loan = self.lend(page)["loans"][lend_id("Gold Book One")]
+        self.assertEqual((loan["shipped"], loan["delivered"], loan["due"]), (ts.day(0), ts.day(0), ts.day(14)))
+
+    def test_a_handed_over_checkout_has_no_shipping_steps(self):
+        page = self.admin_page("Gold Book One")
+        page.click("[data-act=checkout]"); page.fill("#m-who", "Ben Test"); page.select_option("#m-how", "hand"); page.click("#m-ok")
+        page.wait_for_function("LEND.loans['%s']" % lend_id("Gold Book One"), timeout=15000)
+        self.assertNotIn("ship", self.lend(page)["loans"][lend_id("Gold Book One")])
+        acts = page.evaluate("Array.from(document.querySelectorAll('.admin-actions [data-act]')).map(b => b.dataset.act)")
+        self.assertNotIn("shipped", acts); self.assertNotIn("delivered", acts)
+
+    def test_a_book_not_yet_delivered_is_never_overdue_and_shows_on_the_to_ship_list(self):
+        page = self.admin_page("Gold Book One")
+        page.click("[data-act=checkout]"); page.fill("#m-who", "Ben Test"); page.fill("#m-due", ts.day(-3)); page.click("#m-ok")
+        page.wait_for_function("LEND.loans['%s']" % lend_id("Gold Book One"), timeout=15000)
+        self.assertFalse(page.evaluate("isLate(LEND.loans['%s'])" % lend_id("Gold Book One")))
+        self.go(page, "#/overdue")
+        self.assertIn("Gold Book One", page.inner_text("#to-ship"))
+        self.assertIn("Late Book", page.inner_text("#app"))                              # an old, delivered loan is still overdue
 
     # ------------------------------------------------------------ Remove
     def test_removing_a_book_that_is_out_warns_then_clears_its_loan_and_hold(self):

@@ -968,6 +968,29 @@ function booksOut(d, name) {           // how many books this borrower has out r
   Object.keys(d.loans).forEach(function (id) { if (d.loans[id].borrower.toLowerCase().trim() === k) n++; });
   return n;
 }
+function sameName(a, b) { return String(a || '').toLowerCase().trim() === String(b || '').toLowerCase().trim(); }
+function queueOf(d, id) { var q = d.holds[id]; return !q ? [] : Array.isArray(q) ? q : [q]; }   // the waitlist, first in line first
+function tidyLending(d) {             // older files kept one hold per book as {name, date}: turn each into a waitlist of one
+  Object.keys(d.holds || {}).forEach(function (id) { var q = queueOf(d, id); if (q.length) d.holds[id] = q.slice(); else delete d.holds[id]; });
+  return d;
+}
+function isDelivered(l) { return !l.ship || l.ship === 'delivered'; }    // loans from before shipping was tracked count as delivered
+function isLate(l) { return isDelivered(l) && isOverdue(l.due); }
+function canTakeAnother(d, name) {    // is this borrower on a plan and under its limit right now?
+  var pl = (d.plans || {})[String(name).toLowerCase().trim()]; if (!pl) return false;
+  return !PLANS[pl] || booksOut(d, name) < PLANS[pl];
+}
+function serveWaitlist(d, id, title) {  // a returned book goes to the first person in line who is under their limit; anyone skipped keeps their place
+  var q = queueOf(d, id);
+  for (var i = 0; i < q.length; i++) {
+    if (!canTakeAnother(d, q[i].name)) continue;
+    d.loans[id] = { borrower: q[i].name, title: title, out: today(), due: addDays(today(), LOAN_DAYS), renewals: 0, ship: 'requested', fromWaitlist: true };
+    var who = q[i].name; q.splice(i, 1);
+    if (q.length) d.holds[id] = q; else delete d.holds[id];
+    return who;
+  }
+  return '';
+}
 function emptyLending() { return { loans: {}, holds: {}, history: [], popularBase: {}, popularReset: '', phones: {}, notes: {}, plans: {} }; }
 function borrowCounts(d) {          // how many times each book has been borrowed, ever
   var counts = {};
@@ -988,7 +1011,7 @@ function showLending(d) { LEND = d; var p = publicLoans(d); LOANS = { loans: p.l
 async function loadLending() {
   try {
     var cur = await ghGet('lending.lock.json');
-    showLending(Object.assign(emptyLending(), await decryptJson(A.key, JSON.parse(cur.text))));
+    showLending(tidyLending(Object.assign(emptyLending(), await decryptJson(A.key, JSON.parse(cur.text)))));
   } catch (e) {
     if (e.missing) showLending(emptyLending()); else throw e;
   }
@@ -1022,7 +1045,7 @@ async function resetPopular(reset) {
 async function changeLending(change, message) {
   var result = null, salt = A.salt;
   await updateFile('lending.lock.json', async function (text) {
-    var d = text ? Object.assign(emptyLending(), await decryptJson(A.key, JSON.parse(text))) : emptyLending();
+    var d = tidyLending(text ? Object.assign(emptyLending(), await decryptJson(A.key, JSON.parse(text))) : emptyLending());
     if (change(d) === false) return null;
     result = d;
     var lock = await encryptJson(A.key, d);
@@ -1133,13 +1156,16 @@ function onAdminChange() {
 // ---------------------------------------------------------------- buttons on a book page
 function adminActionsHtml(b) {
   if (!A || !LEND) return '';
-  var loan = LEND.loans[b._id], hold = LEND.holds[b._id], html = '<div class="admin-actions">';
+  var loan = LEND.loans[b._id], q = queueOf(LEND, b._id), html = '<div class="admin-actions">';
   if (loan) {
-    html += '<div style="width:100%;font-size:12.5px">📕 With <b>' + esc(loan.borrower) + '</b> since ' + fmtDate(loan.out) + ', due <span class="' + (isOverdue(loan.due) ? 'late' : '') + '">' + fmtDate(loan.due) + '</span>' + (loan.renewals ? ' · renewed ' + loan.renewals + '×' : '') + '</div>' +
-      '<button class="btn" data-act="checkin">✅ Check in</button><button class="btn" data-act="renew">🔄 Renew</button>';
-  } else html += '<button class="btn" data-act="checkout">📤 Check out</button>';
-  if (hold) html += '<div style="width:100%;font-size:12.5px">🔖 Reserved for <b>' + esc(hold.name) + '</b></div><button class="btn orange" data-act="release">Release hold</button>';
-  else html += '<button class="btn orange" data-act="hold">🔖 Hold</button>';
+    var shipNote = loan.ship === 'requested' ? ' · 🚚 <b>to ship</b>' : loan.ship === 'shipped' ? ' · 🚚 shipped ' + fmtDate(loan.shipped) + ', not delivered yet' : '';
+    html += '<div style="width:100%;font-size:12.5px">📕 With <b>' + esc(loan.borrower) + '</b> since ' + fmtDate(loan.out) + ', due <span class="' + (isLate(loan) ? 'late' : '') + '">' + fmtDate(loan.due) + '</span>' + (loan.renewals ? ' · renewed ' + loan.renewals + '×' : '') + shipNote + '</div>';
+    if (loan.ship === 'requested') html += '<button class="btn" data-act="shipped">🚚 Mark shipped</button>';
+    if (loan.ship === 'requested' || loan.ship === 'shipped') html += '<button class="btn" data-act="delivered">📦 Mark delivered</button>';
+    html += '<button class="btn" data-act="checkin">✅ Check in</button><button class="btn" data-act="renew">🔄 Renew</button>';
+    html += '<button class="btn orange" data-act="hold">🔖 Add to waitlist</button>';
+  } else html += '<button class="btn" data-act="checkout">📤 Check out</button><button class="btn orange" data-act="hold">🔖 Hold</button>';
+  if (q.length) html += '<div style="width:100%;font-size:12.5px">🔖 Waitlist: ' + q.map(function (h, i) { return (i + 1) + '. <b>' + esc(h.name) + '</b>'; }).join(', ') + '</div><button class="btn orange" data-act="release">Remove from waitlist</button>';
   html += '<button class="btn grey" data-act="edit">✏️ Edit</button><button class="btn red" data-act="remove">🗑 Remove</button></div>';
   return html;
 }
@@ -1153,49 +1179,68 @@ function allBorrowers() {
   function add(n) { if (n && !seen[n.toLowerCase()]) { seen[n.toLowerCase()] = 1; names.push(n); } }
   Object.keys(LEND.loans).forEach(function (id) { add(LEND.loans[id].borrower); });
   LEND.history.forEach(function (h) { add(h.borrower); });
-  Object.keys(LEND.holds).forEach(function (id) { add(LEND.holds[id].name); });
+  Object.keys(LEND.holds).forEach(function (id) { queueOf(LEND, id).forEach(function (h) { add(h.name); }); });
   return names.sort();
 }
 async function guarded(work) {
   try { return await work(); }
   catch (e) { if (e.status === 401) { A = null; clearSession(); onAdminChange(); } toast('❌ ' + e.message, true); return null; }
 }
+async function planAndLimitOk(who) {   // asks for the plan the first time; warns at the limit (the manager may go ahead). Returns the plan, or null to stop.
+  var wk = who.toLowerCase().trim(), plan = (LEND.plans || {})[wk];
+  if (!plan) {
+    var pv = await askForm('🏅 Which plan is ' + who + ' on?', [{ name: 'plan', label: 'Membership plan', choices: planChoices(), value: 'Gold' }], 'Save plan', { intro: 'Asked once, then saved on their card (you can change it in 👥 Borrowers).' });
+    if (!pv) return null;
+    plan = pv.plan;
+  }
+  var limit = PLANS[plan] || 0, used = booksOut(LEND, who);
+  if (limit && used >= limit && !(await confirmBox('⚠️ Over the plan limit', '<b>' + esc(who) + '</b> is on <b>' + esc(plan) + '</b> (' + limit + ' book' + (limit === 1 ? '' : 's') + ' at a time) and already has <b>' + used + '</b> out.<br>Check out anyway?', 'Check out anyway'))) return null;
+  return plan;
+}
 async function runAction(act, b, btn) {
   var id = b._id, title = b.title;
   if (btn) btn.disabled = true;
   var done = await guarded(async function () {
     if (act === 'checkout') {
-      var hold = LEND.holds[id];
+      var hold = queueOf(LEND, id)[0];
       var v = await askForm('📤 Check out', [
         { name: 'who', label: 'Who is borrowing it?', list: allBorrowers(), value: hold ? hold.name : '' },
-        { name: 'due', label: 'Due back', type: 'date', value: addDays(today(), LOAN_DAYS) },
-        { name: 'phone', label: 'Phone / WhatsApp (optional, saved privately; leave empty to keep the saved number)', value: '', required: false, placeholder: '+91 98765 43210' }], 'Check out', { intro: '<b>' + esc(title) + '</b>' + (hold ? '<br>🔖 Reserved for ' + esc(hold.name) : '') });
+        { name: 'how', label: 'How does it reach them?', choices: [{ value: 'ship', label: '🚚 Ship it (the 14 days start when it is delivered)' }, { value: 'hand', label: '🤝 Hand it over now' }], value: 'ship' },
+        { name: 'due', label: 'Due back (if shipped, worked out again on delivery)', type: 'date', value: addDays(today(), LOAN_DAYS) },
+        { name: 'phone', label: 'Phone / WhatsApp (optional, saved privately; leave empty to keep the saved number)', value: '', required: false, placeholder: '+91 98765 43210' }], 'Check out', { intro: '<b>' + esc(title) + '</b>' + (hold ? '<br>🔖 First on the waitlist: ' + esc(hold.name) : '') });
       if (!v) return null;
-      var wk = v.who.toLowerCase().trim(), plan = (LEND.plans || {})[wk];
-      if (!plan) {                        // first time: ask which membership plan (saved from then on)
-        var pv = await askForm('🏅 Which plan is ' + v.who + ' on?', [{ name: 'plan', label: 'Membership plan', choices: planChoices(), value: 'Gold' }], 'Save plan', { intro: 'Asked once, then saved on their card (you can change it in 👥 Borrowers).' });
-        if (!pv) return null;
-        plan = pv.plan;
-      }
-      var limit = PLANS[plan] || 0, used = booksOut(LEND, v.who);
-      if (limit && used >= limit && !(await confirmBox('⚠️ Over the plan limit', '<b>' + esc(v.who) + '</b> is on <b>' + esc(plan) + '</b> (' + limit + ' book' + (limit === 1 ? '' : 's') + ' at a time) and already has <b>' + used + '</b> out.<br>Check out anyway?', 'Check out anyway'))) return null;
+      if (hold && !sameName(hold.name, v.who) && !(await confirmBox('🔖 Someone is waiting', '<b>' + esc(hold.name) + '</b> is first on the waitlist for this book.<br>Give it to <b>' + esc(v.who) + '</b> instead?', 'Check out anyway'))) return null;
+      var wk = v.who.toLowerCase().trim(), plan = await planAndLimitOk(v.who);
+      if (!plan) return null;
       await changeLending(function (d) {
         d.plans = d.plans || {}; d.plans[wk] = plan;
         if (d.loans[id]) throw new Error('It is already checked out to ' + d.loans[id].borrower + '.');
         d.loans[id] = { borrower: v.who, title: title, out: today(), due: v.due, renewals: 0 };
+        if (v.how === 'ship') d.loans[id].ship = 'requested';
         var ph = normalizePhone(v.phone); if (ph) { d.phones = d.phones || {}; d.phones[v.who.toLowerCase().trim()] = ph; }
-        if (d.holds[id] && d.holds[id].name.toLowerCase() === v.who.toLowerCase()) delete d.holds[id];
+        var wq = queueOf(d, id).filter(function (h) { return !sameName(h.name, v.who); });
+        if (wq.length) d.holds[id] = wq; else delete d.holds[id];
       }, 'Check out: ' + title);
       return '📤 Checked out to ' + v.who;
     }
     if (act === 'checkin') {
-      var who = LEND.loans[id] && LEND.loans[id].borrower, hold2 = LEND.holds[id];
+      var who = LEND.loans[id] && LEND.loans[id].borrower, next = '';
       await changeLending(function (d) {
         var l = d.loans[id]; if (!l) return false;
         d.history.push({ id: id, title: l.title || title, borrower: l.borrower, out: l.out, due: l.due, returned: today(), renewals: l.renewals || 0 });
         delete d.loans[id];
+        next = serveWaitlist(d, id, l.title || title);
       }, 'Check in: ' + title);
-      return '✅ Checked in' + (who ? ' from ' + who : '') + (hold2 ? ' · 🔖 now reserved for ' + hold2.name : '');
+      var left = queueOf(LEND, id).length;
+      return '✅ Checked in' + (who ? ' from ' + who : '') + (next ? ' · 🚚 now loaned to ' + next + ', ready to ship' : left ? ' · 🔖 everyone waiting is at their limit, so it stays reserved' : '');
+    }
+    if (act === 'shipped' || act === 'delivered') {
+      await changeLending(function (d) {
+        var l = d.loans[id]; if (!l) return false;
+        if (act === 'shipped') { l.ship = 'shipped'; l.shipped = today(); }
+        else { l.ship = 'delivered'; l.delivered = today(); l.due = addDays(today(), LOAN_DAYS); }
+      }, (act === 'shipped' ? 'Shipped: ' : 'Delivered: ') + title);
+      return act === 'shipped' ? '🚚 Marked shipped' : '📦 Delivered · due ' + fmtDate(addDays(today(), LOAN_DAYS));
     }
     if (act === 'renew') {
       var loan = LEND.loans[id];
@@ -1206,14 +1251,40 @@ async function runAction(act, b, btn) {
       return '🔄 Renewed until ' + fmtDate(v2.due);
     }
     if (act === 'hold') {
-      var v3 = await askForm('🔖 Hold', [{ name: 'who', label: 'Reserved for', list: allBorrowers() }], 'Hold it', { intro: '<b>' + esc(title) + '</b><br>Visitors only see “Reserved”, never the name.' });
+      var free = !LEND.loans[id] && !queueOf(LEND, id).length;     // on the shelf and nobody waiting: a hold checks it out straight away
+      var v3 = await askForm('🔖 Hold', [{ name: 'who', label: free ? 'Who wants it?' : 'Who is waiting for it?', list: allBorrowers() }], free ? 'Hold (checks it out)' : 'Add to waitlist', { intro: '<b>' + esc(title) + '</b><br>' + (free ? 'Nobody is waiting, so it is checked out to them now, ready to ship.' : 'They join the waitlist. Visitors only see “Reserved”, never the name.'),
+        check: async function (v) {
+          if (LEND.loans[id] && sameName(LEND.loans[id].borrower, v.who)) return v.who + ' already has this book.';
+          if (queueOf(LEND, id).some(function (h) { return sameName(h.name, v.who); })) return v.who + ' is already on the waitlist for this book.';
+          return '';
+        } });
       if (!v3) return null;
-      await changeLending(function (d) { d.holds[id] = { name: v3.who, date: today() }; }, 'Hold: ' + title);
-      return '🔖 Reserved for ' + v3.who;
+      if (free) {
+        var hp = await planAndLimitOk(v3.who); if (!hp) return null;
+        await changeLending(function (d) {
+          if (d.loans[id] || queueOf(d, id).length) throw new Error('Someone else got there first. Reload the page.');
+          d.plans = d.plans || {}; d.plans[v3.who.toLowerCase().trim()] = hp;
+          d.loans[id] = { borrower: v3.who, title: title, out: today(), due: addDays(today(), LOAN_DAYS), renewals: 0, ship: 'requested' };
+        }, 'Hold (checked out): ' + title);
+        return '📤 Nobody was waiting, so it is checked out to ' + v3.who + ', ready to ship';
+      }
+      var place = 0;
+      await changeLending(function (d) {
+        var q = queueOf(d, id).slice(); if (q.some(function (h) { return sameName(h.name, v3.who); })) return false;
+        q.push({ name: v3.who, date: today() }); d.holds[id] = q; place = q.length;
+      }, 'Hold: ' + title);
+      return '🔖 ' + v3.who + ' is number ' + place + ' on the waitlist';
     }
     if (act === 'release') {
-      await changeLending(function (d) { if (!d.holds[id]) return false; delete d.holds[id]; }, 'Release hold: ' + title);
-      return '🔖 Hold released';
+      var wl = queueOf(LEND, id);
+      var v5 = await askForm('Remove from the waitlist', [{ name: 'who', label: 'Who should come off it?', choices: wl.map(function (h) { return h.name; }), value: wl.length ? wl[0].name : '' }], 'Remove', { intro: '<b>' + esc(title) + '</b>' });
+      if (!v5) return null;
+      await changeLending(function (d) {
+        var q = queueOf(d, id), rest = q.filter(function (h) { return !sameName(h.name, v5.who); });
+        if (rest.length === q.length) return false;
+        if (rest.length) d.holds[id] = rest; else delete d.holds[id];
+      }, 'Release hold: ' + title);
+      return '🔖 ' + v5.who + ' is off the waitlist';
     }
     if (act === 'edit') {
       var v4 = await askForm('✏️ Edit book', [
@@ -1264,9 +1335,11 @@ function adminView(app, view, arg) {
   var loans = Object.keys(LEND.loans).map(function (id) { return Object.assign({ id: id }, LEND.loans[id]); });
   function key(n) { return n.toLowerCase().trim(); }
   if (view === 'overdue') {
-    var late = loans.filter(function (l) { return isOverdue(l.due); }).sort(function (a, b) { return a.due.localeCompare(b.due); });
-    var soonList = dueSoon(loans);
-    app.innerHTML = back + '<h1>⏰ Overdue</h1>' + (soonList.length ? '<div class="panel"><h2>🔔 Due soon</h2><table class="list"><tr><th>Book</th><th>Who</th><th>Due</th><th></th></tr>' + soonList.map(function (l) {
+    var late = loans.filter(isLate).sort(function (a, b) { return a.due.localeCompare(b.due); });
+    var soonList = dueSoon(loans), toShip = loans.filter(function (l) { return !isDelivered(l); });
+    app.innerHTML = back + '<h1>⏰ Overdue</h1>' + (toShip.length ? '<div class="panel" id="to-ship"><h2>🚚 To ship or on the way</h2><table class="list"><tr><th>Book</th><th>Who</th><th>Status</th></tr>' + toShip.map(function (l) {
+      return '<tr><td>' + bookTitle(l.id, l.title) + '</td><td>' + esc(l.borrower) + '</td><td>' + (l.ship === 'requested' ? 'to ship' + (l.fromWaitlist ? ' (from the waitlist)' : '') : 'shipped ' + fmtDate(l.shipped)) + '</td></tr>';
+    }).join('') + '</table></div>' : '') + (soonList.length ? '<div class="panel"><h2>🔔 Due soon</h2><table class="list"><tr><th>Book</th><th>Who</th><th>Due</th><th></th></tr>' + soonList.map(function (l) {
       var n = daysBetween(today(), l.due);
       return '<tr><td>' + bookTitle(l.id, l.title) + '</td><td>' + esc(l.borrower) + noteMark(l.borrower) + '</td><td>' + fmtDate(l.due) + '<br><small>' + (n === 0 ? 'today' : n === 1 ? 'tomorrow' : 'in ' + n + ' days') + '</small></td>' +
         '<td><a class="btn small" target="_blank" rel="noopener" href="' + waLink(l.borrower, soonText(l)) + '">💬 WhatsApp</a></td></tr>';
@@ -1305,7 +1378,7 @@ function adminView(app, view, arg) {
     function person(n) { var k = key(n); return people[k] = people[k] || { name: n, out: [], past: [] }; }
     loans.forEach(function (l) { person(l.borrower).out.push(l); });
     LEND.history.forEach(function (h) { person(h.borrower).past.push(h); });
-    Object.keys(LEND.holds).forEach(function (id) { person(LEND.holds[id].name); });
+    Object.keys(LEND.holds).forEach(function (id) { queueOf(LEND, id).forEach(function (h) { person(h.name); }); });
     var list = Object.keys(people).map(function (k) { return people[k]; }).sort(function (a, b) { return a.name.localeCompare(b.name); });
     if (arg) { list = list.filter(function (p) { return key(p.name) === key(arg); }); }
     app.innerHTML = back + '<h1>👥 Borrowers</h1>' + (list.length ? list.map(function (p) {
@@ -1334,7 +1407,7 @@ function adminView(app, view, arg) {
     var thisMonth = loans.concat(LEND.history).filter(function (l) { return (l.out || '').slice(0, 7) === month; }).length;
     var out = loans.slice().sort(function (a, b) { return a.due.localeCompare(b.due); });
     app.innerHTML = back + '<h1>📊 Reports</h1><div class="tiles"><div class="tile"><b>' + loans.length + '</b>out now</div><div class="tile"><b>' +
-      loans.filter(function (l) { return isOverdue(l.due); }).length + '</b>overdue</div><div class="tile"><b>' + thisMonth + '</b>loans this month</div><div class="tile"><b>' +
+      loans.filter(isLate).length + '</b>overdue</div><div class="tile"><b>' + thisMonth + '</b>loans this month</div><div class="tile"><b>' +
       (loans.length + LEND.history.length) + '</b>loans ever</div></div>' +
       '<div class="panel"><h2>📕 Out now</h2>' + (out.length ? '<table class="list"><tr><th>Book</th><th>Who</th><th>Due</th></tr>' + out.map(function (l) {
         return '<tr><td>' + bookTitle(l.id, l.title) + '</td><td><a href="#/borrowers/' + encodeURIComponent(l.borrower) + '">' + esc(l.borrower) + '</a></td><td class="' + (isOverdue(l.due) ? 'late' : '') + '">' + fmtDate(l.due) + '</td></tr>'; }).join('') + '</table>' : '<div class="muted">Nothing is out.</div>') + '</div>' +
@@ -1443,7 +1516,7 @@ async function bulkShelf(ids, label) {
   });
 }
 function dueSoon(loans) {          // books due today, tomorrow or the day after
-  return loans.filter(function (l) { var n = daysBetween(today(), l.due); return n >= 0 && n <= 2; }).sort(function (a, b) { return a.due.localeCompare(b.due); });
+  return loans.filter(function (l) { var n = daysBetween(today(), l.due); return isDelivered(l) && n >= 0 && n <= 2; }).sort(function (a, b) { return a.due.localeCompare(b.due); });
 }
 function soonText(l) {
   var n = daysBetween(today(), l.due), when = n === 0 ? 'due back today' : n === 1 ? 'due back tomorrow (' + fmtDate(l.due) + ')' : 'due back in 2 days (' + fmtDate(l.due) + ')';
