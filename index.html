@@ -27,6 +27,8 @@
   .topbar-logo svg { width: 24px; height: 24px; fill: white; }
   .topbar-title { font-size: 15px; font-weight: 600; color: white !important; padding: 0 0.75rem; flex: 1; }
   .topbar-count { font-size: 11px; color: rgba(255,255,255,0.85); padding: 0 0.5rem; white-space: nowrap; }
+  .signin { background: white; color: var(--teal, #1f6f6b); border: none; border-radius: 17px; height: 34px; padding: 0 14px; font-weight: 700; font-size: 14px; margin-right: 0.5rem; cursor: pointer; white-space: nowrap; }
+  .member-grid { display: grid; grid-template-columns: max-content 1fr; gap: 6px 14px; font-size: 14px; } .member-grid b.k { color: var(--muted, #777); font-weight: 600; }
   .round { background: rgba(255,255,255,0.15); border: none; color: white; width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 0.5rem; font-size: 16px; }
 
   .adminbar { background: var(--teal-dark); color: white; padding: 0.4rem 0.75rem; display: none; gap: 0.4rem; flex-wrap: wrap; align-items: center; font-size: 12px; }
@@ -154,6 +156,7 @@
 <div class="topbar">
   <a class="topbar-logo" href="#/" title="Home"><svg viewBox="0 0 24 24"><path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-1 14H7v-2h10v2zm0-4H7v-2h10v2zm0-4H7V6h10v2z"/></svg></a>
   <a class="topbar-title" href="#/">AJ Ka Reading Nook</a>
+  <button class="signin" id="member-btn" title="Members: sign in to borrow books and see your page">Sign in</button>
   <button class="round" id="admin-btn" title="Admin sign in">🔑</button>
   <button class="round" id="dark-toggle" title="Toggle dark mode">🌙</button>
   <span class="topbar-count" id="topbar-count"></span>
@@ -333,7 +336,8 @@ function popularHtml() {
 
 async function loadPublicLoans() {
   try {
-    var r = await fetch('loans.json?t=' + Date.now(), { cache: 'no-store' });
+    var r = MEMBERS_API ? await fetch(MEMBERS_API + '/availability.json?t=' + Date.now(), { cache: 'no-store' }).catch(function () { return { ok: false }; }) : { ok: false };
+    if (!r.ok) r = await fetch('loans.json?t=' + Date.now(), { cache: 'no-store' });
     if (r.ok) { var j = await r.json(); LOANS = { loans: j.loans || {}, holds: j.holds || {}, popular: j.popular || {} }; }
   } catch (e) { /* no loans.json yet: nothing is on loan */ }
   LOANS_LOADED = true;
@@ -486,6 +490,109 @@ function similarBooks(b) {          // every book gets some: tags, author, readi
   return out;
 }
 
+// ====================================================================== members (customers)
+// Members sign in to the Jetson lending service; it checks passwords and keeps the loans. This page never sees other
+// members' data. MEMBERS_API is empty until the service is switched on for the public; a copy of this site opened on the
+// home network (http://192.168.x.x) uses the Jetson directly, for testing.
+var MEMBERS_API = (location.protocol === 'http:' && /^(localhost|192\.168\.|10\.)/.test(location.hostname)) ? 'http://' + location.hostname + ':5002' : '';
+var LENDING_ON_JETSON = !!MEMBERS_API;          // once members borrow on the Jetson, the old lending buttons here step aside
+function memberToken() { try { return sessionStorage.getItem('aj_member') || ''; } catch (e) { return ''; } }
+function setMemberToken(t) { try { if (t) sessionStorage.setItem('aj_member', t); else sessionStorage.removeItem('aj_member'); } catch (e) {} showMemberButton(); }
+function showMemberButton() { var b = $('#member-btn'); if (b) b.textContent = memberToken() ? '👤 My page' : 'Sign in'; }
+async function membersCall(path, body) {
+  if (!MEMBERS_API) throw new Error('Member sign-in is not open yet.');
+  var tok = memberToken(), h = { 'Content-Type': 'application/json' };
+  if (tok) h.Authorization = 'Bearer ' + tok;
+  var r;
+  try { r = await fetch(MEMBERS_API + path, body === undefined ? { headers: h } : { method: 'POST', headers: h, body: JSON.stringify(body) }); }
+  catch (e) { throw new Error('The library could not be reached. Please try again in a while.'); }
+  var j = {}; try { j = await r.json(); } catch (e) {}
+  if (r.status === 401) setMemberToken('');
+  if (!r.ok || !j.ok) throw new Error(j.error || 'Something went wrong. Please try again.');
+  return j;
+}
+async function memberButton() {
+  if (memberToken()) { location.hash = '#/me'; return; }
+  if (!MEMBERS_API) { toast('Member sign-in opens soon.'); return; }
+  var v = await askForm('Sign in', [{ name: 'user', label: 'Username', autocomplete: 'username' }, { name: 'pw', label: 'Password', type: 'password' }], 'Sign in', {
+    intro: 'For members of AJ Ka Reading Nook. New? Fill in the sign-up form; after your payment is checked we email you a link to choose your password.',
+    check: async function (v) {
+      try { var j = await membersCall('/api/login', { username: v.user, password: v.pw }); setMemberToken(j.token); return ''; }
+      catch (e) { return e.message; }
+    } });
+  if (v) { toast('👋 Signed in'); location.hash = '#/me'; }
+}
+async function memberSignOut() { try { await membersCall('/api/logout', {}); } catch (e) {} setMemberToken(''); toast('Signed out'); location.hash = '#/'; }
+async function viewMember(app) {
+  document.title = 'My page · AJ Ka Reading Nook';
+  if (!memberToken()) { app.innerHTML = '<div class="empty-note">Please sign in to see your page. <button class="btn" onclick="memberButton()">Sign in</button></div>'; return; }
+  app.innerHTML = '<div class="empty-note">⏳ Loading your page…</div>';
+  var m;
+  try { m = (await membersCall('/api/me')).me; }
+  catch (e) { app.innerHTML = '<div class="empty-note">' + esc(e.message) + ' <button class="btn" onclick="memberButton()">Sign in</button></div>'; return; }
+  var shipWord = { requested: '📦 being packed', shipped: '🚚 on its way', delivered: '📖 with you' };
+  app.innerHTML = '<p class="crumb"><a href="#/">← Back to the catalog</a></p><h1>👤 Hi ' + esc(m.name) + '</h1>' +
+    '<div class="panel" id="member-card"><div class="member-grid">' +
+    '<b class="k">Name</b><span>' + esc(m.name) + '</span>' +
+    '<b class="k">Contact</b><span>' + esc(m.email) + (m.phone ? ' · ' + esc(m.phone) : '') + '</span>' +
+    '<b class="k">Address</b><span>' + (m.address ? esc(m.address) : '—') + '</span>' +
+    '<b class="k">Plan</b><span>' + esc(m.plan) + ' (' + (m.limit ? m.limit + ' book' + (m.limit === 1 ? '' : 's') + ' at a time' : 'unlimited') + ', ' + (m.term === 'month' ? 'monthly' : 'yearly') + ')</span>' +
+    '<b class="k">You can borrow now</b><span id="m-can">' + (m.can_borrow === null ? 'as many as you like' : '<b>' + m.can_borrow + '</b> more book' + (m.can_borrow === 1 ? '' : 's') + ' (' + m.out + ' out)') + '</span>' +
+    '<b class="k">Membership</b><span id="m-renew">' + (m.end ? '<b>' + m.days_left + '</b> day' + (m.days_left === 1 ? '' : 's') + ' left · renew by ' + fmtDate(m.end) : 'dates not set yet') + '</span>' +
+    '</div></div>' +
+    '<div class="panel"><h2>📚 Your books</h2>' + (m.loans.length ? '<table class="list"><tr><th>Book</th><th>Status</th><th>Due back</th></tr>' + m.loans.map(function (l) {
+      var delivered = !l.ship || l.ship === 'delivered';
+      return '<tr><td>' + (BY_ID[l.book_id] ? '<a href="' + bookLink(BY_ID[l.book_id]) + '">' + esc(l.title) + '</a>' : esc(l.title)) + '</td><td>' + (shipWord[l.ship || 'delivered']) + '</td><td>' +
+        (delivered ? '<span class="' + (isOverdue(l.due) ? 'late' : '') + '">' + fmtDate(l.due) + '</span>' : '14 days after it arrives') + '</td></tr>';
+    }).join('') + '</table>' : '<div class="muted">No books out. Find one in the catalog and press 📚 Borrow.</div>') + '</div>' +
+    (m.waiting.length ? '<div class="panel"><h2>🔖 Waitlists</h2><table class="list">' + m.waiting.map(function (w) {
+      return '<tr><td>' + esc(w.title) + '</td><td>number ' + w.place + ' in line</td><td><button class="btn small grey" data-leave="' + esc(w.book_id) + '">Leave waitlist</button></td></tr>';
+    }).join('') + '</table></div>' : '') +
+    '<p><a class="btn" href="#/">📚 Find a book</a> <button class="btn grey" id="m-out">Sign out</button></p>';
+  $('#m-out').onclick = memberSignOut;
+  app.querySelectorAll('[data-leave]').forEach(function (b) {
+    b.onclick = async function () {
+      b.disabled = true;
+      try { await membersCall('/api/cancel', { book: b.dataset.leave }); toast('You left that waitlist'); await loadPublicLoans(); viewMember(app); }
+      catch (e) { toast('❌ ' + e.message, true); b.disabled = false; }
+    };
+  });
+}
+function memberActionsHtml(b) {
+  if (!MEMBERS_API || A) return '';
+  var st = statusOf(b);
+  if (!memberToken()) return '<div class="admin-actions member-actions"><button class="btn" data-mact="signin">Sign in to borrow</button></div>';
+  return '<div class="admin-actions member-actions"><button class="btn" data-mact="borrow">' + (st === 'in' ? '📚 Borrow' : '🔖 Join waitlist') + '</button></div>';
+}
+function bindMemberActions(b) {
+  document.querySelectorAll('.member-actions [data-mact]').forEach(function (btn) {
+    btn.onclick = async function () {
+      if (btn.dataset.mact === 'signin') { await memberButton(); return; }
+      btn.disabled = true;
+      try {
+        var r = await membersCall('/api/borrow', { book: b._id });
+        toast(r.result === 'loan' ? '📚 It’s yours! We’ll ship it soon. The 14 days start when it arrives.' : '🔖 You’re number ' + r.place + ' on the waitlist');
+        await loadPublicLoans(); route();
+      } catch (e) { toast('❌ ' + e.message, true); btn.disabled = false; }
+    };
+  });
+}
+async function viewSetup(app, token) {
+  document.title = 'Choose your password · AJ Ka Reading Nook';
+  if (!MEMBERS_API) { app.innerHTML = '<div class="empty-note">Member sign-in is not open yet.</div>'; return; }
+  var ok = false;
+  try { ok = (await membersCall('/api/setup/' + encodeURIComponent(token || ''))).ok; } catch (e) {}
+  if (!ok) { app.innerHTML = '<div class="empty-note">This link has expired or was already used. Message us for a new one.</div>'; return; }
+  app.innerHTML = '<div class="empty-note">Choose your password below.</div>';
+  var v = await askForm('🔐 Choose your password', [{ name: 'pw', label: 'New password (at least 8 characters)', type: 'password', autocomplete: 'new-password' },
+    { name: 'again', label: 'Type it again', type: 'password', autocomplete: 'new-password' }], 'Save password', {
+    check: async function (v) {
+      if (v.pw !== v.again) return 'The two passwords are different.';
+      try { await membersCall('/api/setup', { token: token, password: v.pw }); return ''; } catch (e) { return e.message; }
+    } });
+  if (v) { toast('🔐 Password saved. Now sign in.'); window.addEventListener('hashchange', function () { setTimeout(memberButton, 50); }, { once: true }); location.hash = '#/'; }
+}
+
 // ====================================================================== little screens
 var toastTimer;
 function toast(msg, bad) {
@@ -577,6 +684,8 @@ function route() {
   else if (view === 'author') viewList(app, '✍️ ' + p[1], BOOKS.filter(function (b) { return b.author === p[1]; }), 'author');
   else if (view === 'series') viewSeries(app, p[1]);
   else if (view === 'new') viewNew(app);
+  else if (view === 'me') viewMember(app);
+  else if (view === 'setup') viewSetup(app, p[1]);
   else if (view === 'borrowers' || view === 'overdue' || view === 'reports' || view === 'gaps' || view === 'plans') adminView(app, view, p[1]);
   else { app.innerHTML = '<div class="empty-note">Page not found. <a href="#/">Back to the catalog</a></div>'; }
   window.scrollTo(0, 0);
@@ -726,7 +835,7 @@ function viewBook(app, id) {
     (b.review ? '<h2>Review</h2><p class="summary">' + esc(b.review) + '</p>' : '') +
     '<dl class="facts">' + facts + '</dl>' +
     '<div class="tags">' + (b.tags || []).map(function (t) { return '<a class="tag" href="#/?tag=' + encodeURIComponent(t.toLowerCase()) + '">' + esc(t) + '</a>'; }).join('') + '</div>' +
-    adminActionsHtml(b) + '</div>';
+    memberActionsHtml(b) + adminActionsHtml(b) + '</div>';
   html += '<div class="panel" id="quizbox" hidden></div>';
   if (shelfName(b)) {
     var mates = booksOnShelf(shelfName(b)), at = mates.indexOf(b);
@@ -737,7 +846,7 @@ function viewBook(app, id) {
   if (more.length) html += '<div class="panel"><h2>✍️ More by ' + esc(b.author) + '</h2>' + shelfHtml(more.slice(0, 20), b._id) + '</div>';
   if (like.length) html += '<div class="panel" id="likethis"><h2>✨ More like this</h2>' + shelfHtml(like, b._id) + '</div>';
   app.innerHTML = html;
-  bindAdminActions(b);
+  bindAdminActions(b); bindMemberActions(b);
   mountQuiz(b);
 }
 
@@ -1156,6 +1265,7 @@ function onAdminChange() {
 // ---------------------------------------------------------------- buttons on a book page
 function adminActionsHtml(b) {
   if (!A || !LEND) return '';
+  if (LENDING_ON_JETSON) return '<div class="admin-actions"><div style="width:100%;font-size:12.5px">📋 Lending is managed on the Jetson manager screen now.</div><button class="btn grey" data-act="edit">✏️ Edit</button><button class="btn red" data-act="remove">🗑 Remove</button></div>';
   var loan = LEND.loans[b._id], q = queueOf(LEND, b._id), html = '<div class="admin-actions">';
   if (loan) {
     var shipNote = loan.ship === 'requested' ? ' · 🚚 <b>to ship</b>' : loan.ship === 'shipped' ? ' · 🚚 shipped ' + fmtDate(loan.shipped) + ', not delivered yet' : '';
@@ -1569,6 +1679,7 @@ async function boot() {
   try { applyDark(localStorage.getItem('aj-dark-mode') === '1'); } catch (e) {}
   dark.onclick = function () { var on = !document.body.classList.contains('dark'); applyDark(on); try { localStorage.setItem('aj-dark-mode', on ? '1' : '0'); } catch (e) {} };
   $('#admin-btn').onclick = adminButton;
+  $('#member-btn').onclick = memberButton; showMemberButton();
   window.addEventListener('hashchange', route);
   route();
   if (pending) {

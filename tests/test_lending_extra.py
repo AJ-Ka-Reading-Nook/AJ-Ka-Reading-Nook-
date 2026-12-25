@@ -163,6 +163,20 @@ class LendingExtraTest(BASE):
         page.wait_for_timeout(400)
         self.assertNotIn("lending.lock.json", self.puts)
 
+    # ---- Members' Sign in button (the Jetson service is not switched on for the public site yet)
+    def test_the_public_site_has_a_sign_in_button_that_says_it_opens_soon(self):
+        page = self.new_page(); self.open(page)
+        self.assertEqual(page.inner_text("#member-btn").strip(), "Sign in")
+        self.assertEqual(page.evaluate("MEMBERS_API"), "")                      # nothing reaches the Jetson from the public site yet
+        page.click("#member-btn")
+        page.wait_for_function("document.querySelector('#toast').textContent.indexOf('opens soon') >= 0")
+        self.assertEqual(page.evaluate("document.querySelectorAll('#m-user').length"), 0)
+
+    def test_book_pages_show_no_member_buttons_until_sign_in_is_switched_on(self):
+        page = self.new_page(); self.open(page)
+        self.go(page, "#/book/" + tl.lend_id("Gold Book One"))
+        self.assertEqual(page.evaluate("document.querySelectorAll('.member-actions').length"), 0)
+
     # ---- The limit at its exact edges, with real saves (nothing is made up except the borrower's starting loans)
     def test_each_plan_warns_at_exactly_its_limit_and_not_one_before(self):
         cases = [("Gold", 0, False), ("Gold", 1, True), ("Platinum", 2, False), ("Platinum", 3, True),
