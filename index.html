@@ -587,6 +587,9 @@ async function viewMember(app) {
   catch (e) { app.innerHTML = '<div class="empty-note">' + esc(e.message) + ' <button class="btn" onclick="memberButton()">Sign in</button></div>'; return; }
   var shipWord = { requested: '📦 being packed', shipped: '🚚 on its way', delivered: '📖 with you', problem: '⚠️ delayed in the post' };
   app.innerHTML = '<p class="crumb"><a href="#/">← Back to the catalog</a></p><h1>👤 Hi ' + esc(m.name) + '</h1>' +
+    (m.expired ? '<div class="panel" id="m-expired" style="border-color:#c62828"><b>⚠️ Your membership has ended.</b><br>' + esc(m.expired_note) +
+      '<br><span class="muted">You can still see your page, confirm a parcel arrived and report a delivery problem, but not borrow.</span>' +
+      (m.renewal_form ? '<br><a class="btn" href="' + esc(m.renewal_form) + '" target="_blank" rel="noopener">Renewal form</a>' : '') + '</div>' : '') +
     '<div class="panel" id="member-card"><div class="member-grid">' +
     '<b class="k">Name</b><span>' + esc(m.name) + '</span>' +
     '<b class="k">Contact</b><span>' + esc(m.email) + (m.phone ? ' · ' + esc(m.phone) : '') + '</span>' +
@@ -600,11 +603,15 @@ async function viewMember(app) {
       var delivered = !l.ship || l.ship === 'delivered';
       var dueText = l.due_at ? new Date(l.due_at).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }) : fmtDate(l.due);
       return '<tr><td>' + (BY_ID[l.book_id] ? '<a href="' + bookLink(BY_ID[l.book_id]) + '">' + esc(l.title) + '</a>' : esc(l.title)) + '</td><td>' + (shipWord[l.ship || 'delivered'] || '🚚 on its way') + '</td><td>' +
-        (delivered ? '<span class="' + (l.late ? 'late' : '') + '">' + esc(dueText) + '</span>' + (l.fine ? '<br><span class="late">late: fine so far ₹' + l.fine + '</span>' : '')
+        (delivered ? '<span class="' + (l.late ? 'late' : '') + '">' + esc(dueText) + '</span>' + (l.fine ? '<br><span class="late">late: fine so far ₹' + l.fine + '</span>' : '') +
+          (l.can_report ? '<br><button class="btn small grey" data-report="' + esc(l.book_id) + '">⚠️ Report a problem</button>' : '')
           : '14 days after it arrives<br><button class="btn small" data-arrived="' + esc(l.book_id) + '">📦 It arrived</button>') + '</td></tr>';
     }).join('') + '</table>' : '<div class="muted">No books out. Find one in the catalog and press 📚 Borrow.</div>') + '</div>' +
     (m.waiting.length ? '<div class="panel"><h2>🔖 Waitlists</h2><table class="list">' + m.waiting.map(function (w) {
       return '<tr><td>' + esc(w.title) + '</td><td>number ' + w.place + ' in line</td><td><button class="btn small grey" data-leave="' + esc(w.book_id) + '">Leave waitlist</button></td></tr>';
+    }).join('') + '</table></div>' : '') +
+    (m.reports && m.reports.length ? '<div class="panel" id="m-reports"><h2>📮 Problems you reported</h2><table class="list">' + m.reports.map(function (r) {
+      return '<tr><td>' + esc(r.title) + '</td><td>' + esc((m.report_kinds || {})[r.kind] || r.kind) + '</td><td>' + (r.status === 'open' ? 'we are looking into it' : '✅ ' + esc(r.resolution || 'resolved')) + '</td></tr>';
     }).join('') + '</table></div>' : '') +
     (m.owed ? '<div class="panel" id="m-owed"><h2>💰 You owe ₹' + m.owed + '</h2><table class="list">' + m.charges.map(function (c) {
       return '<tr><td>' + ({ late: 'Late fine', lost: 'Lost book', damaged: 'Damaged book' }[c.kind]) + ': ' + esc(c.title) + '</td><td>₹' + c.amount + '</td></tr>';
@@ -615,6 +622,16 @@ async function viewMember(app) {
       '<p><button class="btn" id="m-face-on">' + (m.passkeys.length ? 'Turn on for another device' : 'Turn on Face ID') + '</button></p></div>' : '') +
     '<p><a class="btn" href="#/">📚 Find a book</a> <button class="btn grey" id="m-out">Sign out</button> <a href="#/privacy">Privacy</a></p>';
   $('#m-out').onclick = memberSignOut;
+  app.querySelectorAll('[data-report]').forEach(function (b) {
+    b.onclick = async function () {
+      var kinds = Object.keys(m.report_kinds || {}).map(function (k) { return { value: k, label: m.report_kinds[k] }; });
+      var v = await askForm('⚠️ Report a problem', [{ name: 'kind', label: 'What went wrong?', choices: kinds, value: kinds.length ? kinds[0].value : '' },
+        { name: 'note', label: 'Anything else? (optional)', required: false }], 'Send', { intro: 'You can report a problem for 7 days after a book arrives. It does not change your due date; we will be in touch.' });
+      if (!v) return;
+      try { await membersCall('/api/report', { book: b.dataset.report, kind: v.kind, note: v.note || '' }); toast('📮 Thanks, we will look into it.'); viewMember(app); }
+      catch (e) { toast('❌ ' + e.message, true); }
+    };
+  });
   app.querySelectorAll('[data-arrived]').forEach(function (b) {
     b.onclick = async function () {
       b.disabled = true;
