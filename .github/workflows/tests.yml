@@ -1,6 +1,7 @@
 name: Website tests
 
-# Runs the website tests on every push and every pull request. All test data is made up; no secrets are used.
+# Runs the website tests on every push and every pull request, in Chrome's engine on a desktop screen and in Safari's
+# engine on an iPhone-sized screen. All test data is made up; no secrets are used.
 on:
   push:
   pull_request:
@@ -11,7 +12,16 @@ permissions:
 jobs:
   website-tests:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - browser: chromium
+            device: ""
+          - browser: webkit
+            device: "iPhone 13"
+    name: website-tests (${{ matrix.browser }}${{ matrix.device && ', ' }}${{ matrix.device }})
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -21,14 +31,17 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           python -m pip install playwright
-          python -m playwright install --with-deps chromium
+          python -m playwright install --with-deps ${{ matrix.browser }}
       - name: Run the website tests
+        env:
+          SITE_BROWSER: ${{ matrix.browser }}
+          SITE_DEVICE: ${{ matrix.device }}
         run: python tests/run_site_tests.py
       - name: Keep the coverage table
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: coverage-site
+          name: coverage-site-${{ matrix.browser }}
           path: |
             COVERAGE-site.md
             tests/site_results.json

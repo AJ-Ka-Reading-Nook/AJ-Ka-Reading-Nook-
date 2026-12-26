@@ -9,6 +9,7 @@ import datetime
 import functools
 import http.server
 import json
+import os
 import re
 import shutil
 import tempfile
@@ -109,9 +110,14 @@ class SiteTest(unittest.TestCase):
     def setUpClass(cls):
         try:
             cls.pw = sync_playwright().start()
-            cls.browser = cls.pw.chromium.launch()
+            # SITE_BROWSER=webkit runs Safari's engine (iPhone and Mac); SITE_DEVICE="iPhone 13" also uses that phone's
+            # screen size, touch and browser name. GitHub runs both; the default is Chromium on a desktop screen.
+            cls.engine = os.environ.get("SITE_BROWSER", "chromium")
+            cls.device = dict(cls.pw.devices[os.environ["SITE_DEVICE"]]) if os.environ.get("SITE_DEVICE") else {}
+            cls.device.pop("default_browser_type", None)
+            cls.browser = getattr(cls.pw, cls.engine).launch()
         except Exception as problem:
-            raise unittest.SkipTest(f"Chromium could not start: {problem}")
+            raise unittest.SkipTest(f"The browser could not start: {problem}")
         cls.fx = Fixture(PASSWORD)
         page = cls.browser.new_page()
         page.goto(cls.fx.url)
@@ -136,7 +142,7 @@ class SiteTest(unittest.TestCase):
 
     # ---------------------------------------------------------------- helpers
     def new_page(self, series=None, **context):
-        ctx = self.browser.new_context(timezone_id="UTC", accept_downloads=True, **context)
+        ctx = self.browser.new_context(timezone_id="UTC", accept_downloads=True, **dict(self.device, **context))
         self.contexts.append(ctx)
         page = ctx.new_page()
         self.errors = []
@@ -195,6 +201,8 @@ class SiteTest(unittest.TestCase):
         return page.evaluate("Array.from(document.querySelectorAll('#results .book-card .book-title')).map(e => e.textContent)")
 
     def tick(self, page, facet, value):
+        if page.is_visible("#filter-toggle") and not page.is_visible("#filters"):
+            page.click("#filter-toggle")                               # on a phone the filters open with the ⚙️ Filters button
         page.locator(f'#filters input[data-f="{facet}"][data-v="{value}"]').check()
         page.wait_for_timeout(250)
 
