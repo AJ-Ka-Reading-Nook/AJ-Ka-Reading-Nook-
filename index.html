@@ -836,10 +836,19 @@ function bindExtras(app, m) {
   });
   app.querySelectorAll('[data-rremove]').forEach(function (b) { b.onclick = function () { act('/api/family/remove', { id: +b.dataset.rremove }, function () { return 'Reader removed'; }); }; });
 }
-function viewPay(app, amount, pa, note) {
+async function viewPay(app, amount, pa, note) {
   document.title = 'Pay · AJ Ka Reading Nook';
-  var am = parseFloat(decodeURIComponent(amount || '')), upi = decodeURIComponent(pa || ''), tn = decodeURIComponent(note || '');
-  if (!(am > 0) || !/^[\w.\-]{2,}@[\w.\-]{2,}$/.test(upi)) { app.innerHTML = '<div class="empty-note">This pay link is not complete. Message us for a new one.</div>'; return; }
+  var am, upi, tn;
+  try { am = Number(decodeURIComponent(amount || '')); upi = decodeURIComponent(pa || ''); tn = decodeURIComponent(note || '').slice(0, 60); }
+  catch (e) { am = NaN; upi = ''; tn = ''; }
+  var bad = '<div class="empty-note">This pay link is not complete. Message us for a new one.</div>';
+  if (!(am > 0 && am <= 100000) || Math.round(am * 100) !== am * 100 || !/^[\w.\-]{2,}@[\w.\-]{2,}$/.test(upi)) { app.innerHTML = bad; return; }
+  // Only ever show the library's own UPI ID: a link made with anyone else's is refused, so nobody can fake a library pay page.
+  var real = '';
+  try { var info = MEMBERS_API ? await membersCall('/api/payee') : null; real = (info && info.ok && info.upi) || ''; } catch (e) { real = ''; }
+  if (location.hash.indexOf('#/pay/') !== 0) return;                     // the reader moved on while we checked
+  if (!real) { app.innerHTML = '<div class="empty-note">The pay page cannot check this link right now. Message us on WhatsApp to pay.</div>'; return; }
+  if (real.toLowerCase() !== upi.toLowerCase()) { app.innerHTML = '<div class="empty-note">⚠️ This pay link is not from AJ Ka Reading Nook. Do not pay it. Message us for the right one.</div>'; return; }
   var uri = 'upi://pay?pa=' + encodeURIComponent(upi) + '&pn=' + encodeURIComponent('AJ Ka Reading Nook') + '&am=' + encodeURIComponent(String(am)) + '&cu=INR&tn=' + encodeURIComponent(tn);
   app.innerHTML = '<div class="panel" id="pay-box" style="text-align:center"><h1>💸 Pay ₹' + esc(String(am)) + '</h1><p class="muted">' + esc(tn) + '</p>' +
     '<p><a class="btn" id="pay-upi" href="' + esc(uri) + '" style="font-size:1.2em">Pay in my UPI app</a></p>' +
