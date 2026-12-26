@@ -149,6 +149,12 @@
     .bigcover { width: 110px; height: 158px; }
     h1 { font-size: 18px; }
   }
+  .review { padding: 8px 0; border-bottom: 1px solid var(--border); }
+  .review:last-child { border-bottom: 0; }
+  .stars-text { color: #e0a800; letter-spacing: 1px; }
+  .badges { display: flex; flex-wrap: wrap; gap: 6px; }
+  .bar { height: 10px; background: var(--border); border-radius: 99px; overflow: hidden; margin: 6px 0; }
+  .bar > div { height: 100%; background: #2a7f9e; }
 </style>
 </head>
 <body>
@@ -604,6 +610,7 @@ async function viewMember(app) {
     '<b class="k">Contact</b><span>' + esc(m.email) + (m.phone ? ' · ' + esc(m.phone) : '') + '</span>' +
     '<b class="k">Address</b><span>' + (m.address ? esc(m.address) : '—') + '</span>' +
     '<b class="k">Plan</b><span>' + esc(m.plan) + ' (' + (m.limit ? m.limit + ' book' + (m.limit === 1 ? '' : 's') + ' at a time' : 'unlimited') + ', ' + (m.term === 'month' ? 'monthly' : 'yearly') + ')</span>' +
+    (m.family && m.family.role === 'reader' ? '<b class="k">Family</b><span id="m-family-note">👨‍👩‍👧 You share ' + esc(m.family.head) + '’s membership and book limit</span>' : '') +
     '<b class="k">You can borrow now</b><span id="m-can">' + (m.can_borrow === null ? 'as many as you like' : '<b>' + m.can_borrow + '</b> more book' + (m.can_borrow === 1 ? '' : 's') + ' (' + m.out + ' out)') + '</span>' +
     '<b class="k">Membership</b><span id="m-renew">' + (m.end ? '<b>' + m.days_left + '</b> day' + (m.days_left === 1 ? '' : 's') + ' left · ends ' + fmtDate(m.end) +
       '<br>Renew at <b>' + m.renewal_discount + '% off</b> from ' + fmtDate(m.renew_from) + ' until ' + fmtDate(m.renew_until) + '. After ' + fmtDate(m.renew_until) + ' the offer ends and you would join again at the normal price.' : 'dates not set yet') + '</span>' +
@@ -624,13 +631,15 @@ async function viewMember(app) {
     }).join('') + '</table></div>' : '') +
     (m.owed ? '<div class="panel" id="m-owed"><h2>💰 You owe ₹' + m.owed + '</h2><table class="list">' + m.charges.map(function (c) {
       return '<tr><td>' + ({ late: 'Late fine', lost: 'Lost book', damaged: 'Damaged book' }[c.kind]) + ': ' + esc(c.title) + '</td><td>₹' + c.amount + '</td></tr>';
-    }).join('') + '</table><div class="muted">Pay by UPI and message us; you can borrow again once it is marked paid. Late fine: ₹' + m.fines.per_day + ' a day, at most ₹' + m.fines.max_per_book + ' a book.</div></div>' : '') +
+    }).join('') + '</table>' + (m.gift_balance ? '<p><button class="btn" id="m-giftpay">🎁 Pay from my gift card balance (₹' + m.gift_balance + ')</button></p>' : '') + '<div class="muted">Pay by UPI and message us; you can borrow again once it is marked paid. Late fine: ₹' + m.fines.per_day + ' a day, at most ₹' + m.fines.max_per_book + ' a book.</div></div>' : '') +
+    extrasHtml(m) +
     (canFaceId() ? '<div class="panel" id="m-faceid"><h2>🙂 Face ID</h2>' + (m.passkeys.length ? '<table class="list">' + m.passkeys.map(function (p) {
       return '<tr><td>On for: ' + esc(p.label || 'a device') + ' (since ' + fmtDate(p.created) + ')</td><td><button class="btn small grey" data-pk="' + esc(p.id) + '">Remove</button></td></tr>';
     }).join('') + '</table>' : '<div class="muted">Sign in with your face or fingerprint instead of typing your password. Your password keeps working too.</div>') +
       '<p><button class="btn" id="m-face-on">' + (m.passkeys.length ? 'Turn on for another device' : 'Turn on Face ID') + '</button></p></div>' : '') +
     '<p><a class="btn" href="#/">📚 Find a book</a> <button class="btn grey" id="m-out">Sign out</button> <a href="#/privacy">Privacy</a></p>';
   $('#m-out').onclick = memberSignOut;
+  bindExtras(app, m);
   app.querySelectorAll('[data-report]').forEach(function (b) {
     b.onclick = async function () {
       var kinds = Object.keys(m.report_kinds || {}).map(function (k) { return { value: k, label: m.report_kinds[k] }; });
@@ -675,11 +684,105 @@ function bindMemberActions(b) {
       btn.disabled = true;
       try {
         var r = await membersCall('/api/borrow', { book: b._id });
-        toast(r.result === 'loan' ? '📚 It’s yours! We’ll ship it soon. The 14 days start when it arrives.' : '🔖 You’re number ' + r.place + ' on the waitlist');
+        toast(r.result === 'loan' ? (r.coupon ? '🎟️ Your extra-book coupon was used. ' : '') + '📚 It’s yours! We’ll ship it soon. The 14 days start when it arrives.' : '🔖 You’re number ' + r.place + ' on the waitlist');
         await loadPublicLoans(); route();
       } catch (e) { toast('❌ ' + e.message, true); btn.disabled = false; }
     };
   });
+}
+// ---------------------------------------------------------------- ⭐ reviews, 📖 history, 🏅 badges, 🎟️ coupons, 💡 suggestions, 🎁 gift cards, 👨‍👩‍👧 family
+function starsText(n) { var s = ''; for (var i = 1; i <= 5; i++) s += i <= n ? '★' : '☆'; return s; }
+async function mountReviews(b) {
+  var box = document.getElementById('reviewbox');
+  if (!box || !MEMBERS_API) return;
+  var r = { count: 0, reviews: [] };
+  try { r = await membersCall('/api/reviews?book=' + encodeURIComponent(b._id)); } catch (e) { return; }
+  if (!document.body.contains(box)) return;
+  box.hidden = false;
+  box.innerHTML = '<h2>⭐ Readers’ reviews' + (r.count ? ' <span class="muted" style="font-size:0.8em">' + starsText(Math.round(r.average)) + ' ' + r.average + ' from ' + r.count + '</span>' : '') + '</h2>' +
+    (r.count ? r.reviews.map(function (x) { return '<div class="review"><b>' + esc(x.name) + '</b> <span class="stars-text">' + starsText(x.stars) + '</span> <span class="muted">' + esc(x.month) + '</span>' + (x.text ? '<div>' + esc(x.text) + '</div>' : '') + '</div>'; }).join('')
+      : '<div class="muted">No reviews yet.</div>') +
+    (memberToken() ? '<p><button class="btn small" id="rv-write">✍️ Write a review</button> <span class="muted">for members who have read it</span></p>' : '');
+  var w = document.getElementById('rv-write');
+  if (w) w.onclick = function () { writeReview(b._id, b.title); };
+}
+async function writeReview(bookId, title) {
+  var v = await askForm('✍️ Review ' + title, [{ name: 'stars', label: 'Stars', choices: [5, 4, 3, 2, 1].map(function (n) { return { value: String(n), label: starsText(n) }; }), value: '5' },
+    { name: 'text', label: 'What did you think? (optional, up to 500 characters)', required: false }], 'Send', { intro: 'The librarian reads every review before it appears, with your first name.' });
+  if (!v) return;
+  try { await membersCall('/api/review', { book: bookId, stars: +v.stars, text: v.text || '' }); toast('⭐ Thanks! Your review appears once the librarian approves it.'); route(); }
+  catch (e) { toast('❌ ' + e.message, true); }
+}
+function extrasHtml(m) {
+  var p = m.points || { total: 0, per_coupon: 35, next_in: 35, available: 0, parts: {} }, html = '';
+  html += '<div class="panel" id="m-read"><h2>📖 Books you’ve read (' + (m.read || []).length + ')</h2>' + ((m.read || []).length ? '<table class="list">' + m.read.map(function (r) {
+    return '<tr><td>' + (BY_ID[r.book_id] ? '<a href="' + bookLink(BY_ID[r.book_id]) + '">' + esc(r.title) + '</a>' : esc(r.title)) + '</td><td class="muted">' + esc(fmtDate(r.returned)) + '</td><td>' +
+      (r.review ? starsText(r.review.stars) + (r.review.status === 'pending' ? ' <span class="muted">waiting for approval</span>' : '') : '<button class="btn small grey" data-review="' + esc(r.book_id) + '">✍️ Review</button>') + '</td></tr>';
+  }).join('') + '</table>' : '<div class="muted">Books you return show up here.</div>') + '</div>';
+  html += '<div class="panel" id="m-badges"><h2>🏅 Badges</h2>' + ((m.badges || []).length ? '<div class="badges">' + m.badges.map(function (b) { return '<span class="pill">' + esc(b.label) + '</span>'; }).join(' ') + '</div>'
+    : '<div class="muted">Read your first book to earn your first badge.</div>') + '</div>';
+  var pct = Math.round(100 * ((p.total % p.per_coupon) / p.per_coupon));
+  html += '<div class="panel" id="m-points"><h2>🎟️ Points: ' + p.total + '</h2>' +
+    (p.available ? '<div class="msg ok">You have <b>' + p.available + '</b> extra-book coupon' + (p.available === 1 ? '' : 's') + '. It is used by itself when you borrow at your limit.</div>' : '') +
+    '<div class="bar"><div style="width:' + pct + '%"></div></div><div class="muted">' + p.next_in + ' more points to your next extra-book coupon (every ' + p.per_coupon + ' points). ' +
+    'Approved review 3 · suggestion the library buys 3 · every 2 books read 1 · each badge 2.</div></div>';
+  var sg = m.suggestions || { top: [], mine: [] };
+  html += '<div class="panel" id="m-suggest"><h2>💡 Suggest a book</h2><p><button class="btn" id="m-sg-new">💡 Suggest a book to buy</button></p>' +
+    (sg.top.length ? '<h3>Most wanted</h3><table class="list">' + sg.top.map(function (s) {
+      return '<tr><td>' + esc(s.title) + (s.author ? ' <span class="muted">by ' + esc(s.author) + '</span>' : '') + '</td><td>' + s.votes + ' 👍</td><td>' +
+        (s.mine ? '<span class="muted">yours</span>' : '<button class="btn small ' + (s.voted ? '' : 'grey') + '" data-vote="' + s.id + '">' + (s.voted ? '✓ Me too' : 'Me too') + '</button>') + '</td></tr>';
+    }).join('') + '</table>' : '') +
+    (sg.mine.length ? '<h3>Your suggestions</h3><table class="list">' + sg.mine.map(function (s) {
+      return '<tr><td>' + esc(s.title) + '</td><td>' + ({ open: 'waiting', bought: '🛒 bought!', declined: 'not now' }[s.status] || s.status) + '</td></tr>';
+    }).join('') + '</table>' : '') + '</div>';
+  html += '<div class="panel" id="m-gift"><h2>🎁 Gift cards</h2>' + (m.gift_balance ? '<p>Balance: <b>₹' + m.gift_balance + '</b></p>' : '') +
+    '<p><button class="btn grey" id="m-gift-add">Add a gift card</button></p><div class="muted">A gift card can pay for joining or renewing (type its code in the form) or for fines.</div></div>';
+  var f = m.family || {};
+  if (f.role === 'head') {
+    html += '<div class="panel" id="m-family"><h2>👨‍👩‍👧 Family readers</h2>' + (window.NEW_READER_LINK ? '<div class="msg ok" id="m-reader-link">Send this link to ' + esc(window.NEW_READER_LINK.name) +
+      ' so they can choose a password (it works once, for 72 hours):<br><input readonly style="width:100%" value="' + esc(window.NEW_READER_LINK.link) + '" onclick="this.select()"></div>' : '') +
+      (f.readers.length ? '<table class="list">' + f.readers.map(function (r) {
+        return '<tr><td><b>' + esc(r.name) + '</b> <span class="muted">(' + esc(r.username) + ')</span>' + (r.loans.length ? '<br><span class="muted">' + r.loans.map(function (l) { return esc(l.title); }).join(', ') + '</span>' : '') + '</td>' +
+          '<td><button class="btn small grey" data-rlink="' + r.id + '" data-rname="' + esc(r.name) + '">New password link</button> <button class="btn small grey" data-rremove="' + r.id + '">Remove</button></td></tr>';
+      }).join('') + '</table>' : '<div class="muted">Add up to ' + f.max + ' family members. Each gets their own sign-in, and you all share your plan’s book limit.</div>') +
+      (f.readers.length < f.max ? '<p><button class="btn" id="m-reader-add">➕ Add a reader</button></p>' : '') + '</div>';
+  }
+  return html;
+}
+function bindExtras(app, m) {
+  window.NEW_READER_LINK = null;
+  app.querySelectorAll('[data-review]').forEach(function (b) {
+    b.onclick = function () { var r = (m.read || []).filter(function (x) { return x.book_id === b.dataset.review; })[0]; writeReview(b.dataset.review, r ? r.title : 'this book'); };
+  });
+  async function act(path, body, ok) { try { var j = await membersCall(path, body); if (ok) toast(ok(j)); viewMember(app); } catch (e) { toast('❌ ' + e.message, true); } }
+  app.querySelectorAll('[data-vote]').forEach(function (b) { b.onclick = function () { act('/api/vote', { id: +b.dataset.vote }); }; });
+  var sg = $('#m-sg-new');
+  if (sg) sg.onclick = async function () {
+    var v = await askForm('💡 Suggest a book', [{ name: 'title', label: 'Title' }, { name: 'author', label: 'Author (optional)', required: false }], 'Suggest');
+    if (v) act('/api/suggest', { title: v.title, author: v.author || '' }, function (j) { return j.result === 'voted' ? '👍 Someone already asked for it, so we added your vote.' : '💡 Thanks! The librarian will see it.'; });
+  };
+  var ga = $('#m-gift-add');
+  if (ga) ga.onclick = async function () {
+    var v = await askForm('🎁 Add a gift card', [{ name: 'code', label: 'Gift card code', placeholder: 'GIFT-XXXX-XXXX' }], 'Add');
+    if (v) act('/api/gift/add', { code: v.code }, function (j) { return '🎁 Added. Your gift balance is ₹' + j.balance + '.'; });
+  };
+  var gp = $('#m-giftpay');
+  if (gp) gp.onclick = function () { act('/api/gift/pay', {}, function (j) { return '🎁 Paid ₹' + j.paid + ' from your gift card.'; }); };
+  var ra = $('#m-reader-add');
+  if (ra) ra.onclick = async function () {
+    var v = await askForm('➕ Add a family reader', [{ name: 'name', label: 'Their name' }, { name: 'username', label: 'A username for them', autocomplete: 'off' }], 'Add',
+      { intro: 'They get their own sign-in and page. Books they borrow count towards your plan’s limit.' });
+    if (!v) return;
+    try { var j = await membersCall('/api/family/add', { name: v.name, username: v.username }); window.NEW_READER_LINK = { name: v.name, link: j.link }; viewMember(app); toast('👨‍👩‍👧 Added ' + v.name); }
+    catch (e) { toast('❌ ' + e.message, true); }
+  };
+  app.querySelectorAll('[data-rlink]').forEach(function (b) {
+    b.onclick = async function () {
+      try { var j = await membersCall('/api/family/link', { id: +b.dataset.rlink }); window.NEW_READER_LINK = { name: b.dataset.rname, link: j.link }; viewMember(app); }
+      catch (e) { toast('❌ ' + e.message, true); }
+    };
+  });
+  app.querySelectorAll('[data-rremove]').forEach(function (b) { b.onclick = function () { act('/api/family/remove', { id: +b.dataset.rremove }, function () { return 'Reader removed'; }); }; });
 }
 function viewPrivacy(app) {
   document.title = 'Privacy · AJ Ka Reading Nook';
@@ -687,6 +790,7 @@ function viewPrivacy(app) {
     '<p><b>Who we are.</b> AJ Ka Reading Nook is a small home lending library run by one person. Only he can see your details.</p>' +
     '<p><b>What we keep.</b> Your name, email, phone, delivery address, username, plan and membership dates; the books you borrow, return and wait for; any late fines or charges; and the amount and UPI transaction ID from your payment screenshot. Your password is never stored, only a scrambled check of it that cannot be turned back into the password. If you turn on Face ID, your face or fingerprint never leaves your phone: we keep only a public key that cannot be used to sign in anywhere else.</p>' +
     '<p><b>Where.</b> On a small computer at the library, not on this website. This website only shows which books are on loan or reserved, never who has them. Sign-up form answers wait in Google until our computer collects them (every few minutes); your payment screenshot is then deleted from Google, and deleted from our computer once your payment is approved or rejected.</p>' +
+    '<p><b>Reviews, suggestions and family readers.</b> A review you write appears on the book page with your first name only, after the librarian approves it. Book suggestions show to other members without your name. Family readers you add are kept with your membership and deleted with it.</p>' +
     '<p><b>What we use it for.</b> Only to run your membership: sending books, reminders and notices about your account. We never sell or share it.</p>' +
     '<p><b>How long.</b> While you are a member. If your membership ends, your account is closed but kept, so it comes back when you renew. If you tell us you are leaving, your details are deleted as soon as all your books are back and anything owed is paid; we then keep only a count of which books were borrowed, by month, with no name.</p>' +
     '<p><b>Your choices.</b> Ask us any time to see what we hold about you, to correct it, or to delete it (by email or WhatsApp). You can remove Face ID from your page whenever you like.</p></div>';
@@ -951,7 +1055,7 @@ function viewBook(app, id) {
     '<dl class="facts">' + facts + '</dl>' +
     '<div class="tags">' + (b.tags || []).map(function (t) { return '<a class="tag" href="#/?tag=' + encodeURIComponent(t.toLowerCase()) + '">' + esc(t) + '</a>'; }).join('') + '</div>' +
     memberActionsHtml(b) + adminActionsHtml(b) + '</div>';
-  html += '<div class="panel" id="quizbox" hidden></div>';
+  html += '<div class="panel" id="quizbox" hidden></div><div class="panel" id="reviewbox" hidden></div>';
   if (shelfName(b)) {
     var mates = booksOnShelf(shelfName(b)), at = mates.indexOf(b);
     if (mates.length > 1 && at >= 0) html += '<div class="panel"><h2>📍 On the shelf</h2>' +
@@ -962,7 +1066,7 @@ function viewBook(app, id) {
   if (like.length) html += '<div class="panel" id="likethis"><h2>✨ More like this</h2>' + shelfHtml(like, b._id) + '</div>';
   app.innerHTML = html;
   bindAdminActions(b); bindMemberActions(b);
-  mountQuiz(b);
+  mountQuiz(b); mountReviews(b);
 }
 
 // ---------------------------------------------------------------- 🧠 quiz (questions come from quizzes.json)
@@ -1015,6 +1119,7 @@ function mountQuiz(b) {
     }
     function finish(score) {
       var best = quizBest(b, score);
+      if (MEMBERS_API && memberToken()) membersCall('/api/quiz', { book: b._id, score: score, total: total }).catch(function () {});
       box.innerHTML = '<h2>🧠 You got ' + score + ' out of ' + total + (score === total ? ' 🏆' : score >= total / 2 ? ' 👍' : ' 📖') + '</h2><p class="muted">Your best: ' + best + '/' + total + '.</p>' +
         '<button class="qbtn" id="qagain">Try again</button>';
       document.getElementById('qagain').onclick = function () { ask(0, 0); };
