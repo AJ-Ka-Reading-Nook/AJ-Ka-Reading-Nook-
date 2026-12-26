@@ -844,8 +844,16 @@ async function viewPay(app, amount, pa, note) {
   var bad = '<div class="empty-note">This pay link is not complete. Message us for a new one.</div>';
   if (!(am > 0 && am <= 100000) || Math.round(am * 100) !== am * 100 || !/^[\w.\-]{2,}@[\w.\-]{2,}$/.test(upi)) { app.innerHTML = bad; return; }
   // Only ever show the library's own UPI ID: a link made with anyone else's is refused, so nobody can fake a library pay page.
+  // The answer comes only from the library's own fixed address (MEMBERS_API: the Jetson over HTTPS), never from the link,
+  // and anything odd about it (no answer, an error, a redirect, not JSON, the wrong shape) means: no pay button.
   var real = '';
-  try { var info = MEMBERS_API ? await membersCall('/api/payee') : null; real = (info && info.ok && info.upi) || ''; } catch (e) { real = ''; }
+  if (MEMBERS_API) {
+    try {
+      var r = await fetch(MEMBERS_API + '/api/payee', { cache: 'no-store', credentials: 'omit', redirect: 'error' });
+      var info = r.ok ? await r.json() : null;
+      if (info && info.ok === true && typeof info.upi === 'string' && info.upi.length <= 60 && /^[\w.\-]{2,}@[\w.\-]{2,}$/.test(info.upi)) real = info.upi;
+    } catch (e) { real = ''; }
+  }
   if (location.hash.indexOf('#/pay/') !== 0) return;                     // the reader moved on while we checked
   if (!real) { app.innerHTML = '<div class="empty-note">The pay page cannot check this link right now. Message us on WhatsApp to pay.</div>'; return; }
   if (real.toLowerCase() !== upi.toLowerCase()) { app.innerHTML = '<div class="empty-note">⚠️ This pay link is not from AJ Ka Reading Nook. Do not pay it. Message us for the right one.</div>'; return; }
