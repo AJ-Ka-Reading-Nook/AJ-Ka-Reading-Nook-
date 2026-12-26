@@ -254,6 +254,7 @@ function coverFail(img) {
 }
 
 // ====================================================================== the books
+var ARCHIVED = {};   // books removed while on loan: hidden from the catalogue, kept so the loan and history stay intact
 var BOOKS = [], BY_ID = {}, SERIES_LABEL = {}, TAG_LABEL = {}, TAG_COUNT = {}, GENRE_LABEL = {};
 
 function idsFor(list) {                // the same book always gets the same link: ISBN, else title + author
@@ -293,6 +294,8 @@ function prepBooks(list) {
     b._titleN = norm(b.title); b._authorN = norm(b.author);
     return b;
   });
+  ARCHIVED = {};
+  BOOKS = BOOKS.filter(function (b) { if (b.archived) { ARCHIVED[b._id] = b; return false; } return true; });   // archived: hidden, record kept
   BY_ID = {}; TAG_LABEL = {}; TAG_COUNT = {}; GENRE_LABEL = {}; SERIES_LABEL = {};
   BOOKS.forEach(function (b) {
     BY_ID[b._id] = b;
@@ -582,7 +585,7 @@ async function viewMember(app) {
   var m;
   try { m = (await membersCall('/api/me')).me; }
   catch (e) { app.innerHTML = '<div class="empty-note">' + esc(e.message) + ' <button class="btn" onclick="memberButton()">Sign in</button></div>'; return; }
-  var shipWord = { requested: '📦 being packed', shipped: '🚚 on its way', delivered: '📖 with you' };
+  var shipWord = { requested: '📦 being packed', shipped: '🚚 on its way', delivered: '📖 with you', problem: '⚠️ delayed in the post' };
   app.innerHTML = '<p class="crumb"><a href="#/">← Back to the catalog</a></p><h1>👤 Hi ' + esc(m.name) + '</h1>' +
     '<div class="panel" id="member-card"><div class="member-grid">' +
     '<b class="k">Name</b><span>' + esc(m.name) + '</span>' +
@@ -590,12 +593,15 @@ async function viewMember(app) {
     '<b class="k">Address</b><span>' + (m.address ? esc(m.address) : '—') + '</span>' +
     '<b class="k">Plan</b><span>' + esc(m.plan) + ' (' + (m.limit ? m.limit + ' book' + (m.limit === 1 ? '' : 's') + ' at a time' : 'unlimited') + ', ' + (m.term === 'month' ? 'monthly' : 'yearly') + ')</span>' +
     '<b class="k">You can borrow now</b><span id="m-can">' + (m.can_borrow === null ? 'as many as you like' : '<b>' + m.can_borrow + '</b> more book' + (m.can_borrow === 1 ? '' : 's') + ' (' + m.out + ' out)') + '</span>' +
-    '<b class="k">Membership</b><span id="m-renew">' + (m.end ? '<b>' + m.days_left + '</b> day' + (m.days_left === 1 ? '' : 's') + ' left · renew by ' + fmtDate(m.end) : 'dates not set yet') + '</span>' +
+    '<b class="k">Membership</b><span id="m-renew">' + (m.end ? '<b>' + m.days_left + '</b> day' + (m.days_left === 1 ? '' : 's') + ' left · ends ' + fmtDate(m.end) +
+      '<br>Renew at <b>' + m.renewal_discount + '% off</b> from ' + fmtDate(m.renew_from) + ' until ' + fmtDate(m.renew_until) + '. After ' + fmtDate(m.renew_until) + ' the offer ends and you would join again at the normal price.' : 'dates not set yet') + '</span>' +
     '</div></div>' +
     '<div class="panel"><h2>📚 Your books</h2>' + (m.loans.length ? '<table class="list"><tr><th>Book</th><th>Status</th><th>Due back</th></tr>' + m.loans.map(function (l) {
       var delivered = !l.ship || l.ship === 'delivered';
-      return '<tr><td>' + (BY_ID[l.book_id] ? '<a href="' + bookLink(BY_ID[l.book_id]) + '">' + esc(l.title) + '</a>' : esc(l.title)) + '</td><td>' + (shipWord[l.ship || 'delivered']) + '</td><td>' +
-        (delivered ? '<span class="' + (isOverdue(l.due) ? 'late' : '') + '">' + fmtDate(l.due) + '</span>' + (l.fine ? '<br><span class="late">late: fine so far ₹' + l.fine + '</span>' : '') : '14 days after it arrives') + '</td></tr>';
+      var dueText = l.due_at ? new Date(l.due_at).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }) : fmtDate(l.due);
+      return '<tr><td>' + (BY_ID[l.book_id] ? '<a href="' + bookLink(BY_ID[l.book_id]) + '">' + esc(l.title) + '</a>' : esc(l.title)) + '</td><td>' + (shipWord[l.ship || 'delivered'] || '🚚 on its way') + '</td><td>' +
+        (delivered ? '<span class="' + (l.late ? 'late' : '') + '">' + esc(dueText) + '</span>' + (l.fine ? '<br><span class="late">late: fine so far ₹' + l.fine + '</span>' : '')
+          : '14 days after it arrives<br><button class="btn small" data-arrived="' + esc(l.book_id) + '">📦 It arrived</button>') + '</td></tr>';
     }).join('') + '</table>' : '<div class="muted">No books out. Find one in the catalog and press 📚 Borrow.</div>') + '</div>' +
     (m.waiting.length ? '<div class="panel"><h2>🔖 Waitlists</h2><table class="list">' + m.waiting.map(function (w) {
       return '<tr><td>' + esc(w.title) + '</td><td>number ' + w.place + ' in line</td><td><button class="btn small grey" data-leave="' + esc(w.book_id) + '">Leave waitlist</button></td></tr>';
@@ -609,6 +615,13 @@ async function viewMember(app) {
       '<p><button class="btn" id="m-face-on">' + (m.passkeys.length ? 'Turn on for another device' : 'Turn on Face ID') + '</button></p></div>' : '') +
     '<p><a class="btn" href="#/">📚 Find a book</a> <button class="btn grey" id="m-out">Sign out</button> <a href="#/privacy">Privacy</a></p>';
   $('#m-out').onclick = memberSignOut;
+  app.querySelectorAll('[data-arrived]').forEach(function (b) {
+    b.onclick = async function () {
+      b.disabled = true;
+      try { await membersCall('/api/arrived', { book: b.dataset.arrived }); toast('📦 Thanks! Your 14 days start now.'); viewMember(app); }
+      catch (e) { toast('❌ ' + e.message, true); b.disabled = false; }
+    };
+  });
   if ($('#m-face-on')) $('#m-face-on').onclick = faceIdTurnOn;
   app.querySelectorAll('[data-pk]').forEach(function (b) {
     b.onclick = async function () {
@@ -1228,6 +1241,8 @@ async function resetPopular(reset) {
   });
 }
 async function changeLending(change, message) {
+  // PR-3: once lending lives on the Jetson, nothing about lending is ever saved to GitHub again, encrypted or not.
+  if (LENDING_ON_JETSON) throw new Error('Lending is managed on the Jetson manager screen now. Nothing was saved to GitHub.');
   var result = null, salt = A.salt;
   await updateFile('lending.lock.json', async function (text) {
     var d = tidyLending(text ? Object.assign(emptyLending(), await decryptJson(A.key, JSON.parse(text))) : emptyLending());
@@ -1499,6 +1514,11 @@ async function runAction(act, b, btn) {
         location.hash = '#/book/' + encodeURIComponent(newId);
       }
       return '✏️ Saved';
+    }
+    if (act === 'remove' && LENDING_ON_JETSON && LOANS.loans[id]) {          // on loan: hide it, keep the record and the loan
+      if (!await confirmBox('🗑 Remove this book?', '<b>' + esc(title) + '</b> is on loan right now, so it will be <b>hidden</b> instead: it leaves the catalogue and cannot be borrowed or held, but the current loan and its history stay. You can delete it for good after it comes back.', 'Hide it', true)) return null;
+      await changeBooks(function (list) { var at = idsFor(list).indexOf(id); if (at < 0) return null; list[at].archived = true; }, 'Archive book on loan: ' + title);
+      location.hash = '#/'; return '🗑 Hidden; the loan stays';
     }
     if (act === 'remove') {
       var out = !!LEND.loans[id];

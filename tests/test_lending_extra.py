@@ -181,6 +181,21 @@ class LendingExtraTest(BASE):
         self.assertEqual(f("evil.example", "https:"), "")
         self.assertEqual(f("192.168.0.122", "https:"), "")
 
+    def test_an_archived_book_is_hidden_from_the_catalogue_but_ids_do_not_shift(self):
+        page = self.new_page(); self.open(page)
+        before = page.evaluate("BOOKS.map(b => b._id)")
+        after = page.evaluate("""() => { var list = ALL_BOOKS.map(b => Object.assign({}, b)); list[0].archived = true;
+                                 prepBooks(list); return [BOOKS.map(b => b._id), Object.keys(ARCHIVED)]; }""")
+        self.assertEqual(after[1], [before[0]])
+        self.assertEqual(after[0], before[1:])                               # every other book keeps its id
+
+    def test_pr3_once_lending_is_on_the_jetson_no_lending_save_reaches_github(self):
+        page = self.new_page(); self.open(page); self.sign_in(page)
+        err = page.evaluate("""async () => { LENDING_ON_JETSON = true;
+            try { await changeLending(function (d) { d.plans['x'] = 'Gold'; }, 'test'); return 'saved'; } catch (e) { return e.message; } }""")
+        self.assertIn("Nothing was saved to GitHub", err)
+        self.assertNotIn("lending.lock.json", self.puts)
+
     def test_book_pages_show_no_member_buttons_until_sign_in_is_switched_on(self):
         page = self.new_page(); self.open(page)
         self.go(page, "#/book/" + tl.lend_id("Gold Book One"))
