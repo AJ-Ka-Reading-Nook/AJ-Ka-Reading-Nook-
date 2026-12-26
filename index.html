@@ -505,7 +505,16 @@ function membersApiFor(host, protocol) {
   return '';                                                                                           // anywhere else (test copies): switched off
 }
 var MEMBERS_API = membersApiFor(location.hostname, location.protocol);
-var LENDING_ON_JETSON = !!MEMBERS_API;          // once members borrow on the Jetson, the old lending buttons here step aside
+var LENDING_ON_JETSON = !!MEMBERS_API;
+// 🔑 opens Arjun's manager screen. On the public site that is the PRIVATE Tailscale address (only his own devices signed in to
+// Tailscale can open it; Face ID there). At home it is the Jetson's manager port. Admin is never reachable from the internet.
+var MANAGER_PRIVATE = MEMBERS_PUBLIC + ':8443/login';
+function managerUrlFor(host, protocol) {
+  if (host === 'aj-ka-reading-nook.github.io') return MANAGER_PRIVATE;
+  if (protocol === 'http:' && /^(192\.168\.|10\.)/.test(host)) return 'http://' + host + ':5003/login';
+  return '';
+}
+var MANAGER_URL = managerUrlFor(location.hostname, location.protocol);          // once members borrow on the Jetson, the old lending buttons here step aside
 function memberToken() { try { return sessionStorage.getItem('aj_member') || ''; } catch (e) { return ''; } }
 function setMemberToken(t) { try { if (t) sessionStorage.setItem('aj_member', t); else sessionStorage.removeItem('aj_member'); } catch (e) {} showMemberButton(); }
 function showMemberButton() { var b = $('#member-btn'); if (b) b.textContent = memberToken() ? '👤 My page' : 'Sign in'; }
@@ -1287,6 +1296,7 @@ async function fetchLock(name) {
 
 async function adminButton() {
   if (A) { signOut(); return; }
+  if (LENDING_ON_JETSON && MANAGER_URL) { window.open(MANAGER_URL, '_blank', 'noopener'); return; }
   var lock = await fetchLock('admin.lock.json');
   if (!lock || !lock.ct) return setupAdmin();
   return signIn(lock);
@@ -1792,7 +1802,10 @@ async function boot() {
   try { applyDark(localStorage.getItem('aj-dark-mode') === '1'); } catch (e) {}
   dark.onclick = function () { var on = !document.body.classList.contains('dark'); applyDark(on); try { localStorage.setItem('aj-dark-mode', on ? '1' : '0'); } catch (e) {} };
   $('#admin-btn').onclick = adminButton;
-  if (LENDING_ON_JETSON) $('#admin-btn').hidden = true;    // the locked admin file is gone; managing happens on the Jetson screen
+  if (LENDING_ON_JETSON) {                                   // the locked admin file is gone; managing happens on the Jetson screen
+    if (MANAGER_URL) $('#admin-btn').title = 'Manager (Arjun only): opens the private manager screen, sign in with Face ID';
+    else $('#admin-btn').hidden = true;
+  }
   $('#member-btn').onclick = memberButton; showMemberButton();
   window.addEventListener('hashchange', route);
   route();

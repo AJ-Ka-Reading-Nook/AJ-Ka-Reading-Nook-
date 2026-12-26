@@ -181,6 +181,19 @@ class LendingExtraTest(BASE):
         self.assertEqual(f("evil.example", "https:"), "")
         self.assertEqual(f("192.168.0.122", "https:"), "")
 
+    def test_pr4_the_key_opens_only_the_private_manager_screen_never_a_public_admin(self):
+        page = self.new_page(); self.open(page)
+        f = lambda h, p: page.evaluate("([h, p]) => managerUrlFor(h, p)", [h, p])
+        self.assertEqual(f("aj-ka-reading-nook.github.io", "https:"), "https://localhost-0.tail957bcb.ts.net:8443/login")   # tailnet only
+        self.assertEqual(f("192.168.0.122", "http:"), "http://192.168.0.122:5003/login")
+        for h, p in (("127.0.0.1", "http:"), ("evil.example", "https:"), ("192.168.0.122", "https:")):
+            self.assertEqual(f(h, p), "")
+        self.assertNotIn(":5003", page.evaluate("MANAGER_PRIVATE"))                   # never the public Funnel door (5002/443)
+        opened = page.evaluate("""async () => { var got = null; var o = window.open; window.open = function (u) { got = u; };
+            LENDING_ON_JETSON = true; MANAGER_URL = 'https://localhost-0.tail957bcb.ts.net:8443/login';
+            await adminButton(); window.open = o; return got; }""")
+        self.assertEqual(opened, "https://localhost-0.tail957bcb.ts.net:8443/login")
+
     def test_an_archived_book_is_hidden_from_the_catalogue_but_ids_do_not_shift(self):
         page = self.new_page(); self.open(page)
         before = page.evaluate("BOOKS.map(b => b._id)")
