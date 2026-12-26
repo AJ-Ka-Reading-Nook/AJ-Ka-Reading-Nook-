@@ -155,6 +155,9 @@
   .badges { display: flex; flex-wrap: wrap; gap: 6px; }
   .bar { height: 10px; background: var(--border); border-radius: 99px; overflow: hidden; margin: 6px 0; }
   .bar > div { height: 100%; background: #2a7f9e; }
+  .guestrow { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .guestrow input { flex: 1; min-width: 200px; }
+  .ticket { font-size: 1.4em; margin-right: 2px; } .ticket.used { opacity: 0.25; }
 </style>
 </head>
 <body>
@@ -598,8 +601,10 @@ async function viewMember(app) {
   if (!memberToken()) { app.innerHTML = '<div class="empty-note">Please sign in to see your page. <button class="btn" onclick="memberButton()">Sign in</button></div>'; return; }
   app.innerHTML = '<div class="empty-note">⏳ Loading your page…</div>';
   var m;
+  var startedAt = location.hash;
   try { m = (await membersCall('/api/me')).me; }
-  catch (e) { app.innerHTML = '<div class="empty-note">' + esc(e.message) + ' <button class="btn" onclick="memberButton()">Sign in</button></div>'; return; }
+  catch (e) { if (location.hash === startedAt) app.innerHTML = '<div class="empty-note">' + esc(e.message) + ' <button class="btn" onclick="memberButton()">Sign in</button></div>'; return; }
+  if (location.hash !== startedAt) return;                       // the reader moved on while it loaded: do not draw over the new page
   var shipWord = { requested: '📦 being packed', shipped: '🚚 on its way', delivered: '📖 with you', problem: '⚠️ delayed in the post' };
   app.innerHTML = '<p class="crumb"><a href="#/">← Back to the catalog</a></p><h1>👤 Hi ' + esc(m.name) + '</h1>' +
     (m.expired ? '<div class="panel" id="m-expired" style="border-color:#c62828"><b>⚠️ Your membership has ended.</b><br>' + esc(m.expired_note) +
@@ -609,7 +614,7 @@ async function viewMember(app) {
     '<b class="k">Name</b><span>' + esc(m.name) + '</span>' +
     '<b class="k">Contact</b><span>' + esc(m.email) + (m.phone ? ' · ' + esc(m.phone) : '') + '</span>' +
     '<b class="k">Address</b><span>' + (m.address ? esc(m.address) : '—') + '</span>' +
-    '<b class="k">Plan</b><span>' + esc(m.plan) + ' (' + (m.limit ? m.limit + ' book' + (m.limit === 1 ? '' : 's') + ' at a time' : 'unlimited') + ', ' + (m.term === 'month' ? 'monthly' : 'yearly') + ')</span>' +
+    '<b class="k">Plan</b><span>' + (m.trial ? '🎟️ Free guest week (1 book) · <span class="muted">to join, use the renewal form with your username</span></span>' : '') + (m.trial ? '<span hidden>' : '') + esc(m.plan) + ' (' + (m.limit ? m.limit + ' book' + (m.limit === 1 ? '' : 's') + ' at a time' : 'unlimited') + ', ' + (m.term === 'month' ? 'monthly' : 'yearly') + ')</span>' +
     (m.family && m.family.role === 'reader' ? '<b class="k">Family</b><span id="m-family-note">👨‍👩‍👧 You share ' + esc(m.family.head) + '’s membership and book limit</span>' : '') +
     '<b class="k">You can borrow now</b><span id="m-can">' + (m.can_borrow === null ? 'as many as you like' : '<b>' + m.can_borrow + '</b> more book' + (m.can_borrow === 1 ? '' : 's') + ' (' + m.out + ' out)') + '</span>' +
     '<b class="k">Membership</b><span id="m-renew">' + (m.end ? '<b>' + m.days_left + '</b> day' + (m.days_left === 1 ? '' : 's') + ' left · ends ' + fmtDate(m.end) +
@@ -715,6 +720,23 @@ async function writeReview(bookId, title) {
 }
 function extrasHtml(m) {
   var p = m.points || { total: 0, per_coupon: 35, next_in: 35, available: 0, parts: {} }, html = '';
+  var ch = m.challenge;
+  if (ch) html += '<div class="panel" id="m-challenge"><h2>🏆 ' + esc(ch.label) + ' challenge: ' + esc(ch.title) + '</h2><p>Read ' + ch.count + ' × ' + esc(ch.rule) + '.</p>' +
+    '<div class="bar"><div style="width:' + Math.round(100 * ch.done / ch.count) + '%"></div></div><div class="muted">' + (ch.finished ? '✅ Done! You earned the badge and 5 bonus points.' :
+    ch.done + ' of ' + ch.count + ' so far. Books count when you return them this month.') + '</div></div>';
+  var g = m.guest;
+  if (g) {
+    var tickets = '';
+    for (var i = 0; i < g.total; i++) tickets += '<span class="ticket' + (i < g.left ? '' : ' used') + '">🎟️</span>';
+    html += '<div class="panel" id="m-guest"><h2>🎟️ Give friends a free week</h2><p class="muted">Each guest pass is a free week (1 book). If your friend then joins, you get an extra-book coupon.</p>' +
+      '<div class="guestrow"><span>' + tickets + '</span>' + (g.left ? '<input readonly id="m-guest-link" value="' + esc(g.link) + '" onclick="this.select()"><button class="btn" id="m-guest-copy">Copy link</button>'
+        : '<span class="muted">You have used your ' + g.total + ' passes for this year.</span>') + '</div></div>';
+  }
+  var pz = m.pause;
+  if (pz && pz.can_pause && !m.trial) html += '<div class="panel" id="m-pause"><h2>⏸️ Pause my membership</h2>' + (pz.paused ?
+    '<p>Paused until <b>' + esc(fmtDate(pz.paused.until)) + '</b>. Your end date has moved back to match.</p><p><button class="btn" id="m-resume">▶️ End the pause now</button></p>' :
+    '<p class="muted">Going away? Pause for up to ' + pz.days_left + ' more days this year (' + pz.pauses_left + ' pause' + (pz.pauses_left === 1 ? '' : 's') + ' left). Return every book first. Your end date moves back by the days you pause.</p>' +
+      (pz.days_left && pz.pauses_left ? '<p><button class="btn grey" id="m-pause-btn">⏸️ Pause</button></p>' : '')) + '</div>';
   html += '<div class="panel" id="m-read"><h2>📖 Books you’ve read (' + (m.read || []).length + ')</h2>' + ((m.read || []).length ? '<table class="list">' + m.read.map(function (r) {
     return '<tr><td>' + (BY_ID[r.book_id] ? '<a href="' + bookLink(BY_ID[r.book_id]) + '">' + esc(r.title) + '</a>' : esc(r.title)) + '</td><td class="muted">' + esc(fmtDate(r.returned)) + '</td><td>' +
       (r.review ? starsText(r.review.stars) + (r.review.status === 'pending' ? ' <span class="muted">waiting for approval</span>' : '') : '<button class="btn small grey" data-review="' + esc(r.book_id) + '">✍️ Review</button>') + '</td></tr>';
@@ -751,6 +773,16 @@ function extrasHtml(m) {
 }
 function bindExtras(app, m) {
   window.NEW_READER_LINK = null;
+  var gc = $('#m-guest-copy');
+  if (gc) gc.onclick = function () { var i = $('#m-guest-link'); i.select(); try { navigator.clipboard.writeText(i.value); } catch (e) { document.execCommand('copy'); } toast('🎟️ Link copied. Send it to a friend.'); };
+  var pb = $('#m-pause-btn');
+  if (pb) pb.onclick = async function () {
+    var v = await askForm('⏸️ Pause my membership', [{ name: 'days', label: 'How many days? (1 to ' + m.pause.days_left + ')', type: 'number', value: String(Math.min(7, m.pause.days_left)) }], 'Pause',
+      { intro: 'You cannot borrow or wait for books while paused, and you can end the pause early.' });
+    if (v) act('/api/pause', { days: +v.days }, function (j) { return '⏸️ Paused until ' + fmtDate(j.until) + '.'; });
+  };
+  var rs = $('#m-resume');
+  if (rs) rs.onclick = function () { act('/api/resume', {}, function () { return '▶️ Welcome back! You can borrow again.'; }); };
   app.querySelectorAll('[data-review]').forEach(function (b) {
     b.onclick = function () { var r = (m.read || []).filter(function (x) { return x.book_id === b.dataset.review; })[0]; writeReview(b.dataset.review, r ? r.title : 'this book'); };
   });
@@ -783,6 +815,22 @@ function bindExtras(app, m) {
     };
   });
   app.querySelectorAll('[data-rremove]').forEach(function (b) { b.onclick = function () { act('/api/family/remove', { id: +b.dataset.rremove }, function () { return 'Reader removed'; }); }; });
+}
+async function viewGuest(app, code) {
+  document.title = 'A free week · AJ Ka Reading Nook';
+  if (!MEMBERS_API) { app.innerHTML = '<div class="empty-note">Member sign-up is not open yet.</div>'; return; }
+  var info = { ok: false };
+  try { info = await membersCall('/api/guest/' + encodeURIComponent(code || '')); } catch (e) {}
+  if (!info.ok) { app.innerHTML = '<div class="empty-note">This guest link is not valid any more. <a href="#/">Browse the library</a></div>'; return; }
+  app.innerHTML = '<p class="crumb"><a href="#/">← Browse the library</a></p><div class="panel" id="guest-intro"><h1>🎟️ ' + esc(info.host) + ' gave you a free week</h1>' +
+    '<p>Borrow 1 book from AJ Ka Reading Nook for ' + info.days + ' days, free. We deliver it to you. Fill in your details; the librarian checks them and sends you a link to choose your password.</p>' +
+    '<p><button class="btn" id="guest-go">Claim my free week</button></p><p class="muted">To join after your week, fill in the renewal form with the same username. See our <a href="#/privacy">privacy notice</a>.</p></div>';
+  $('#guest-go').onclick = async function () {
+    var v = await askForm('🎟️ Your free week', [{ name: 'name', label: 'Your name' }, { name: 'email', label: 'Email', type: 'email' }, { name: 'phone', label: 'Phone / WhatsApp' },
+      { name: 'address', label: 'Delivery address' }, { name: 'username', label: 'Choose a username', autocomplete: 'off' }], 'Send', {
+      check: async function (v) { try { await membersCall('/api/guest', { code: code, name: v.name, email: v.email, phone: v.phone, address: v.address, username: v.username }); return ''; } catch (e) { return e.message; } } });
+    if (v) $('#guest-intro').innerHTML = '<h1>🎉 Thank you!</h1><p>The librarian will check your details and send you a link to choose your password, by email or WhatsApp.</p>';
+  };
 }
 function viewPrivacy(app) {
   document.title = 'Privacy · AJ Ka Reading Nook';
@@ -904,6 +952,7 @@ function route() {
   else if (view === 'new') viewNew(app);
   else if (view === 'me') viewMember(app);
   else if (view === 'setup') viewSetup(app, p[1]);
+  else if (view === 'guest') viewGuest(app, p[1]);
   else if (view === 'privacy') viewPrivacy(app);
   else if (view === 'borrowers' || view === 'overdue' || view === 'reports' || view === 'gaps' || view === 'plans') adminView(app, view, p[1]);
   else { app.innerHTML = '<div class="empty-note">Page not found. <a href="#/">Back to the catalog</a></div>'; }
