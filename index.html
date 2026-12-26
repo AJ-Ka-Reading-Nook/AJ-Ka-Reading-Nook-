@@ -314,6 +314,7 @@ var LOANS = { loans: {}, holds: {}, popular: {} }, LOANS_LOADED = false;
 function statusOf(b) { return LOANS.loans[b._id] ? 'out' : (LOANS.holds[b._id] ? 'held' : 'in'); }
 function statusLabel(b) {
   var s = statusOf(b);
+  if (s === 'out' && LOANS.loans[b._id].lost) return '❓ Not available';
   if (s === 'out') return '📕 On loan, due ' + fmtDate(LOANS.loans[b._id].due) + (LOANS.holds[b._id] ? ' · 🔖 reserved' : '');
   if (s === 'held') return '🔖 Reserved';
   return '✅ Available';
@@ -517,11 +518,56 @@ async function membersCall(path, body) {
   if (!r.ok || !j.ok) throw new Error(j.error || 'Something went wrong. Please try again.');
   return j;
 }
+function canFaceId() { return !!(window.PublicKeyCredential && navigator.credentials && window.isSecureContext); }
+function b64uToBuf(s) { s = s.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; var b = atob(s), a = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a.buffer; }
+function bufToB64u(buf) { var a = new Uint8Array(buf), s = ''; for (var i = 0; i < a.length; i++) s += String.fromCharCode(a[i]); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+function credToJson(c) {
+  var r = c.response, out = { id: c.id, rawId: bufToB64u(c.rawId), type: c.type, clientExtensionResults: {}, response: { clientDataJSON: bufToB64u(r.clientDataJSON) } };
+  if (r.attestationObject) { out.response.attestationObject = bufToB64u(r.attestationObject); if (r.getTransports) out.response.transports = r.getTransports(); }
+  if (r.authenticatorData) { out.response.authenticatorData = bufToB64u(r.authenticatorData); out.response.signature = bufToB64u(r.signature); if (r.userHandle) out.response.userHandle = bufToB64u(r.userHandle); }
+  return out;
+}
+async function faceIdSignIn() {
+  closeModal();
+  try {
+    var o = await membersCall('/api/passkey/login/options', {}), opt = o.options;
+    var c = await navigator.credentials.get({ publicKey: { challenge: b64uToBuf(opt.challenge), rpId: opt.rpId, timeout: opt.timeout, userVerification: 'required', allowCredentials: [] } });
+    var j = await membersCall('/api/passkey/login', { challenge_id: o.challenge_id, credential: credToJson(c) });
+    setMemberToken(j.token); toast('👋 Signed in with Face ID'); location.hash = '#/me';
+  } catch (e) { toast('❌ ' + (e.name === 'NotAllowedError' ? 'Face ID was cancelled. You can sign in with your password.' : e.message), true); }
+}
+async function faceIdTurnOn() {
+  try {
+    var o = await membersCall('/api/passkey/register/options', {}), opt = o.options;
+    var c = await navigator.credentials.create({ publicKey: {
+      challenge: b64uToBuf(opt.challenge), rp: opt.rp, user: { id: b64uToBuf(opt.user.id), name: opt.user.name, displayName: opt.user.displayName },
+      pubKeyCredParams: opt.pubKeyCredParams, timeout: opt.timeout, attestation: 'none',
+      excludeCredentials: (opt.excludeCredentials || []).map(function (x) { return { type: 'public-key', id: b64uToBuf(x.id) }; }),
+      authenticatorSelection: { residentKey: 'required', requireResidentKey: true, userVerification: 'required' } } });
+    var label = /iPhone|iPad/.test(navigator.userAgent) ? 'iPhone or iPad' : /Android/.test(navigator.userAgent) ? 'Android phone' : /Mac/.test(navigator.userAgent) ? 'Mac' : 'This device';
+    await membersCall('/api/passkey/register', { challenge_id: o.challenge_id, credential: credToJson(c), label: label });
+    toast('🙂 Face ID is on. Next time press “Sign in with Face ID”.'); viewMember($('#app'));
+  } catch (e) { toast('❌ ' + (e.name === 'NotAllowedError' ? 'Face ID was cancelled.' : e.name === 'InvalidStateError' ? 'Face ID is already on for this device.' : e.message), true); }
+}
+async function forgotPassword() {
+  closeModal();
+  var v = await askForm('Forgot your password?', [{ name: 'user', label: 'Your username' }], 'Ask for a new link', {
+    intro: 'We will check it is you and send a link to choose a new password, by email or WhatsApp. Your old password keeps working until then.' });
+  if (!v) return;
+  try { await membersCall('/api/forgot', { username: v.user }); toast('📨 Asked. You will get a new link soon.'); } catch (e) { toast('❌ ' + e.message, true); }
+}
 async function memberButton() {
   if (memberToken()) { location.hash = '#/me'; return; }
   if (!MEMBERS_API) { toast('Member sign-in opens soon.'); return; }
+  setTimeout(function () {
+    var f = $('#m-face'), g = $('#m-forgot');
+    if (f) f.onclick = faceIdSignIn;
+    if (g) g.onclick = function (e) { e.preventDefault(); forgotPassword(); };
+  }, 0);
   var v = await askForm('Sign in', [{ name: 'user', label: 'Username', autocomplete: 'username' }, { name: 'pw', label: 'Password', type: 'password' }], 'Sign in', {
-    intro: 'For members of AJ Ka Reading Nook. New? Fill in the sign-up form; after your payment is checked we email you a link to choose your password.',
+    intro: (canFaceId() ? '<button type="button" class="btn" id="m-face" style="width:100%;margin-bottom:8px">🙂 Sign in with Face ID</button><div style="text-align:center;margin-bottom:6px">or with your password</div>' : '') +
+      'For members of AJ Ka Reading Nook. New? Fill in the sign-up form; after your payment is checked we send you a link to choose your password. ' +
+      '<a href="#" id="m-forgot">Forgot password?</a> · <a href="#/privacy" onclick="closeModal()">Privacy</a>',
     check: async function (v) {
       try { var j = await membersCall('/api/login', { username: v.user, password: v.pw }); setMemberToken(j.token); return ''; }
       catch (e) { return e.message; }
@@ -549,13 +595,26 @@ async function viewMember(app) {
     '<div class="panel"><h2>📚 Your books</h2>' + (m.loans.length ? '<table class="list"><tr><th>Book</th><th>Status</th><th>Due back</th></tr>' + m.loans.map(function (l) {
       var delivered = !l.ship || l.ship === 'delivered';
       return '<tr><td>' + (BY_ID[l.book_id] ? '<a href="' + bookLink(BY_ID[l.book_id]) + '">' + esc(l.title) + '</a>' : esc(l.title)) + '</td><td>' + (shipWord[l.ship || 'delivered']) + '</td><td>' +
-        (delivered ? '<span class="' + (isOverdue(l.due) ? 'late' : '') + '">' + fmtDate(l.due) + '</span>' : '14 days after it arrives') + '</td></tr>';
+        (delivered ? '<span class="' + (isOverdue(l.due) ? 'late' : '') + '">' + fmtDate(l.due) + '</span>' + (l.fine ? '<br><span class="late">late: fine so far ₹' + l.fine + '</span>' : '') : '14 days after it arrives') + '</td></tr>';
     }).join('') + '</table>' : '<div class="muted">No books out. Find one in the catalog and press 📚 Borrow.</div>') + '</div>' +
     (m.waiting.length ? '<div class="panel"><h2>🔖 Waitlists</h2><table class="list">' + m.waiting.map(function (w) {
       return '<tr><td>' + esc(w.title) + '</td><td>number ' + w.place + ' in line</td><td><button class="btn small grey" data-leave="' + esc(w.book_id) + '">Leave waitlist</button></td></tr>';
     }).join('') + '</table></div>' : '') +
-    '<p><a class="btn" href="#/">📚 Find a book</a> <button class="btn grey" id="m-out">Sign out</button></p>';
+    (m.owed ? '<div class="panel" id="m-owed"><h2>💰 You owe ₹' + m.owed + '</h2><table class="list">' + m.charges.map(function (c) {
+      return '<tr><td>' + ({ late: 'Late fine', lost: 'Lost book', damaged: 'Damaged book' }[c.kind]) + ': ' + esc(c.title) + '</td><td>₹' + c.amount + '</td></tr>';
+    }).join('') + '</table><div class="muted">Pay by UPI and message us; you can borrow again once it is marked paid. Late fine: ₹' + m.fines.per_day + ' a day, at most ₹' + m.fines.max_per_book + ' a book.</div></div>' : '') +
+    (canFaceId() ? '<div class="panel" id="m-faceid"><h2>🙂 Face ID</h2>' + (m.passkeys.length ? '<table class="list">' + m.passkeys.map(function (p) {
+      return '<tr><td>On for: ' + esc(p.label || 'a device') + ' (since ' + fmtDate(p.created) + ')</td><td><button class="btn small grey" data-pk="' + esc(p.id) + '">Remove</button></td></tr>';
+    }).join('') + '</table>' : '<div class="muted">Sign in with your face or fingerprint instead of typing your password. Your password keeps working too.</div>') +
+      '<p><button class="btn" id="m-face-on">' + (m.passkeys.length ? 'Turn on for another device' : 'Turn on Face ID') + '</button></p></div>' : '') +
+    '<p><a class="btn" href="#/">📚 Find a book</a> <button class="btn grey" id="m-out">Sign out</button> <a href="#/privacy">Privacy</a></p>';
   $('#m-out').onclick = memberSignOut;
+  if ($('#m-face-on')) $('#m-face-on').onclick = faceIdTurnOn;
+  app.querySelectorAll('[data-pk]').forEach(function (b) {
+    b.onclick = async function () {
+      try { await membersCall('/api/passkey/remove', { id: b.dataset.pk }); toast('Face ID removed for that device'); viewMember(app); } catch (e) { toast('❌ ' + e.message, true); }
+    };
+  });
   app.querySelectorAll('[data-leave]').forEach(function (b) {
     b.onclick = async function () {
       b.disabled = true;
@@ -582,6 +641,16 @@ function bindMemberActions(b) {
       } catch (e) { toast('❌ ' + e.message, true); btn.disabled = false; }
     };
   });
+}
+function viewPrivacy(app) {
+  document.title = 'Privacy · AJ Ka Reading Nook';
+  app.innerHTML = '<p class="crumb"><a href="#/">← Back to the catalog</a></p><h1>🔒 Privacy notice</h1><div class="panel summary" id="privacy">' +
+    '<p><b>Who we are.</b> AJ Ka Reading Nook is a small home lending library run by one person. Only he can see your details.</p>' +
+    '<p><b>What we keep.</b> Your name, email, phone, delivery address, username, plan and membership dates; the books you borrow, return and wait for; any late fines or charges; and the amount and UPI transaction ID from your payment screenshot. Your password is never stored, only a scrambled check of it that cannot be turned back into the password. If you turn on Face ID, your face or fingerprint never leaves your phone: we keep only a public key that cannot be used to sign in anywhere else.</p>' +
+    '<p><b>Where.</b> On a small computer at the library, not on this website. This website only shows which books are on loan or reserved, never who has them. Sign-up form answers wait in Google until our computer collects them (every few minutes); your payment screenshot is then deleted from Google, and deleted from our computer once your payment is approved or rejected.</p>' +
+    '<p><b>What we use it for.</b> Only to run your membership: sending books, reminders and notices about your account. We never sell or share it.</p>' +
+    '<p><b>How long.</b> While you are a member. If your membership ends, your account is closed but kept, so it comes back when you renew. If you tell us you are leaving, your details are deleted as soon as all your books are back and anything owed is paid; we then keep only a count of which books were borrowed, by month, with no name.</p>' +
+    '<p><b>Your choices.</b> Ask us any time to see what we hold about you, to correct it, or to delete it (by email or WhatsApp). You can remove Face ID from your page whenever you like.</p></div>';
 }
 async function viewSetup(app, token) {
   document.title = 'Choose your password · AJ Ka Reading Nook';
@@ -692,6 +761,7 @@ function route() {
   else if (view === 'new') viewNew(app);
   else if (view === 'me') viewMember(app);
   else if (view === 'setup') viewSetup(app, p[1]);
+  else if (view === 'privacy') viewPrivacy(app);
   else if (view === 'borrowers' || view === 'overdue' || view === 'reports' || view === 'gaps' || view === 'plans') adminView(app, view, p[1]);
   else { app.innerHTML = '<div class="empty-note">Page not found. <a href="#/">Back to the catalog</a></div>'; }
   window.scrollTo(0, 0);
