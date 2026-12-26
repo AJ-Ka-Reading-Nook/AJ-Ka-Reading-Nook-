@@ -846,6 +846,15 @@ async function viewPay(app, amount, pa, note) {
   // Only ever show the library's own UPI ID: a link made with anyone else's is refused, so nobody can fake a library pay page.
   // The answer comes only from the library's own fixed address (MEMBERS_API: the Jetson over HTTPS), never from the link,
   // and anything odd about it (no answer, an error, a redirect, not JSON, the wrong shape) means: no pay button.
+  // Only two answers are trusted: the public site's fixed HTTPS address (its certificate proves it is the library's
+  // Jetson), or this same computer (localhost, for tests). A home Wi-Fi copy (http://192.168.x.x) cannot prove which
+  // device answered, so there the page sends people to the public site instead of showing a pay button.
+  var trusted = MEMBERS_API === MEMBERS_PUBLIC || /^http:\/\/(localhost|127\.0\.0\.1):5002$/.test(MEMBERS_API);
+  if (MEMBERS_API && !trusted) {
+    app.innerHTML = '<div class="empty-note">Pay links only work on the public website. <a href="https://aj-ka-reading-nook.github.io/AJ-Ka-Reading-Nook-/' +
+      esc(location.hash) + '">Open this pay link there</a>.</div>';
+    return;
+  }
   var real = '';
   if (MEMBERS_API) {
     try {
