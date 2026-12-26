@@ -158,6 +158,10 @@
   .guestrow { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
   .guestrow input { flex: 1; min-width: 200px; }
   .ticket { font-size: 1.4em; margin-right: 2px; } .ticket.used { opacity: 0.25; }
+  .ladder { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 8px; }
+  .rung { border: 1px solid var(--border); border-radius: 10px; padding: 8px; font-size: 0.9em; }
+  .rung.reached { background: rgba(42,127,158,0.12); } .rung.current { border: 2px solid #2a7f9e; } .rung.locked { opacity: 0.45; }
+  .pills { display: flex; flex-wrap: wrap; gap: 6px; }
 </style>
 </head>
 <body>
@@ -619,7 +623,8 @@ async function viewMember(app) {
     '<b class="k">You can borrow now</b><span id="m-can">' + (m.can_borrow === null ? 'as many as you like' : '<b>' + m.can_borrow + '</b> more book' + (m.can_borrow === 1 ? '' : 's') + ' (' + m.out + ' out)') + '</span>' +
     '<b class="k">Membership</b><span id="m-renew">' + (m.end ? '<b>' + m.days_left + '</b> day' + (m.days_left === 1 ? '' : 's') + ' left · ends ' + fmtDate(m.end) +
       '<br>Renew at <b>' + m.renewal_discount + '% off</b> from ' + fmtDate(m.renew_from) + ' until ' + fmtDate(m.renew_until) + '. After ' + fmtDate(m.renew_until) + ' the offer ends and you would join again at the normal price.' : 'dates not set yet') + '</span>' +
-    '</div></div>' +
+    '</div>' + (m.pay && m.pay.renew && m.pay.renew.uri ? '<div class="msg ok" id="m-pay-renew">🔁 Renewal is open: ₹' + m.pay.renew.amount + ' for ' + esc(m.pay.renew.plan) + ', ' + (m.pay.renew.term === 'month' ? 'monthly' : 'yearly') +
+      '. <a class="btn small" href="' + esc(m.pay.renew.uri) + '">💸 Pay with UPI</a>' + (m.renewal_form ? ' then <a href="' + esc(m.renewal_form) + '" target="_blank" rel="noopener">send the renewal form</a> with the screenshot.' : '') + '</div>' : '') + '</div>' +
     '<div class="panel"><h2>📚 Your books</h2>' + (m.loans.length ? '<table class="list"><tr><th>Book</th><th>Status</th><th>Due back</th></tr>' + m.loans.map(function (l) {
       var delivered = !l.ship || l.ship === 'delivered';
       var dueText = l.due_at ? new Date(l.due_at).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }) : fmtDate(l.due);
@@ -636,7 +641,7 @@ async function viewMember(app) {
     }).join('') + '</table></div>' : '') +
     (m.owed ? '<div class="panel" id="m-owed"><h2>💰 You owe ₹' + m.owed + '</h2><table class="list">' + m.charges.map(function (c) {
       return '<tr><td>' + ({ late: 'Late fine', lost: 'Lost book', damaged: 'Damaged book' }[c.kind]) + ': ' + esc(c.title) + '</td><td>₹' + c.amount + '</td></tr>';
-    }).join('') + '</table>' + (m.gift_balance ? '<p><button class="btn" id="m-giftpay">🎁 Pay from my gift card balance (₹' + m.gift_balance + ')</button></p>' : '') + '<div class="muted">Pay by UPI and message us; you can borrow again once it is marked paid. Late fine: ₹' + m.fines.per_day + ' a day, at most ₹' + m.fines.max_per_book + ' a book.</div></div>' : '') +
+    }).join('') + '</table>' + (m.pay && m.pay.owed && m.pay.owed.uri ? '<p><a class="btn" id="m-pay-owed" href="' + esc(m.pay.owed.uri) + '">💸 Pay ₹' + m.pay.owed.amount + ' with UPI</a></p>' : '') + (m.gift_balance ? '<p><button class="btn" id="m-giftpay">🎁 Pay from my gift card balance (₹' + m.gift_balance + ')</button></p>' : '') + '<div class="muted">Pay by UPI and message us; you can borrow again once it is marked paid. Late fine: ₹' + m.fines.per_day + ' a day, at most ₹' + m.fines.max_per_book + ' a book.</div></div>' : '') +
     extrasHtml(m) +
     (canFaceId() ? '<div class="panel" id="m-faceid"><h2>🙂 Face ID</h2>' + (m.passkeys.length ? '<table class="list">' + m.passkeys.map(function (p) {
       return '<tr><td>On for: ' + esc(p.label || 'a device') + ' (since ' + fmtDate(p.created) + ')</td><td><button class="btn small grey" data-pk="' + esc(p.id) + '">Remove</button></td></tr>';
@@ -720,6 +725,13 @@ async function writeReview(bookId, title) {
 }
 function extrasHtml(m) {
   var p = m.points || { total: 0, per_coupon: 35, next_in: 35, available: 0, parts: {} }, html = '';
+  var ld = m.ladder;
+  if (ld) html += '<div class="panel" id="m-ladder"><h2>🪜 Reading ladder</h2><div class="ladder">' + ld.levels.map(function (l) {
+      return '<div class="rung' + (l.reached ? ' reached' : '') + (l.key === ld.current ? ' current' : '') + (l.allowed ? '' : ' locked') + '"><b>' + esc(l.label) + '</b><br><span class="muted">' +
+        (l.allowed ? l.read + ' read' + (l.reached ? ' ✓' : ' (' + ld.need + ' to reach)') : '🔒 above your limit') + '</span></div>'; }).join('') + '</div>' +
+    (ld.limit ? '<div class="muted">Reading limit set by your parent: up to ' + esc(ld.levels.filter(function (l) { return l.key === ld.limit; })[0].label) + '.</div>' : '') +
+    (ld.next && ld.suggest.length ? '<h3>Ready for the next step? Try ' + esc(ld.next_label) + '</h3><div class="pills">' + ld.suggest.map(function (b) {
+      return BY_ID[b.book_id] ? '<a class="pill" href="' + bookLink(BY_ID[b.book_id]) + '">' + esc(b.title) + '</a>' : ''; }).join(' ') + '</div>' : '') + '</div>';
   var ch = m.challenge;
   if (ch) html += '<div class="panel" id="m-challenge"><h2>🏆 ' + esc(ch.label) + ' challenge: ' + esc(ch.title) + '</h2><p>Read ' + ch.count + ' × ' + esc(ch.rule) + '.</p>' +
     '<div class="bar"><div style="width:' + Math.round(100 * ch.done / ch.count) + '%"></div></div><div class="muted">' + (ch.finished ? '✅ Done! You earned the badge and 5 bonus points.' :
@@ -765,7 +777,9 @@ function extrasHtml(m) {
       ' so they can choose a password (it works once, for 72 hours):<br><input readonly style="width:100%" value="' + esc(window.NEW_READER_LINK.link) + '" onclick="this.select()"></div>' : '') +
       (f.readers.length ? '<table class="list">' + f.readers.map(function (r) {
         return '<tr><td><b>' + esc(r.name) + '</b> <span class="muted">(' + esc(r.username) + ')</span>' + (r.loans.length ? '<br><span class="muted">' + r.loans.map(function (l) { return esc(l.title); }).join(', ') + '</span>' : '') + '</td>' +
-          '<td><button class="btn small grey" data-rlink="' + r.id + '" data-rname="' + esc(r.name) + '">New password link</button> <button class="btn small grey" data-rremove="' + r.id + '">Remove</button></td></tr>';
+          '<td>Reading limit: <select data-rlimit="' + r.id + '"><option value="">no limit</option>' + (f.levels || []).map(function (lv) {
+            return '<option value="' + lv.key + '"' + (r.limit === lv.key ? ' selected' : '') + '>up to ' + esc(lv.label) + '</option>'; }).join('') + '</select><br>' +
+          '<button class="btn small grey" data-rlink="' + r.id + '" data-rname="' + esc(r.name) + '">New password link</button> <button class="btn small grey" data-rremove="' + r.id + '">Remove</button></td></tr>';
       }).join('') + '</table>' : '<div class="muted">Add up to ' + f.max + ' family members. Each gets their own sign-in, and you all share your plan’s book limit.</div>') +
       (f.readers.length < f.max ? '<p><button class="btn" id="m-reader-add">➕ Add a reader</button></p>' : '') + '</div>';
   }
@@ -814,7 +828,21 @@ function bindExtras(app, m) {
       catch (e) { toast('❌ ' + e.message, true); }
     };
   });
+  app.querySelectorAll('[data-rlimit]').forEach(function (s) {
+    s.onchange = function () { act('/api/family/limit', { id: +s.dataset.rlimit, level: s.value }, function () { return s.value ? '🔒 Reading limit saved' : 'Reading limit removed'; }); };
+  });
   app.querySelectorAll('[data-rremove]').forEach(function (b) { b.onclick = function () { act('/api/family/remove', { id: +b.dataset.rremove }, function () { return 'Reader removed'; }); }; });
+}
+function viewPay(app, amount, pa, note) {
+  document.title = 'Pay · AJ Ka Reading Nook';
+  var am = parseFloat(decodeURIComponent(amount || '')), upi = decodeURIComponent(pa || ''), tn = decodeURIComponent(note || '');
+  if (!(am > 0) || !/^[\w.\-]{2,}@[\w.\-]{2,}$/.test(upi)) { app.innerHTML = '<div class="empty-note">This pay link is not complete. Message us for a new one.</div>'; return; }
+  var uri = 'upi://pay?pa=' + encodeURIComponent(upi) + '&pn=' + encodeURIComponent('AJ Ka Reading Nook') + '&am=' + encodeURIComponent(String(am)) + '&cu=INR&tn=' + encodeURIComponent(tn);
+  app.innerHTML = '<div class="panel" id="pay-box" style="text-align:center"><h1>💸 Pay ₹' + esc(String(am)) + '</h1><p class="muted">' + esc(tn) + '</p>' +
+    '<p><a class="btn" id="pay-upi" href="' + esc(uri) + '" style="font-size:1.2em">Pay in my UPI app</a></p>' +
+    '<p>Or pay <b>₹' + esc(String(am)) + '</b> to UPI ID <b id="pay-id">' + esc(upi) + '</b> <button class="btn small grey" id="pay-copy">Copy</button></p>' +
+    '<p class="muted">Afterwards, take a screenshot showing the payment was successful and send it with the form or on WhatsApp.</p></div>';
+  $('#pay-copy').onclick = function () { try { navigator.clipboard.writeText(upi); } catch (e) {} toast('UPI ID copied'); };
 }
 async function viewGuest(app, code) {
   document.title = 'A free week · AJ Ka Reading Nook';
@@ -953,6 +981,7 @@ function route() {
   else if (view === 'me') viewMember(app);
   else if (view === 'setup') viewSetup(app, p[1]);
   else if (view === 'guest') viewGuest(app, p[1]);
+  else if (view === 'pay') viewPay(app, p[1], p[2], p[3]);
   else if (view === 'privacy') viewPrivacy(app);
   else if (view === 'borrowers' || view === 'overdue' || view === 'reports' || view === 'gaps' || view === 'plans') adminView(app, view, p[1]);
   else { app.innerHTML = '<div class="empty-note">Page not found. <a href="#/">Back to the catalog</a></div>'; }
