@@ -283,11 +283,10 @@ class LendingExtraTest(BASE):
         (planted / "index.html").write_text("<html></html>")
         self.assertEqual(private_files(planted), ["lending.lock.json", "scanner.env"])
 
-    @unittest.expectedFailure
-    def test_pr2_pr3_known_gap_the_public_folder_holds_no_lock_files(self):
-        # Target: no encrypted lending or admin file in the public folder. Not met today. Fixture folder here;
-        # set REPO_DIR to point it at a real website folder on the Jetson (file names are listed, contents never read).
-        folder = os.environ.get("REPO_DIR") or self.fx.dir
+    def test_pr1_pr2_pr3_the_public_website_folder_holds_no_lock_or_secret_files(self):
+        # Arjun removed the lock files on 26 Dec. This scans the real website folder these tests run from (names only,
+        # contents never read). REPO_DIR can point it somewhere else.
+        folder = os.environ.get("REPO_DIR") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
         self.assertEqual(private_files(folder), [])
 
 

@@ -1775,6 +1775,7 @@ async function boot() {
   try { applyDark(localStorage.getItem('aj-dark-mode') === '1'); } catch (e) {}
   dark.onclick = function () { var on = !document.body.classList.contains('dark'); applyDark(on); try { localStorage.setItem('aj-dark-mode', on ? '1' : '0'); } catch (e) {} };
   $('#admin-btn').onclick = adminButton;
+  if (LENDING_ON_JETSON) $('#admin-btn').hidden = true;    // the locked admin file is gone; managing happens on the Jetson screen
   $('#member-btn').onclick = memberButton; showMemberButton();
   window.addEventListener('hashchange', route);
   route();
