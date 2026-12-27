@@ -784,9 +784,25 @@ function extrasHtml(m) {
             return '<option value="' + lv.key + '"' + (r.limit === lv.key ? ' selected' : '') + '>up to ' + esc(lv.label) + '</option>'; }).join('') + '</select><br>' +
           '<button class="btn small grey" data-rlink="' + r.id + '" data-rname="' + esc(r.name) + '">New password link</button> <button class="btn small grey" data-rremove="' + r.id + '">Remove</button></td></tr>';
       }).join('') + '</table>' : '<div class="muted">Add up to ' + f.max + ' family members. Each gets their own sign-in, and you all share your plan’s book limit.</div>') +
-      (f.readers.length < f.max ? '<p><button class="btn" id="m-reader-add">➕ Add a reader</button></p>' : '') + '</div>';
+      (f.readers.length < f.max ? '<p><button class="btn" id="m-reader-add">➕ Add a reader</button></p>' : '') +
+      placesHtml(f) + '</div>';
   }
   return html;
+}
+function placesHtml(f) {
+  // Paid extra reader places: on top of the places every membership includes.
+  var per = f.term === 'year' ? 'year' : 'month';
+  var h = '<div class="muted" id="m-places-note">Your membership includes ' + f.included + ' extra readers' +
+    (f.paid_places ? ', plus ' + f.paid_places + ' paid place' + (f.paid_places === 1 ? '' : 's') : '') + ' (' + f.readers.length + ' in use). ' +
+    'An extra place costs ₹' + f.place_price + ' a ' + per + ', the full price whenever you buy it, and renews with your membership.</div>';
+  if (f.waiting) {
+    h += '<div class="msg ok" id="m-place-waiting">You asked for an extra place: pay <b>₹' + f.waiting.amount + '</b>, then the librarian adds it once the money arrives.' +
+      (f.waiting.uri ? ' <a class="btn small" id="m-place-pay" href="' + esc(f.waiting.uri) + '">Pay with UPI</a>' : '') + '</div>';
+  } else if (f.readers.length >= f.max) {
+    h += '<p><button class="btn grey" id="m-place-buy">➕ Buy another place (₹' + f.place_price + ' a ' + per + ')</button></p>';
+  }
+  if (f.refund) h += '<p><button class="btn small grey" id="m-place-giveback">Give back an empty paid place (₹' + f.refund + ' back)</button></p>';
+  return h;
 }
 function bindExtras(app, m) {
   window.NEW_READER_LINK = null;
@@ -835,6 +851,13 @@ function bindExtras(app, m) {
     s.onchange = function () { act('/api/family/limit', { id: +s.dataset.rlimit, level: s.value }, function () { return s.value ? '🔒 Reading limit saved' : 'Reading limit removed'; }); };
   });
   app.querySelectorAll('[data-rremove]').forEach(function (b) { b.onclick = function () { act('/api/family/remove', { id: +b.dataset.rremove }, function () { return 'Reader removed'; }); }; });
+  var pbuy = $('#m-place-buy');
+  if (pbuy) pbuy.onclick = function () { act('/api/family/place', {}, function (j) { return '👨‍👩‍👧 Pay ₹' + j.amount + ' and the librarian will add the place.'; }); };
+  var pgb = $('#m-place-giveback');
+  if (pgb) pgb.onclick = async function () {
+    if (!(await confirmBox('Give back a reader place?', 'One empty paid place goes back, and the librarian sends you ₹' + m.family.refund + ' by UPI.', 'Give it back'))) return;
+    act('/api/family/place/giveback', {}, function (j) { return 'Place given back. The librarian will send you ₹' + j.refund + '.'; });
+  };
 }
 async function viewPay(app, amount, pa, note) {
   document.title = 'Pay · AJ Ka Reading Nook';
@@ -971,16 +994,17 @@ var S = { q: '', f: {}, sort: 'relevance', shown: 60, open: {}, more: {} };
 var cameFromCatalog = false, currentView = '';
 var PAGE = 60;
 
+function safeDecode(s) { try { return decodeURIComponent(s); } catch (e) { return s; } }   // a broken %-code stays as typed
 function parseHash() {
   var h = location.hash.replace(/^#/, '') || '/';
   var qi = h.indexOf('?'), path = qi < 0 ? h : h.slice(0, qi), query = qi < 0 ? '' : h.slice(qi + 1);
   var params = {};
   query.split('&').forEach(function (kv) {
     if (!kv) return;
-    var p = kv.split('='), k = decodeURIComponent(p[0]), v = decodeURIComponent((p[1] || '').replace(/\+/g, ' '));
+    var p = kv.split('='), k = safeDecode(p[0]), v = safeDecode((p[1] || '').replace(/\+/g, ' '));
     (params[k] = params[k] || []).push(v);
   });
-  return { path: path, parts: path.split('/').filter(Boolean).map(decodeURIComponent), params: params };
+  return { path: path, parts: path.split('/').filter(Boolean).map(safeDecode), params: params };
 }
 function catalogHash() {
   var parts = [];
