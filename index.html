@@ -165,6 +165,12 @@
   .rung { border: 1px solid var(--border); border-radius: 10px; padding: 8px; font-size: 0.9em; }
   .rung.reached { background: rgba(42,127,158,0.12); } .rung.current { border: 2px solid #2a7f9e; } .rung.locked { opacity: 0.45; }
   .pills { display: flex; flex-wrap: wrap; gap: 6px; }
+  .picks { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+  .pick { border: 1px solid var(--border); border-radius: 10px; padding: 8px; display: flex; flex-direction: column; gap: 6px; background: var(--card); }
+  .pick .pick-cover { display: block; width: 70px; height: 105px; margin: 0 auto; overflow: hidden; border-radius: 4px; }
+  .pick .pick-cover img { width: 100%; height: 100%; object-fit: cover; }
+  .pick .pick-why { font-size: 0.85em; }
+  .pick .pick-btns { display: flex; flex-wrap: wrap; gap: 4px; margin-top: auto; }
 </style>
 </head>
 <body>
@@ -735,6 +741,7 @@ function extrasHtml(m) {
     (ld.limit ? '<div class="muted">Reading limit set by your parent: up to ' + esc(ld.levels.filter(function (l) { return l.key === ld.limit; })[0].label) + '.</div>' : '') +
     (ld.next && ld.suggest.length ? '<h3>Ready for the next step? Try ' + esc(ld.next_label) + '</h3><div class="pills">' + ld.suggest.map(function (b) {
       return BY_ID[b.book_id] ? '<a class="pill" href="' + bookLink(BY_ID[b.book_id]) + '">' + esc(b.title) + '</a>' : ''; }).join(' ') + '</div>' : '') + '</div>';
+  html += picksHtml(m.picks);
   var ch = m.challenge;
   if (ch) html += '<div class="panel" id="m-challenge"><h2>🏆 ' + esc(ch.label) + ' challenge: ' + esc(ch.title) + '</h2><p>Read ' + ch.count + ' × ' + esc(ch.rule) + '.</p>' +
     '<div class="bar"><div style="width:' + Math.round(100 * ch.done / ch.count) + '%"></div></div><div class="muted">' + (ch.finished ? '✅ Done! You earned the badge and 5 bonus points.' :
@@ -789,6 +796,21 @@ function extrasHtml(m) {
   }
   return html;
 }
+function picksHtml(pk) {
+  // "Because you read…": worked out privately on the Jetson. Only books on the shelf right now are suggested.
+  var books = ((pk && pk.books) || []).filter(function (x) { return BY_ID[x.book_id]; });
+  if (!books.length) return '';
+  return '<div class="panel" id="m-picks"><h2>📚 ' + (pk.kind === 'popular' ? 'Popular with readers' : 'Picks for you') + '</h2>' +
+    '<p class="muted">' + (pk.kind === 'popular' ? 'Borrow a book and these become picks chosen for you.' : 'Chosen from the books you’ve read. All of these are on the shelf right now.') + '</p>' +
+    '<div class="picks">' + books.map(function (x) {
+      var b = BY_ID[x.book_id];
+      return '<div class="pick"><a class="pick-cover" href="' + bookLink(b) + '" aria-hidden="true" tabindex="-1">' + coverHtml(b) + '</a>' +
+        '<a href="' + bookLink(b) + '"><b>' + esc(b.title) + '</b></a>' + (b.author ? '<span class="muted">' + esc(b.author) + '</span>' : '') +
+        (pk.kind === 'popular' ? '' : '<span class="pick-why muted">' + esc(x.reason) + '</span>') +
+        '<span class="pick-btns"><button class="btn small" data-pick-borrow="' + esc(x.book_id) + '" aria-label="Borrow ' + esc(b.title) + '">📚 Borrow</button>' +
+        '<button class="btn small grey" data-pick-hide="' + esc(x.book_id) + '" aria-label="Not for me: ' + esc(b.title) + '">Not for me</button></span></div>';
+    }).join('') + '</div></div>';
+}
 function placesHtml(f) {
   // Paid extra reader places: on top of the places every membership includes.
   var per = f.term === 'year' ? 'year' : 'month';
@@ -821,6 +843,19 @@ function bindExtras(app, m) {
   });
   async function act(path, body, ok) { try { var j = await membersCall(path, body); if (ok) toast(ok(j)); viewMember(app); } catch (e) { toast('❌ ' + e.message, true); } }
   app.querySelectorAll('[data-vote]').forEach(function (b) { b.onclick = function () { act('/api/vote', { id: +b.dataset.vote }); }; });
+  app.querySelectorAll('[data-pick-borrow]').forEach(function (b) {
+    b.onclick = async function () {
+      b.disabled = true;
+      try {
+        var r = await membersCall('/api/borrow', { book: b.dataset.pickBorrow });
+        toast(r.result === 'loan' ? (r.coupon ? '🎟️ Your extra-book coupon was used. ' : '') + '📚 It’s yours! We’ll ship it soon. The 14 days start when it arrives.' : '🔖 Someone just took it, so you’re number ' + r.place + ' on the waitlist');
+        await loadPublicLoans(); viewMember(app);
+      } catch (e) { toast('❌ ' + e.message, true); b.disabled = false; }
+    };
+  });
+  app.querySelectorAll('[data-pick-hide]').forEach(function (b) {
+    b.onclick = function () { b.disabled = true; act('/api/picks/hide', { book: b.dataset.pickHide }, function () { return '👍 Got it. We won’t suggest that one again.'; }); };
+  });
   var sg = $('#m-sg-new');
   if (sg) sg.onclick = async function () {
     var v = await askForm('💡 Suggest a book', [{ name: 'title', label: 'Title' }, { name: 'author', label: 'Author (optional)', required: false }], 'Suggest');
@@ -919,6 +954,7 @@ function viewPrivacy(app) {
     '<p><b>What we keep.</b> Your name, email, phone, delivery address, username, plan and membership dates; the books you borrow, return and wait for; any late fines or charges; and the amount and UPI transaction ID from your payment screenshot. Your password is never stored, only a scrambled check of it that cannot be turned back into the password. If you turn on Face ID, your face or fingerprint never leaves your phone: we keep only a public key that cannot be used to sign in anywhere else.</p>' +
     '<p><b>Where.</b> On a small computer at the library, not on this website. This website only shows which books are on loan or reserved, never who has them. Sign-up form answers wait in Google until our computer collects them (every few minutes); your payment screenshot is then deleted from Google, and deleted from our computer once your payment is approved or rejected.</p>' +
     '<p><b>Reviews, suggestions and family readers.</b> A review you write appears on the book page with your first name only, after the librarian approves it. Book suggestions show to other members without your name. Family readers you add are kept with your membership and deleted with it.</p>' +
+    '<p><b>Picks for you.</b> Book picks on My page are worked out on the library’s own computer from the books you’ve borrowed, and only you see them. Books you mark “Not for me” are remembered so they stop appearing, and are deleted with your membership.</p>' +
     '<p><b>What we use it for.</b> Only to run your membership: sending books, reminders and notices about your account. We never sell or share it.</p>' +
     '<p><b>How long.</b> While you are a member. If your membership ends, your account is closed but kept, so it comes back when you renew. If you tell us you are leaving, your details are deleted as soon as all your books are back and anything owed is paid; we then keep only a count of which books were borrowed, by month, with no name.</p>' +
     '<p><b>Your choices.</b> Ask us any time to see what we hold about you, to correct it, or to delete it (by email or WhatsApp). You can remove Face ID from your page whenever you like.</p></div>';
